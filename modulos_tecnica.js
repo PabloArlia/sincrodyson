@@ -10,6 +10,7 @@ window.tecnicas = [
   { id: 'TER', nombre: 'Ingeniería térmica', icono: '🌡️' },
   { id: 'SEN', nombre: 'Sensores y control', icono: '📡' },
   { id: 'HAB', nombre: 'Habitabilidad', icono: '🏠' },
+  { id: 'PL', nombre: 'Investigación planetaria', icono: '🔭' },
   { id: 'CUA', nombre: 'Cuántica', icono: '⚛️' },
   { id: 'PROP', nombre: 'Propulsión', icono: '🚀' },
   { id: 'FIN', nombre: 'Finanzas', icono: '💰' },

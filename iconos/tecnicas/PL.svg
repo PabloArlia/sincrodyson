@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Investigación planetaria</title>
+  <circle cx="14" cy="13" r="9"/>
+  <ellipse cx="14" cy="13" rx="12" ry="3" transform="rotate(-27 14 13)"/>
+  <circle cx="25" cy="24" r="7.5" fill="#fff"/>
+  <path d="m30.3 29.3 6.2 6.2" stroke-width="3.5"/>
+</svg>

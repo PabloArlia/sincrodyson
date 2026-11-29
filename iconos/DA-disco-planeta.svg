@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#222" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Colocar un disco en un planeta</title>
+  <circle cx="21" cy="27" r="9" fill="#fff"/>
+  <path d="M11 24C2 27 7 33 20 33s21-6 10-9"/>
+  <path d="M12 6v3c0 2 4 4 9 4s9-2 9-4V6" fill="#fff"/>
+  <ellipse cx="21" cy="6" rx="9" ry="3.5" fill="#fff"/>
+  <path d="M21 15v8m-4-4 4 4 4-4"/>
+</svg>

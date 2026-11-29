@@ -68,9 +68,10 @@ button{background:white;border:1px solid #333;padding:8px 12px;cursor:pointer}
  .summary-row{padding:3px 5px}
  .tech-legend{font-size:11px}
 }
-</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><small>Cartas de 64 × 120 mm · datos editables en <code>modulos_tecnica.js</code> y <code>megamodulos_tecnica.js</code></small></div>
+</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option><option value="planetas">Planetas</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><small>Cartas de 64 × 120 mm</small></div>
     <details class="price-lab"><summary>Probar recursos de una carta</summary><label class="trial-select-label">Carta: <select id="trial-card"></select></label><label class="trial-json-label">Recursos por etapa (m = materiales, o = operativos):</label><textarea id="trial-json" spellcheck="false"></textarea><div id="trial-error" role="status"></div><button id="reset-trial-card" type="button">Restablecer carta original</button><small>Edición temporal de la vista. No modifica los archivos originales.</small></details>
     <div class="tech-legend">Borde interior violeta: alguna etapa supera 15 recursos básicos (Fe, Cu, Si, Ti, Al y C). <b>Requiere (borde rojo) / otorga (verde):</b> <span id="tech-legend-items"></span>. Las tecnologías con borde verde cuentan mientras conserves la carta.</div><aside class="cards-summary" id="cards-summary" aria-label="Cantidad de cartas por tipo"></aside><main class="sheet" id="sheet"></main><script src="./modulos_tecnica.js"></script><script>const modulosTecnica=window.modulos;window.modulos=undefined;</script><script src="./megamodulos_tecnica.js"></script><script>const megamodulosTecnica=window.modulos;</script><script src="./balance.js"></script>
+<script src="./planetas/modulos_planetas.js"></script>
 <script>
 // Ajuste de balance de esta variante, sin cambiar los costos de juego.
 const balanceBaseTecnica=balanceModulo;
@@ -109,7 +110,8 @@ const tiposIcono={
  "economia": "EC",
  "recursoshumanos": "RH",
  "produccion": "PR",
- "mejora_soporte_externo": "MS"
+ "mejora_soporte_externo": "MS-soporte",
+ "planeta": "PL"
 };
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tokens(id,n){
@@ -118,7 +120,7 @@ function tokens(id,n){
  const ink=['Al','Ce','Nd','Cu','Ti','Er'].includes(id)&&document.getElementById('colors').checked?'#fff':'#111';
  return `<span class="resource-line"><span class="coin" style="--c:${color};--ink:${ink}" title="${n} ${escapeHTML(recursos[id]?.[0]||id)}">${n} ${id}</span></span>`;
 }
-const destinosIcono={completados:'CM',mano:'MA',mejora:'MS',especial:'DE',derecha:'DR',etapa:'RE'};
+const destinosIcono={completados:'CM',mano:'MA',mejora:'MS-soporte',especial:'DE',derecha:'DR',etapa:'RE'};
 const catalogoIconos={
  OP:{nombre:'Oponente',archivo:'OP-oponente.svg'},
  AD:{nombre:'Adyacente',archivo:'AD-adyacente.svg'},
@@ -149,7 +151,13 @@ const catalogoIconos={
  PE:{nombre:'Producción de energía',archivo:'PE-produccion-energia.svg'},
  CM:{nombre:'Proyecto completado',archivo:'CM-completado.svg'},
  MA:{nombre:'Vuelve a la mano',archivo:'MA-mano.svg'},
- MS:{nombre:'Mejora de soporte externo',archivo:'MS-mejora-soporte-externo.svg'},
+ 'MS-soporte':{nombre:'Mejora de soporte externo',archivo:'MS-mejora-soporte-externo.svg'},
+ MS:{nombre:'Fichas de misión',archivo:'MS-fichas-mision.svg'},
+ LJ:{nombre:'Lejanía',archivo:'LJ-lejania.svg'},
+ PL:{nombre:'Planeta',archivo:'PL-planeta.svg'},
+ DA:{nombre:'Colocar un disco en un planeta',archivo:'DA-disco-planeta.svg'},
+ PC:{nombre:'Ver una carta de planeta',archivo:'PC-planeta-carta.svg'},
+ 'PR-planeta':{nombre:'Revelar una carta de planeta',archivo:'PR-planeta-revelar.svg'},
  DR:{nombre:'Pasar a la mano del jugador de la derecha',archivo:'DR-pasar-derecha.svg'},
  DE:{nombre:'Destino especial',archivo:'DE-destino-especial.svg'},
  Fe:{nombre:'Hierro',archivo:'Fe-hierro.svg'},
@@ -189,18 +197,23 @@ function imagenIcono(id){
 }
 const rocket=imagenIcono('Tr');
 const energia=imagenIcono('En');
+function idIconoTexto(parte){
+ if(!parte.startsWith('[')||!parte.endsWith(']'))return '';
+ const id=parte.slice(1,-1);
+ return id==='PR'?'PR-planeta':id;
+}
 function renderBono(bono){
  const partes=String(bono??'').split(/(\[(?:[A-Za-z]{2}|y|\/|=<|!?=)\])/g);
- const etiqueta=partes.map(p=>Object.hasOwn(catalogoIconos,p.slice(1,-1))&&p.startsWith('[')?catalogoIconos[p.slice(1,-1)].nombre:p).join(' ');
+ const etiqueta=partes.map(p=>catalogoIconos[idIconoTexto(p)]?.nombre??p).join(' ');
  const contenido=partes.map(p=>{
-  const id=p.startsWith('[')&&p.endsWith(']')?p.slice(1,-1):'';
+  const id=idIconoTexto(p);
   return Object.hasOwn(catalogoIconos,id)?imagenIcono(id):escapeHTML(p).replace(/\\n|\r\n?|\n/g,'<span class="bonus-break" aria-hidden="true"></span>');
  }).join('');
  return contenido?`<span class="card-bonus" title="${escapeHTML(etiqueta)}" aria-label="${escapeHTML(etiqueta)}"><span class="bonus-content">${contenido}</span></span>`:'';
 }
 function renderEfecto(texto){
  return String(texto??'').split(/(\[(?:[A-Za-z]{2}|y|\/|=<|!?=)\])/g).map(parte=>{
-  const id=parte.startsWith('[')&&parte.endsWith(']')?parte.slice(1,-1):'';
+  const id=idIconoTexto(parte);
   if(!Object.hasOwn(catalogoIconos,id))return escapeHTML(parte).replace(/\\n|\r\n?|\n/g,'<br>');
   const nombre=escapeHTML(catalogoIconos[id].nombre);
   return `<span class="inline-icon" role="img" title="${nombre}" aria-label="${nombre}">${imagenIcono(id)}</span>`;
@@ -269,10 +282,17 @@ function renderTecnica(m){
 }
 const pruebasRecursosCarta=new Map();
 let idCartaEnPrueba='';
+const fuentesPorConjunto={
+ modulos:[modulosTecnica],
+ mega:[megamodulosTecnica],
+ ambos:[modulosTecnica,megamodulosTecnica],
+ planetas:[window.modulosPlanetas]
+};
+function fuentesSeleccionadas(){
+ return fuentesPorConjunto[document.getElementById('module-set').value];
+}
 function listaCartasPrueba(){
- const conjunto=document.getElementById('module-set').value;
- const fuentes=conjunto==='ambos'?[modulosTecnica,megamodulosTecnica]:[conjunto==='mega'?megamodulosTecnica:modulosTecnica];
- return fuentes.flat();
+ return fuentesSeleccionadas().filter(Array.isArray).flat();
 }
 function actualizarOpcionesPrueba(){
  const select=document.getElementById('trial-card'),cartas=listaCartasPrueba(),previo=idCartaEnPrueba;
@@ -301,8 +321,7 @@ function inicializarPrueba(){
  document.getElementById('reset-trial-card').addEventListener('click',()=>{pruebasRecursosCarta.delete(idCartaEnPrueba);actualizarTextoPrueba();draw()});
  actualizarOpcionesPrueba();
 }
-function draw(){const sheet=document.getElementById('sheet');const conjunto=document.getElementById('module-set').value;const fuentes=conjunto==='ambos'?[modulosTecnica,megamodulosTecnica]:[conjunto==='mega'?megamodulosTecnica:modulosTecnica];if(fuentes.some(fuente=>!Array.isArray(fuente))){sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';document.getElementById('cards-summary').innerHTML='';return;}const filtradas=fuentes.flat().filter(m=>!document.getElementById('hide-single-stage').checked||m.etapas.length!==1);const filtradasVista=filtradas.map(m=>pruebasRecursosCarta.get(m.id)||m);const cartas=document.getElementById('show-copies').checked?filtradasVista.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradasVista;const paginas=[];for(let i=0;i<cartas.length;i+=6){paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(render).join('')}</section>`)}sheet.innerHTML=paginas.join('');document.getElementById('cards-summary').innerHTML=renderResumenCartas(filtradas)}
-inicializarPrueba();
+function draw(){const sheet=document.getElementById('sheet');const fuentes=fuentesSeleccionadas();if(fuentes.some(fuente=>!Array.isArray(fuente))){sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';document.getElementById('cards-summary').innerHTML='';return;}const filtradas=fuentes.flat().filter(m=>!document.getElementById('hide-single-stage').checked||m.etapas.length!==1);const filtradasVista=filtradas.map(m=>pruebasRecursosCarta.get(m.id)||m);const cartas=document.getElementById('show-copies').checked?filtradasVista.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradasVista;const paginas=[];for(let i=0;i<cartas.length;i+=6){paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(render).join('')}</section>`)}sheet.innerHTML=paginas.join('');document.getElementById('cards-summary').innerHTML=renderResumenCartas(filtradas)}
 const selectorConjunto=document.getElementById('module-set');
 const claveConjunto='sincrodyson.tecnica.module-set';
 try{
@@ -311,6 +330,7 @@ try{
   selectorConjunto.value=conjuntoGuardado;
  }
 }catch{ /* El selector sigue disponible si el navegador bloquea el almacenamiento. */ }
+inicializarPrueba();
 selectorConjunto.addEventListener('change',()=>{
  actualizarOpcionesPrueba();
  try{
