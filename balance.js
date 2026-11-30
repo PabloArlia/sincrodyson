@@ -1,5 +1,5 @@
 // Supuestos de balance; no modifican las reglas ni los puntos impresos.
-const supuestosBalance={puntosDisco:3,puntosSoporte:9,costoIngenieroAnclado:4,costoIngeniero:4,costoEnergia:2,costoTransporte:7,factorEtapa:1.5};
+const supuestosBalance={puntosDisco:3,puntosSoporte:9,puntosDiscoPlaneta:6,costoIngenieroAnclado:4,costoIngeniero:4,costoEnergia:2,costoTransporte:7,factorEtapa:1.5};
 const recursosBasicos=['Fe','Cu','Si','Ti','Al','C'];
 function recursosBasicosEtapa(etapa){return recursosBasicos.reduce((total,id)=>total+(Number(etapa.m?.[id])||0),0);}
 const codigosIngenieros=['II','IQ','IE','IM','IS','AE','AM','AQ','AS','AI','EE','EM','EQ','SX','EI'];
@@ -15,7 +15,8 @@ function balanceModulo(m){
  const aproximados=suma([carta,capas,ingenieros,otros]);
  const discos=(m.discos||0)*supuestosBalance.puntosDisco;
  const soporte=(m.disco_soporte||0)*supuestosBalance.puntosSoporte;
- const base=aproximados===null?null:aproximados+discos+soporte;
+ const discosPlaneta=(m.discos_planeta??0)*supuestosBalance.puntosDiscoPlaneta;
+ const base=aproximados===null?null:aproximados+discos+soporte+discosPlaneta;
  const materiales=m.etapas.reduce((s,e)=>s+Object.entries(e.m||{}).reduce((a,[id,n])=>a+n*(precios[id]||0),0),0);
  const costosOperativos={ingenieros:0,energia:0,transporte:0,otros:0};
  for(const etapa of m.etapas){
@@ -29,7 +30,7 @@ function balanceModulo(m){
  }
  const costo=costoModulo(m),etapas=m.etapas.length,factor=Math.pow(supuestosBalance.factorEtapa,etapas),costoAjustado=costo*factor;
  const coef=base?costoAjustado/base:null;
- return {carta,capas,ingenieros,otros,aproximados,discos,soporte,base,materiales,costosOperativos,operativos:costo-materiales,costo,etapas,factor,costoAjustado,coef};
+ return {carta,capas,ingenieros,otros,aproximados,discos,soporte,discosPlaneta,base,materiales,costosOperativos,operativos:costo-materiales,costo,etapas,factor,costoAjustado,coef};
 }
 function diagnosticoBalance(m,b){
  const numero=n=>Number.isFinite(n)?n.toLocaleString('es-AR',{maximumFractionDigits:2}):'Pendiente';
@@ -51,6 +52,7 @@ function diagnosticoBalance(m,b){
   `Otros puntos estimados: ${numero(b.otros)}`,
   `Puntos por discos de sector: ${numero(b.discos)} (${m.discos||0} × ${supuestosBalance.puntosDisco})`,
   `Puntos por discos de soporte: ${numero(b.soporte)} (${m.disco_soporte||0} × ${supuestosBalance.puntosSoporte})`,
+  ...(m.discos_planeta===undefined?[]:[`Puntos por discos de planeta: ${numero(b.discosPlaneta)} (${m.discos_planeta} × ${supuestosBalance.puntosDiscoPlaneta})`]),
   `Puntos base: ${numero(b.base)}`,
   `Coeficiente: ${numero(b.coef)}`,
   ...(m.balance_pendiente?.length?['','Revisar:',...m.balance_pendiente]:[]),
@@ -105,13 +107,14 @@ function activarDiagnosticoBalance(){
  window.addEventListener('blur',ocultar);
  window.addEventListener('beforeprint',ocultar);
 }
+const camposDiscos={sensores:'disco_soporte',control:'disco_soporte',mantenimiento:'disco_soporte',planeta:'discos_planeta'};
 function resumenCartas(cartas){
  const tipos=new Map();
  for(const carta of cartas){
   if(!tipos.has(carta.tipo))tipos.set(carta.tipo,{tipo:carta.tipo,total:0,unicas:0,discos:0});
   const grupo=tipos.get(carta.tipo);
   grupo.total+=carta.copias??1;
-  const campoDiscos=['sensores','control','mantenimiento'].includes(carta.tipo)?'disco_soporte':'discos';
+  const campoDiscos=camposDiscos[carta.tipo]??'discos';
   grupo.discos+=(carta.copias??1)*(carta[campoDiscos]??0);
   grupo.unicas++;
  }
@@ -120,5 +123,5 @@ function resumenCartas(cartas){
 function renderResumenCartas(cartas){
  const resumen=resumenCartas(cartas);
  const nombres={economia:'Economía',estructura:'Estructura',fotovoltaico:'Fotovoltaica',transmision:'Transmisión',refrigeracion:'Refrigeración',microondas:'Microondas',generador:'Generadores',mejora_soporte_externo:'Mejoras de soporte',recursoshumanos:'Recursos humanos',produccion:'Producción',sensores:'Sensores',control:'Control',mantenimiento:'Mantenimiento'};
- return resumen.tipos.map(t=>`<div class="summary-row" title="${escapeHTML(nombres[t.tipo]||t.tipo)}: ${t.discos} discos (copias × ${['sensores','control','mantenimiento'].includes(t.tipo)?'disco_soporte':'discos'})" aria-label="${escapeHTML(nombres[t.tipo]||t.tipo)}: ${t.total} cartas, ${t.unicas} únicas, ${t.discos} discos"><span class="summary-icon">${imagenIcono(tiposIcono[t.tipo]||'PR')}</span><span>: ${t.total} (${t.unicas}) &bull; ${t.discos}</span></div>`).join('')+`<div class="summary-row summary-total">Σ : ${resumen.total} (${resumen.unicas}) &bull; ${resumen.discos}</div>`;
+ return resumen.tipos.map(t=>`<div class="summary-row" title="${escapeHTML(nombres[t.tipo]||t.tipo)}: ${t.discos} discos (copias × ${camposDiscos[t.tipo]??'discos'})" aria-label="${escapeHTML(nombres[t.tipo]||t.tipo)}: ${t.total} cartas, ${t.unicas} únicas, ${t.discos} discos"><span class="summary-icon">${imagenIcono(tiposIcono[t.tipo]||'PR')}</span><span>: ${t.total} (${t.unicas}) &bull; ${t.discos}</span></div>`).join('')+`<div class="summary-row summary-total">Σ : ${resumen.total} (${resumen.unicas}) &bull; ${resumen.discos}</div>`;
 }

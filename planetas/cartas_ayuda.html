@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Un lugar para la humanidad · Cartas de ayuda</title>
+    <link rel="stylesheet" href="impresion.css">
+    <style>
+        .help-sheet { grid-template-columns: repeat(auto-fit, 64mm); gap: 4mm; width: min(100%, 204mm); margin: 0 auto; }
+        .help-card { width: 64mm; height: 120mm; padding: 2.5mm; border: 1px solid #222; border-radius: 2mm; background: white; font-size: 8pt; line-height: 1.2; break-inside: avoid; }
+        .help-card header { border-bottom: 1px solid #888; padding-bottom: 1.3mm; }
+        .help-card h2 { margin: 0; font-size: 11pt; }
+        .help-card h3 { margin: 0; font-size: 8pt; }
+        .help-card section { margin-top: 2mm; }
+        .help-card p { margin: .6mm 0 0; }
+        .help-card table { width: 100%; border-collapse: collapse; margin-top: 1mm; text-align: center; }
+        .help-card th, .help-card td { border: 1px solid #888; padding: .65mm; }
+        .help-card thead { background: #eef1ef; }
+        @media print {
+            .help-sheet { display: grid; grid-template-columns: repeat(3, 64mm); gap: 0; width: 100%; }
+            .help-card { print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <header class="toolbar">
+        <button type="button" onclick="window.print()">Imprimir / guardar PDF</button>
+        <a href="planetas.html">Tableros de planeta</a> · <a href="cartas-planetas.html">Cartas de planeta</a>
+        <small>6 copias · 64 × 120 mm · A4 al 100 %</small>
+    </header>
+    <main class="sheet help-sheet" aria-label="Cartas de ayuda de Planetas">
+        <article class="help-card">
+            <header><h2>Planetas · Fin de partida</h2></header>
+            <section>
+                <h3>Influencia en el planeta</h3>
+                <p>Cada disco de tu color aporta 1 de influencia. Cada ficha de influencia (IN) y cada ingeniero anclado (AI) que estén junto a tus discos aportan 1 más cada uno.</p>
+            </section>
+            <section>
+                <h3>De hospitabilidad (HP) a puntos de victoria (PV)</h3>
+                <p>Multiplica la HP final por el factor de la tabla según cuántos jugadores tengan influencia en el planeta. Redondea hacia arriba.</p>
+                <table aria-label="Factor de conversión de HP a PV para el primer puesto">
+                    <thead><tr><th scope="col">Jugadores</th><th scope="col" colspan="2">Factor del 1.º</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">1</th><td>100 %</td><td>1,00</td></tr>
+                        <tr><th scope="row">2</th><td>13/20</td><td>0,65</td></tr>
+                        <tr><th scope="row">3</th><td>11/20</td><td>0,55</td></tr>
+                        <tr><th scope="row">4</th><td>10/20</td><td>0,50</td></tr>
+                        <tr><th scope="row">5</th><td>9/20</td><td>0,45</td></tr>
+                        <tr><th scope="row">6</th><td>9/20</td><td>0,45</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            <section>
+                <h3>Reparto de PV</h3>
+                <p>El jugador con más influencia cobra el resultado. Cada puesto siguiente cobra la mitad del premio anterior, redondeada hacia arriba. Con 0 de influencia se cobran 0 PV.</p>
+                <p>En un empate, promedia los premios de los puestos empatados y redondea hacia arriba para cada jugador. El siguiente jugador cobra el premio del primer puesto libre.</p>
+            </section>
+            <section>
+                <h3>Ejemplo</h3>
+                <p>Con <strong>16 HP</strong> y <strong>3 jugadores</strong> con influencia, 16 × 0,55 = 8,8. El primero cobra <strong>9 PV</strong>, el segundo <strong>5 PV</strong> y el tercero <strong>3 PV</strong>.</p>
+            </section>
+        </article>
+    </main>
+    <script>
+        const sheet = document.querySelector('.help-sheet');
+        const card = sheet.firstElementChild;
+
+        for (let copy = 1; copy < 6; copy++) {
+            sheet.append(card.cloneNode(true));
+        }
+    </script>
+</body>
+</html>

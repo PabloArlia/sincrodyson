@@ -320,17 +320,19 @@ Los iconos están en `iconos/HP-hospitabilidad.svg` e `iconos/IN-influencia.svg`
 Al final de la partida, en cada planeta, el jugador con más IN recibe tantos puntos de victoria como la HP final del planeta. El segundo recibe la mitad de ese premio, redondeada hacia arriba; cada jugador siguiente recibe la mitad del premio del puesto anterior, también redondeada hacia arriba. Los empates y los jugadores sin IN se resuelven según las reglas de puntuación por influencia anteriores.
 
 
-## Selección vigente de cartas planetarias
+## Valores vigentes de HP
 
-Cada planeta tiene cinco cartas. Esta selección reemplaza las reservas de diez y las distribuciones anteriores. Los valores de HP son:
+Cada planeta tiene su propia HP base y cinco cartas. Estos valores reemplazan la base fija y las distribuciones de cartas de las secciones anteriores. Para calcular la HP final, suma a la base los modificadores de las cartas asignadas al planeta.
 
-- **Apolo:** +2, +1, -3, -2, 0.
-- **Atenea:** +2, +1, -2, -1, 0.
-- **Hestia:** +3, +2, +2, +1, -1.
-- **Poseidón:** +3, +2, +1, 0, -1.
-- **Zeus:** +3, +2, 0, -1, -2.
-- **Hera:** -2, -2, 0, 0, +1.
-- **Artemisa:** +2, +1, -1, 0, -1.
-- **Hades:** +2, 0, -1, -2, -3.
+| Planeta | HP base | Modificadores de las cinco cartas |
+| --- | ---: | --- |
+| Apolo | 6 | +4, +2, −6, −4, 0 |
+| Atenea | 10 | +4, +2, −4, −2, 0 |
+| Hestia | 12 | +6, +4, +4, +2, −2 |
+| Poseidón | 10 | +6, +4, +2, 0, −2 |
+| Zeus | 8 | +6, +4, 0, −2, −4 |
+| Hera | 8 | −4, −4, 0, 0, +2 |
+| Artemisa | 8 | +4, +2, −2, 0, −2 |
+| Hades | 6 | +4, 0, −2, −4, −6 |
 
 Las cinco cartas de cada planeta figuran en `cartas-planetas.html`; sus valores también aparecen en `planetas.html`.
