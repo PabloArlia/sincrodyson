@@ -2,7 +2,6 @@ window.modulosPlanetas = [
   {
     id: 'P201',
     revisada: 1,
-    nota_balance: 'Materiales provisionales. El costo adicional de transporte depende de la lejanía del planeta.',
     tecnica_requiere: { HAB: 1, SEN: 1 },
     "tecnica_otorga": {
       "PL": 1
@@ -27,7 +26,6 @@ window.modulosPlanetas = [
   {
     id: 'P202',
     revisada: 1,
-    nota_reglas: 'Falta definir qué ocurre si no obtienes fichas de misión o no tienes un disco propio en el planeta 4.',
     nota_balance: 'Materiales y costos de las etapas 1 y 3 provisionales.',
     tecnica_requiere: { HAB: 2, BIO: 1 },
     "tecnica_otorga": {
@@ -62,17 +60,17 @@ window.modulosPlanetas = [
     },
     tecnica_tokens: 1,
     nota_balance: 'Materiales y transporte provisionales, tomados de Puesto avanzado.',
-    nombre: 'Sonda robótica',
+    nombre: 'Sonda de sobrevuelo por asistencia planetaria',
     tipo: 'planeta',
     puntos: '0 [PI]',
-    bono: '[PL] [NO] [=] 1 [DA] [y] 1 [PC]',
+    bono: '[PL] [NO] [=] 1 [DA] [y] 4 [PC] [y] 1 [MS]',
     puntos_carta: 0,
     puntos_capas: 0,
     puntos_ingenieros: 0,
     puntos_otros: 0,
     discos_planeta: 1,
     copias: 1,
-    efecto: '[DA] Coloca un disco en un planeta que no tenga ningún disco. Luego [PC] mira una carta a tu elección de ese planeta.\nObtén 1 [FT] ficha de técnica.',
+    efecto: '[DA] Coloca un disco en un planeta que no tenga ningún disco. Luego [PC] mira una carta de cada planeta en orden ascendente, del planeta 1 al 4.\nLuego toma 1 [MS] ficha de misión y colócala junto a un disco de tu color en uno de esos planetas.\nObtén 1 [FT] ficha de técnica.',
     etapas: [
       { m: {Ti:1,  Cu:1, Fe: 4, Al: 2, Si: 3 }, o: { Tr: 1, txt: '+ [LJ]' } }
     ],
