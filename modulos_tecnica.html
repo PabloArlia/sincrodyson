@@ -154,6 +154,7 @@ const catalogoIconos={
  'MS-soporte':{nombre:'Mejora de soporte externo',archivo:'MS-mejora-soporte-externo.svg'},
  MS:{nombre:'Fichas de misión',archivo:'MS-fichas-mision.svg'},
  LJ:{nombre:'Lejanía',archivo:'LJ-lejania.svg'},
+ HP:{nombre:'Hospitabilidad',archivo:'HP-hospitabilidad.svg'},
  PL:{nombre:'Planeta',archivo:'PL-planeta.svg'},
  DA:{nombre:'Colocar un disco en un planeta',archivo:'DA-disco-planeta.svg'},
  PC:{nombre:'Ver una carta de planeta',archivo:'PC-planeta-carta.svg'},
@@ -221,6 +222,7 @@ function renderEfecto(texto){
 }
 function operationTokens(id,n){
  if(id==='txt')return `<span class="opgroup">${renderBono(n)}</span>`;
+ if(id==='LJ')return `<span class="opgroup">${renderBono(Array.from({length:n},()=>'+ [LJ]').join(' '))}</span>`;
  const drawing=id==='Tr'?rocket:imagenIcono(id);
  const klass=id==='Tr'?'rocket':'meeple';
  if(id==='En')return `<span class="opgroup" title="${escapeHTML(operativos[id])}: ${n}" aria-label="${escapeHTML(operativos[id])}: ${n}"><span class="opicons">${Array.from({length:n},()=>`<span class="opicon energy">${energia}</span>`).join('')}</span></span>`;

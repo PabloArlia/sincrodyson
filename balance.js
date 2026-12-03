@@ -6,6 +6,7 @@ const codigosIngenieros=['II','IQ','IE','IM','IS','AE','AM','AQ','AS','AI','EE',
 function costoOperativo(id){
  if(id==='En')return supuestosBalance.costoEnergia;
  if(id==='Tr')return supuestosBalance.costoTransporte;
+ if(id==='LJ')return 2*supuestosBalance.costoTransporte;
  return codigosIngenieros.includes(id)?supuestosBalance.costoIngeniero:3;
 }
 function balanceModulo(m){
@@ -23,7 +24,7 @@ function balanceModulo(m){
   for(const [id,n] of Object.entries(etapa.o||{})){
    if(id==='txt')continue;
    if(id==='En')costosOperativos.energia+=n*costoOperativo(id);
-   else if(id==='Tr')costosOperativos.transporte+=n*costoOperativo(id);
+   else if(id==='Tr'||id==='LJ')costosOperativos.transporte+=n*costoOperativo(id);
    else if(codigosIngenieros.includes(id))costosOperativos.ingenieros+=n*costoOperativo(id);
    else costosOperativos.otros+=n*costoOperativo(id);
   }
