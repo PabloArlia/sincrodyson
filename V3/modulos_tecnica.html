@@ -1,0 +1,107 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Syncrodyson — proyectos</title><link rel="stylesheet" href="./cartas_tecnica.css"><style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f3f3;color:#111;margin:0;padding:16px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+button{background:white;border:1px solid #333;padding:8px 12px;cursor:pointer}
+.sheet{display:grid;grid-template-columns:repeat(2,120mm);gap:0mm;justify-content:center}
+.print-page{display:contents}
+
+@page{size:A4 landscape;margin:5mm}
+@media print{
+ html,body{margin:0;padding:0;background:white}.toolbar{display:none}
+ .sheet{display:block;width:100%;text-align:center;font-size:0}
+ .print-page{display:grid;grid-template-columns:repeat(2,120mm);grid-auto-rows:64mm;gap:0;justify-content:center;align-content:start;height:198mm;padding-top:6mm;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+ .print-page:last-child{break-after:auto;page-break-after:auto}
+ .print-page>.card{margin:0;width:120mm;height:64mm;text-align:left;font-size:16px;break-inside:avoid;page-break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+.price-lab{position:sticky;top:8px;z-index:60;max-height:calc(100vh - 16px);overflow:auto;margin:0 0 14px;padding:10px;background:#fff;border:1px solid #aab5ad;border-radius:6px}.price-lab summary{cursor:pointer;font-weight:bold}.trial-select-label,.trial-json-label{display:block;margin:10px 0 5px}.trial-json-label{font-size:13px}.price-lab textarea{display:block;width:100%;min-height:155px;padding:8px;font:13px/1.4 monospace;resize:vertical}.price-lab textarea.invalid{border:2px solid #c00}.price-lab>small{display:block;color:#555;margin-top:8px}#trial-error{color:#b00020;font-size:12px;min-height:1em}.card.prueba-recursos{outline:2px dashed #237a40;outline-offset:-4px}@media print{.price-lab{display:none!important}}
+.cards-summary{position:fixed;top:70px;right:12px;z-index:50;width:152px;max-height:calc(100vh - 82px);overflow:auto;padding:6px 8px;background:#fff;border:1px solid #aab5ad;border-radius:6px;box-shadow:0 3px 12px #0002;font:12px/1.2 Arial,sans-serif}.summary-row{display:flex;align-items:center;gap:3px;padding:3px 0;white-space:nowrap}.summary-icon,.summary-icon img{display:block;width:19px;height:19px;object-fit:contain}.summary-total{border-top:1px solid #c8d0ca;margin-top:3px;padding-top:6px;font-weight:bold}@media print{.cards-summary{display:none!important}}
+
+.tech-legend{font-size:12px;line-height:1.4;max-width:1100px}.tech-legend b{white-space:nowrap}@media print{.tech-legend{display:none}}
+.tech-legend-item{display:inline-block}.tech-legend-item img{width:1.3em;height:1.3em;vertical-align:middle}
+
+@media screen and (max-width:700px){
+ body{padding:12px}
+ .toolbar{gap:8px}
+ .sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
+ .print-page{display:contents}
+ .card{zoom:var(--mobile-card-zoom,.8)}
+ .cards-summary{position:static;width:100%;max-height:none;margin:10px 0;display:flex;flex-wrap:wrap;gap:4px;box-shadow:none}
+ .summary-row{padding:3px 5px}
+ .tech-legend{font-size:11px}
+}
+</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option><option value="planetas">Planetas</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><a href="./planetas/tablero-auxiliar.html">Tablero auxiliar</a><small>Cartas de 64 × 120 mm</small></div>
+    <details class="price-lab"><summary>Probar recursos de una carta</summary><label class="trial-select-label">Carta: <select id="trial-card"></select></label><label class="trial-json-label">Recursos por etapa (m = materiales, o = operativos):</label><textarea id="trial-json" spellcheck="false"></textarea><div id="trial-error" role="status"></div><button id="reset-trial-card" type="button">Restablecer carta original</button><small>Edición temporal de la vista. No modifica los archivos originales.</small></details>
+    <div class="tech-legend">Borde interior violeta: alguna etapa supera 15 recursos básicos (Fe, Cu, Si, Ti, Al y C). <b>Requiere (borde rojo) / otorga (verde):</b> <span id="tech-legend-items"></span>. Las tecnologías con borde verde cuentan mientras conserves la carta.</div><aside class="cards-summary" id="cards-summary" aria-label="Cantidad de cartas por tipo"></aside><main class="sheet" id="sheet"></main><script src="./modulos_tecnica.js"></script><script>const modulosTecnica=window.modulos;window.modulos=undefined;</script><script src="./megamodulos_tecnica.js"></script><script>const megamodulosTecnica=window.modulos;</script><script src="./balance.js"></script>
+<script src="./planetas/modulos_planetas.js"></script>
+<script src="./cartas_tecnica.js"></script>
+<script>
+document.getElementById('tech-legend-items').innerHTML=[...tecnicas,{id:'FT',nombre:'Fichas de Técnica al completar'}].map(({id,nombre})=>
+ `<span class="tech-legend-item">${iconoTecnica(id)} <b>${escapeHTML(id)}</b> ${escapeHTML(nombre)}</span>`
+).join(' · ');
+const pruebasRecursosCarta=new Map();
+let idCartaEnPrueba='';
+const fuentesPorConjunto={
+ modulos:[modulosTecnica],
+ mega:[megamodulosTecnica],
+ ambos:[modulosTecnica,megamodulosTecnica],
+ planetas:[window.modulosPlanetas]
+};
+function fuentesSeleccionadas(){
+ return fuentesPorConjunto[document.getElementById('module-set').value];
+}
+function listaCartasPrueba(){
+ return fuentesSeleccionadas().filter(Array.isArray).flat();
+}
+function actualizarOpcionesPrueba(){
+ const select=document.getElementById('trial-card'),cartas=listaCartasPrueba(),previo=idCartaEnPrueba;
+ select.innerHTML=cartas.map(m=>'<option value="'+escapeHTML(m.id)+'">'+escapeHTML(m.id+' · '+m.nombre)+'</option>').join('');
+ if(cartas.some(m=>m.id===previo))select.value=previo;else if(cartas.length)select.value=cartas[0].id;
+ idCartaEnPrueba=select.value;actualizarTextoPrueba();
+}
+function actualizarTextoPrueba(){
+ const carta=listaCartasPrueba().find(m=>m.id===idCartaEnPrueba);
+ const actual=pruebasRecursosCarta.get(idCartaEnPrueba)||carta;
+ if(actual)document.getElementById('trial-json').value=JSON.stringify(actual.etapas.map(e=>({m:{...(e.m||{})},o:{...(e.o||{})}})),null,2);
+ document.getElementById('trial-error').textContent='';document.getElementById('trial-json').classList.remove('invalid');
+}
+function aplicarPrueba(){
+ const carta=listaCartasPrueba().find(m=>m.id===idCartaEnPrueba);if(!carta)return;
+ try{
+  const etapas=JSON.parse(document.getElementById('trial-json').value);
+  if(!Array.isArray(etapas)||etapas.length!==carta.etapas.length||etapas.some(e=>!e||typeof e!=='object'||!e.m||!e.o))throw new Error('Usá un objeto por etapa con m y o.');
+  pruebasRecursosCarta.set(carta.id,{...carta,etapas:etapas.map(e=>({m:{...e.m},o:{...e.o}})),pruebaRecursos:true});
+  document.getElementById('trial-error').textContent='';document.getElementById('trial-json').classList.remove('invalid');draw();
+ }catch(error){document.getElementById('trial-error').textContent='JSON no válido: '+error.message;document.getElementById('trial-json').classList.add('invalid');}
+}
+function inicializarPrueba(){
+ document.getElementById('trial-card').addEventListener('change',()=>{idCartaEnPrueba=document.getElementById('trial-card').value;actualizarTextoPrueba()});
+ document.getElementById('trial-json').addEventListener('input',aplicarPrueba);
+ document.getElementById('reset-trial-card').addEventListener('click',()=>{pruebasRecursosCarta.delete(idCartaEnPrueba);actualizarTextoPrueba();draw()});
+ actualizarOpcionesPrueba();
+}
+function draw(){
+ const sheet=document.getElementById('sheet');
+ const fuentes=fuentesSeleccionadas();if(fuentes.some(fuente=>!Array.isArray(fuente))){sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';document.getElementById('cards-summary').innerHTML='';return;}const filtradas=fuentes.flat().filter(m=>!document.getElementById('hide-single-stage').checked||m.etapas.length!==1);const filtradasVista=filtradas.map(m=>pruebasRecursosCarta.get(m.id)||m);const cartas=document.getElementById('show-copies').checked?filtradasVista.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradasVista;const paginas=[];for(let i=0;i<cartas.length;i+=6){paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(render).join('')}</section>`)}sheet.innerHTML=paginas.join('');document.getElementById('cards-summary').innerHTML=renderResumenCartas(filtradas)}
+const selectorConjunto=document.getElementById('module-set');
+const claveConjunto='sincrodyson.tecnica.module-set';
+try{
+ const conjuntoGuardado=localStorage.getItem(claveConjunto);
+ if(Array.from(selectorConjunto.options).some(opcion=>opcion.value===conjuntoGuardado)){
+  selectorConjunto.value=conjuntoGuardado;
+ }
+}catch{ /* El selector sigue disponible si el navegador bloquea el almacenamiento. */ }
+inicializarPrueba();
+selectorConjunto.addEventListener('change',()=>{
+ actualizarOpcionesPrueba();
+ try{
+  localStorage.setItem(claveConjunto,selectorConjunto.value);
+ }catch{ /* La selección se puede aplicar durante esta visita. */ }
+ draw();
+});
+document.getElementById('colors').addEventListener('change',draw);
+document.getElementById('show-copies').addEventListener('change',draw);
+document.getElementById('hide-single-stage').addEventListener('change',draw);
+ajustarEscalaCartaMobile();window.addEventListener('resize',ajustarEscalaCartaMobile);
+draw();activarDiagnosticoBalance();
+</script></body></html>

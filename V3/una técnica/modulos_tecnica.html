@@ -49,51 +49,40 @@ button{background:white;border:1px solid #333;padding:8px 12px;cursor:pointer}
  .print-page:last-child{break-after:auto;page-break-after:auto}
  .print-page>.card{margin:0;width:120mm;height:64mm;text-align:left;font-size:16px;break-inside:avoid;page-break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-.price-lab{position:sticky;top:8px;z-index:60;max-height:calc(100vh - 16px);overflow:auto;margin:0 0 14px;padding:10px;background:#fff;border:1px solid #aab5ad;border-radius:6px}.price-lab summary{cursor:pointer;font-weight:bold}.trial-select-label,.trial-json-label{display:block;margin:10px 0 5px}.trial-json-label{font-size:13px}.price-lab textarea{display:block;width:100%;min-height:155px;padding:8px;font:13px/1.4 monospace;resize:vertical}.price-lab textarea.invalid{border:2px solid #c00}.price-lab>small{display:block;color:#555;margin-top:8px}#trial-error{color:#b00020;font-size:12px;min-height:1em}.card.prueba-recursos{outline:2px dashed #237a40;outline-offset:-4px}@media print{.price-lab{display:none!important}}
 .balance-tooltip{position:fixed;z-index:1000;width:360px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;padding:14px 16px;border:1px solid #78877e;border-radius:8px;background:#fff;color:#17221b;box-shadow:0 6px 24px #0003;font:12px/1.45 Arial,sans-serif;white-space:pre-line;pointer-events:none}.balance-tooltip[hidden]{display:none}@media print{.balance-tooltip{display:none!important}}
 .cards-summary{position:fixed;top:70px;right:12px;z-index:50;width:152px;max-height:calc(100vh - 82px);overflow:auto;padding:6px 8px;background:#fff;border:1px solid #aab5ad;border-radius:6px;box-shadow:0 3px 12px #0002;font:12px/1.2 Arial,sans-serif}.summary-row{display:flex;align-items:center;gap:3px;padding:3px 0;white-space:nowrap}.summary-icon,.summary-icon img{display:block;width:19px;height:19px;object-fit:contain}.summary-total{border-top:1px solid #c8d0ca;margin-top:3px;padding-top:6px;font-weight:bold}@media print{.cards-summary{display:none!important}}
  .icono-hibrido{position:relative;display:inline-block;width:100%;height:100%;min-width:24px;min-height:24px;overflow:hidden;vertical-align:middle}.icono-hibrido img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}.icono-hibrido img:first-child{clip-path:inset(0 50% 0 0)}.icono-hibrido img:nth-child(2){clip-path:inset(0 0 0 50%)}.icono-hibrido:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid currentColor;transform:translateX(-.5px)}
-.card-body{display:flex;gap:1mm;flex:1;min-height:0}.card-main{display:flex;flex-direction:column;gap:1mm;flex:1;min-width:0;min-height:0}.tech-column{flex:0 0 10mm;width:10mm;border-left:1px solid #bbb;padding-left:.7mm;display:flex;flex-direction:column;justify-content:space-between;gap:.5mm}.tech-group{display:flex;flex-direction:column;align-items:center;gap:.4mm}.tech-label{font-size:5pt;font-weight:bold;text-transform:uppercase;text-align:center}.tech-icon{width:8mm;min-height:5.5mm;display:grid;place-items:center;border:1px solid #b00020;border-radius:1mm;font-size:6pt;font-weight:bold;color:#111}.tech-icon.reward{border-color:#52845a}.tech-empty{font-size:6pt;color:#777}.tech-legend{font-size:12px;line-height:1.4;max-width:1100px}.tech-legend b{white-space:nowrap}@media print{.tech-legend{display:none}}
-.tech-column{flex-basis:14mm;width:14mm}.tech-entry{display:flex;align-items:center;justify-content:center;gap:.7mm;width:100%}.tech-count{font-size:10pt;font-weight:bold;line-height:1;min-width:3mm;text-align:right}.tech-icon{align-content:center;line-height:1}
+.card-body{display:flex;gap:1mm;flex:1;min-height:0}.card-main{display:flex;flex-direction:column;gap:1mm;flex:1;min-width:0;min-height:0}.tech-column{flex:0 0 12mm;width:12mm;border-left:1px solid #bbb;padding-left:.7mm;display:flex;flex-direction:column;justify-content:space-between;gap:.5mm}.tech-group{display:flex;flex-direction:column;align-items:center;gap:.4mm}.tech-label{font-size:5pt;font-weight:bold;text-transform:uppercase;text-align:center}.tech-icon{width:8mm;min-height:5.5mm;display:grid;place-items:center;border:1px solid #b00020;border-radius:1mm;font-size:6pt;font-weight:bold;color:#111}.tech-icon.reward{border-color:#52845a}.tech-empty{font-size:6pt;color:#777}.tech-legend{font-size:12px;line-height:1.4;max-width:1100px}.tech-legend b{white-space:nowrap}@media print{.tech-legend{display:none}}
+.tech-icon{align-content:center;line-height:1}
 .tech-badge{grid-template-columns:minmax(0,1fr) 2.5mm;padding:0 .35mm}.tech-badge img{width:4mm;height:4mm}.tech-id{grid-column:2;grid-row:1;font-size:7pt;white-space:nowrap;transform:rotate(90deg) scaleX(.7)}
+.tech-entry{display:grid;grid-template-columns:2.4mm 8mm;align-items:center;gap:.4mm}.tech-entry .tech-badge{grid-column:2;grid-row:1}.tech-count{font-size:10pt;font-weight:bold;line-height:1;text-align:right}
 .tech-legend-item{display:inline-block}.tech-legend-item img{width:1.3em;height:1.3em;vertical-align:middle}
-
-@media screen and (max-width:700px){
- body{padding:12px}
- .toolbar{gap:8px}
- .sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
- .print-page{display:contents}
- .card{zoom:var(--mobile-card-zoom,.8)}
- .cards-summary{position:static;width:100%;max-height:none;margin:10px 0;display:flex;flex-wrap:wrap;gap:4px;box-shadow:none}
- .summary-row{padding:3px 5px}
- .tech-legend{font-size:11px}
-}
-</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option><option value="planetas">Planetas</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><small>Cartas de 64 × 120 mm</small></div>
-    <details class="price-lab"><summary>Probar recursos de una carta</summary><label class="trial-select-label">Carta: <select id="trial-card"></select></label><label class="trial-json-label">Recursos por etapa (m = materiales, o = operativos):</label><textarea id="trial-json" spellcheck="false"></textarea><div id="trial-error" role="status"></div><button id="reset-trial-card" type="button">Restablecer carta original</button><small>Edición temporal de la vista. No modifica los archivos originales.</small></details>
-    <div class="tech-legend">Borde interior violeta: alguna etapa supera 15 recursos básicos (Fe, Cu, Si, Ti, Al y C). <b>Requiere (borde rojo) / otorga (verde):</b> <span id="tech-legend-items"></span>. Las tecnologías con borde verde cuentan mientras conserves la carta.</div><aside class="cards-summary" id="cards-summary" aria-label="Cantidad de cartas por tipo"></aside><main class="sheet" id="sheet"></main><script src="./modulos_tecnica.js"></script><script>const modulosTecnica=window.modulos;window.modulos=undefined;</script><script src="./megamodulos_tecnica.js"></script><script>const megamodulosTecnica=window.modulos;</script><script src="./balance.js"></script>
-<script src="./planetas/modulos_planetas.js"></script>
+</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><small>Cartas de 64 × 120 mm · datos editables en <code>modulos_tecnica.js</code> y <code>megamodulos_tecnica.js</code></small></div>
+    <div class="tech-legend">Borde interior violeta: alguna etapa supera 15 recursos básicos (Fe, Cu, Si, Ti, Al y C). <b>Requiere (borde rojo) / otorga (verde):</b> <span id="tech-legend-items"></span>. Las tecnologías con borde verde cuentan mientras conserves la carta.</div><aside class="cards-summary" id="cards-summary" aria-label="Cantidad de cartas por tipo"></aside><main class="sheet" id="sheet"></main><script src="./modulos_tecnica.js"></script><script>const modulosTecnica=window.modulos;window.modulos=undefined;</script><script src="./megamodulos_tecnica.js"></script><script>const megamodulosTecnica=window.modulos;</script><script src="../balance.js"></script>
 <script>
 // Ajuste de balance de esta variante, sin cambiar los costos de juego.
 const balanceBaseTecnica=balanceModulo;
 const diagnosticoBaseTecnica=diagnosticoBalance;
+function requisitosTecnica(m){
+ // Las entradas numeradas conservan la lista original en los requisitos mixtos.
+ return Object.values(m.tecnica_requiere??[]).filter(id=>typeof id==='string');
+}
 balanceModulo=function(m){
  const b=balanceBaseTecnica(m);
- const requisito=Object.values(m.tecnica_requiere||{}).reduce((total,cantidad)=>total+cantidad,0)*2;
- const fichasTecnicaBalance=Number.isFinite(m.tecnica_tokens_balance)?m.tecnica_tokens_balance:(typeof m.tecnica_tokens==='number'?m.tecnica_tokens:0);
- const recompensa=Object.values(m.tecnica_otorga||{}).reduce((total,cantidad)=>total+cantidad,0)*2+fichasTecnicaBalance*3;
+ const requisito=requisitosTecnica(m).length*5;
+ const recompensa=((m.tecnica_otorga||[]).length+(m.tecnica_tokens||0))*5;
  const costoOriginal=b.costo;
  b.costo=costoOriginal+requisito-recompensa;
  b.costoAjustado=b.costo*b.factor;
  b.coef=b.base?b.costoAjustado/b.base:null;
- b.tecnica={costoOriginal,requisito,recompensa,fichasTecnicaBalance};
+ b.tecnica={costoOriginal,requisito,recompensa};
  return b;
 };
 diagnosticoBalance=function(m,b){
- const notaFichas=m.tecnica_tokens_balance!==undefined&&m.tecnica_tokens!==m.tecnica_tokens_balance?'Estimación de fichas T usada para balance: '+b.tecnica.fichasTecnicaBalance+' (la carta muestra "'+m.tecnica_tokens+'").\n':'';
- const detalle='Costo original: '+b.tecnica.costoOriginal+'\nRequisitos de experiencia: +'+b.tecnica.requisito+'\nBonificaciones técnicas otorgadas: -'+b.tecnica.recompensa+'\n'+notaFichas;
+ const detalle=`Costo original: ${b.tecnica.costoOriginal}\nRequisitos de experiencia: +${b.tecnica.requisito}\nExperiencia y fichas de T\u00e9cnica otorgadas: -${b.tecnica.recompensa}\n`;
  return diagnosticoBaseTecnica(m,b).replace('Costo total:',detalle+'Costo total ajustado:');
 };
-const recursos={Fe:['Hierro','#d84242'],Cu:['Cobre','#3977dc'],Si:['Silicio','#f0d54d'],Ti:['Titanio','#58a85c'],Al:['Aluminio','#292929'],C:['Carbono','#fff'],Nd:['Neodimio','#e345ad'],Gd:['Gadolinio','#42c5c1'],Er:['Erbio','#ec933c'],Ce:['Cerio','#94623d']};
+const recursos={Fe:['Hierro','#d84242'],Cu:['Cobre','#3977dc'],Si:['Silicio','#f0d54d'],Ti:['Titanio','#58a85c'],Al:['Aluminio','#292929'],C:['Carbono','#fff'],Nd:['Neodimio','#e345ad'],Gd:['Gadolinio','#42c5c1'],Er:['Erbio','#ec933c'],Ce:['Cerio','#8650c0']};
 const precios={Fe:1,Cu:3,Si:2,Ti:6,Al:3,C:1,Nd:8,Gd:8,Er:12,Ce:7,Tr:7};
 const operativos={II:'Ingeniero genérico',IQ:'Ingeniero químico',IE:'Ingeniero estructural',IM:'Ingeniero electromecánico',IS:'Ingeniero en sistemas',En:'Energía',Tr:'Transporte'};
 const tiposIcono={
@@ -110,8 +99,7 @@ const tiposIcono={
  "economia": "EC",
  "recursoshumanos": "RH",
  "produccion": "PR",
- "mejora_soporte_externo": "MS-soporte",
- "planeta": "PL"
+ "mejora_soporte_externo": "MS"
 };
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tokens(id,n){
@@ -120,7 +108,7 @@ function tokens(id,n){
  const ink=['Al','Ce','Nd','Cu','Ti','Er'].includes(id)&&document.getElementById('colors').checked?'#fff':'#111';
  return `<span class="resource-line"><span class="coin" style="--c:${color};--ink:${ink}" title="${n} ${escapeHTML(recursos[id]?.[0]||id)}">${n} ${id}</span></span>`;
 }
-const destinosIcono={completados:'CM',mano:'MA',mejora:'MS-soporte',especial:'DE',derecha:'DR',etapa:'RE'};
+const destinosIcono={completados:'CM',mano:'MA',mejora:'MS',especial:'DE',derecha:'DR',etapa:'RE'};
 const catalogoIconos={
  OP:{nombre:'Oponente',archivo:'OP-oponente.svg'},
  AD:{nombre:'Adyacente',archivo:'AD-adyacente.svg'},
@@ -131,7 +119,6 @@ const catalogoIconos={
  '=<':{nombre:'Hasta: máximo de cuadrantes distintos',archivo:'menor-igual.svg'},
  '!=':{nombre:'Distinto',archivo:'distinto.svg'},
  '/':{nombre:'Por',archivo:'separador-barra.svg'},
- 'y':{nombre:'Y',archivo:'y-conjuncion.svg'},
  NO:{nombre:'Celda sin disco',archivo:'NO-sin-disco.svg'},
  QD:{nombre:'Quitar disco',archivo:'QD-quitar-disco.svg'},
  FJ:{nombre:'Fin del juego',archivo:'FJ-fin-juego.svg'},
@@ -151,14 +138,7 @@ const catalogoIconos={
  PE:{nombre:'Producción de energía',archivo:'PE-produccion-energia.svg'},
  CM:{nombre:'Proyecto completado',archivo:'CM-completado.svg'},
  MA:{nombre:'Vuelve a la mano',archivo:'MA-mano.svg'},
- 'MS-soporte':{nombre:'Mejora de soporte externo',archivo:'MS-mejora-soporte-externo.svg'},
- MS:{nombre:'Fichas de misión',archivo:'MS-fichas-mision.svg'},
- LJ:{nombre:'Lejanía',archivo:'LJ-lejania.svg'},
- HP:{nombre:'Hospitabilidad',archivo:'HP-hospitabilidad.svg'},
- PL:{nombre:'Planeta',archivo:'PL-planeta.svg'},
- DA:{nombre:'Colocar un disco en un planeta',archivo:'DA-disco-planeta.svg'},
- PC:{nombre:'Ver una carta de planeta',archivo:'PC-planeta-carta.svg'},
- 'PR-planeta':{nombre:'Revelar una carta de planeta',archivo:'PR-planeta-revelar.svg'},
+ MS:{nombre:'Mejora de soporte externo',archivo:'MS-mejora-soporte-externo.svg'},
  DR:{nombre:'Pasar a la mano del jugador de la derecha',archivo:'DR-pasar-derecha.svg'},
  DE:{nombre:'Destino especial',archivo:'DE-destino-especial.svg'},
  Fe:{nombre:'Hierro',archivo:'Fe-hierro.svg'},
@@ -191,30 +171,25 @@ const catalogoIconos={
  PR:{nombre:"produccion",archivo:"PR-produccion.svg"}
 };
 function imagenIcono(id){
- if(id==='CS')return '<span class="icono-hibrido" title="Control / Sensores" aria-label="Control / Sensores"><img src="./iconos/CO-control.svg" alt=""><img src="./iconos/SN-sensores.svg" alt=""></span>';
+ if(id==='CS')return '<span class="icono-hibrido" title="Control / Sensores" aria-label="Control / Sensores"><img src="../iconos/CO-control.svg" alt=""><img src="../iconos/SN-sensores.svg" alt=""></span>';
  if(!Object.hasOwn(catalogoIconos,id))return '';
  const variante=['II','IQ','IE','IM','IS','AI','AQ','AM','AE','AS'].includes(id)&&!document.getElementById('colors').checked?'#sin-color':'';
- return `<img${id==='/'?' class="separator-bar"':''} src="./iconos/${catalogoIconos[id].archivo}${variante}" alt="" aria-hidden="true">`;
+ return `<img${id==='/'?' class="separator-bar"':''} src="../iconos/${catalogoIconos[id].archivo}${variante}" alt="" aria-hidden="true">`;
 }
 const rocket=imagenIcono('Tr');
 const energia=imagenIcono('En');
-function idIconoTexto(parte){
- if(!parte.startsWith('[')||!parte.endsWith(']'))return '';
- const id=parte.slice(1,-1);
- return id==='PR'?'PR-planeta':id;
-}
 function renderBono(bono){
- const partes=String(bono??'').split(/(\[(?:[A-Za-z]{2}|y|\/|=<|!?=)\])/g);
- const etiqueta=partes.map(p=>catalogoIconos[idIconoTexto(p)]?.nombre??p).join(' ');
+ const partes=String(bono??'').split(/(\[(?:[A-Za-z]{2}|\/|=<|!?=)\])/g);
+ const etiqueta=partes.map(p=>Object.hasOwn(catalogoIconos,p.slice(1,-1))&&p.startsWith('[')?catalogoIconos[p.slice(1,-1)].nombre:p).join(' ');
  const contenido=partes.map(p=>{
-  const id=idIconoTexto(p);
+  const id=p.startsWith('[')&&p.endsWith(']')?p.slice(1,-1):'';
   return Object.hasOwn(catalogoIconos,id)?imagenIcono(id):escapeHTML(p).replace(/\\n|\r\n?|\n/g,'<span class="bonus-break" aria-hidden="true"></span>');
  }).join('');
  return contenido?`<span class="card-bonus" title="${escapeHTML(etiqueta)}" aria-label="${escapeHTML(etiqueta)}"><span class="bonus-content">${contenido}</span></span>`:'';
 }
 function renderEfecto(texto){
- return String(texto??'').split(/(\[(?:[A-Za-z]{2}|y|\/|=<|!?=)\])/g).map(parte=>{
-  const id=idIconoTexto(parte);
+ return String(texto??'').split(/(\[(?:[A-Za-z]{2}|\/|=<|!?=)\])/g).map(parte=>{
+  const id=parte.startsWith('[')&&parte.endsWith(']')?parte.slice(1,-1):'';
   if(!Object.hasOwn(catalogoIconos,id))return escapeHTML(parte).replace(/\\n|\r\n?|\n/g,'<br>');
   const nombre=escapeHTML(catalogoIconos[id].nombre);
   return `<span class="inline-icon" role="img" title="${nombre}" aria-label="${nombre}">${imagenIcono(id)}</span>`;
@@ -222,7 +197,6 @@ function renderEfecto(texto){
 }
 function operationTokens(id,n){
  if(id==='txt')return `<span class="opgroup">${renderBono(n)}</span>`;
- if(id==='LJ')return `<span class="opgroup">${renderBono(Array.from({length:n},()=>'+ [LJ]').join(' '))}</span>`;
  const drawing=id==='Tr'?rocket:imagenIcono(id);
  const klass=id==='Tr'?'rocket':'meeple';
  if(id==='En')return `<span class="opgroup" title="${escapeHTML(operativos[id])}: ${n}" aria-label="${escapeHTML(operativos[id])}: ${n}"><span class="opicons">${Array.from({length:n},()=>`<span class="opicon energy">${energia}</span>`).join('')}</span></span>`;
@@ -244,19 +218,17 @@ function render(m){
  const efecto=lineasEfecto.filter(linea=>linea.trim()!==avisoAnclados).join('\n').trim();
  const consultas=[];
  if(muestraAviso)consultas.push(reglaAnclados);
- if(Object.hasOwn(m.tecnica_otorga||{},'MEG'))consultas.push('la técnica comodín Megaproyecto');
+ if(m.tecnica_otorga?.includes('MEG'))consultas.push('la técnica comodín Megaproyecto');
  const puntos=typeof m.puntos==='number'?`${m.puntos} [PV]`:String(m.puntos??'0 [PV]');
  const balance=balanceModulo(m),costo=balance.costo;
  const insignia=renderBono(m.bono);
  const coef=Number.isFinite(balance.coef)?balance.coef.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
- const esMegamodulo=megamodulosTecnica.some(mega=>mega.id===m.id);
- const minimo=esMegamodulo?5:m.inicial?10:7, maximo=esMegamodulo?7:m.inicial?11:9;
- const fueraRango=!Number.isFinite(balance.coef)||balance.coef<minimo||balance.coef>maximo;
+ const fueraRango=!Number.isFinite(balance.coef)||balance.coef<(m.inicial?10:7)||balance.coef>(m.inicial?11:9);
  const excedeRecursos=m.etapas.some(e=>recursosBasicosEtapa(e)>15);
  const clasesBorde=balance.base===0||m.ignorar_15el===true
   ?' borde-negro'
   :`${excedeRecursos?' recursos-excedidos':''}${fueraRango?' coef-fuera-rango':''}${m.revisada===0?' sin-revisar':''}`;
- return `<article class="card${m.etapas.length>2?' many-stages':''}${m.inicial?' inicial':''}${m.pruebaRecursos?' prueba-recursos':''}${clasesBorde}" data-card-id="${escapeHTML(m.id)}" tabindex="0" data-balance="${escapeHTML(diagnosticoBalance(m,balance))}"><header class="heading"><div class="module-icon">${imagenIcono(tiposIcono[m.tipo]||'PR')}</div><div class="heading-content"><div class="heading-row"><div class="name">${escapeHTML(m.nombre)}</div><div class="card-score"><div class="score-row">${renderBono(puntos)}${iconoDestino(m.destino||'completados')}</div></div></div><div class="heading-row"><div class="heading-meta"><div class="type"><span class="card-id">${escapeHTML(m.id)}</span>${escapeHTML(m.tipo==='recursoshumanos'?'RR. HH.':m.tipo==='control_sensores'?'control/sensores':m.tipo.replaceAll('_',' '))}</div><div class="card-cost"><strong>$${costo}</strong> / $${coef}/VP</div></div>${insignia?`<div class="heading-bonus">${insignia}</div>`:''}</div></div></header>
+ return `<article class="card${m.etapas.length>2?' many-stages':''}${m.inicial?' inicial':''}${clasesBorde}" data-card-id="${escapeHTML(m.id)}" tabindex="0" data-balance="${escapeHTML(diagnosticoBalance(m,balance))}"><header class="heading"><div class="module-icon">${imagenIcono(tiposIcono[m.tipo]||'PR')}</div><div class="heading-content"><div class="heading-row"><div class="name">${escapeHTML(m.nombre)}</div><div class="card-score"><div class="score-row">${renderBono(puntos)}${iconoDestino(m.destino||'completados')}</div></div></div><div class="heading-row"><div class="heading-meta"><div class="type"><span class="card-id">${escapeHTML(m.id)}</span>${escapeHTML(m.tipo==='recursoshumanos'?'RR. HH.':m.tipo==='control_sensores'?'control/sensores':m.tipo.replaceAll('_',' '))}</div><div class="card-cost"><strong>$${costo}</strong> / $${coef}/VP</div></div>${insignia?`<div class="heading-bonus">${insignia}</div>`:''}</div></div></header>
  <div class="card-body"><div class="card-main"><section class="stages" style="--stage-count:${m.etapas.length}">${m.etapas.map((e,i)=>`<div class="stage"><div class="stage-title">ETAPA ${i+1}</div><div class="items">${Object.entries(e.m||{}).map(([id,n])=>tokens(id,n)).join('')}</div><div class="crew-line">${Object.entries(e.o||{}).filter(([id])=>id!=='En').map(([id,n])=>operationTokens(id,n)).join('')}${e.o?.En?operationTokens('En',e.o.En):''}</div></div>`).join('')}</section>
  <footer class="footer"><div class="footer-effect-wrap"><div class="footer-effect"><strong>Al completar:</strong> ${renderEfecto(efecto||'Sin efecto adicional')}</div></div>${consultas.length?`<p class="initial-rule">Consulta ${consultas.join(' y ')}.</p>`:''}${m.inicial?'<p class="initial-rule">Carta inicial · No se puede vender.</p>':''}</footer></div>${renderTecnica(m)}</div></article>`;
 }
@@ -264,66 +236,26 @@ const tecnicas=window.tecnicas??[];
 const tecnicasPorId=new Map(tecnicas.map(tecnica=>[tecnica.id,tecnica]));
 function iconoTecnica(id){
  if(id==='FT')return imagenIcono(id);
- return tecnicasPorId.has(id)?`<img src="./iconos/tecnicas/${encodeURIComponent(id)}.svg" alt="">`:'';
+ return tecnicasPorId.has(id)?`<img src="../iconos/tecnicas/${encodeURIComponent(id)}.svg" alt="">`:'';
 }
 document.getElementById('tech-legend-items').innerHTML=[...tecnicas,{id:'FT',nombre:'Fichas de Técnica al completar'}].map(({id,nombre})=>
  `<span class="tech-legend-item">${iconoTecnica(id)} <b>${escapeHTML(id)}</b> ${escapeHTML(nombre)}</span>`
 ).join(' · ');
-function insigniaTecnica(id,cantidad,clase=''){
+function insigniaTecnica(id,clase='',cantidad=null){
  const nombre=id==='FT'?(cantidad===1?'ficha de Técnica':'fichas de Técnica'):escapeHTML(tecnicasPorId.get(id)?.nombre??id);
- return `<span class="tech-entry" role="img" title="${cantidad} ${nombre}" aria-label="${cantidad} ${nombre}"><span class="tech-count">${cantidad}</span><span class="tech-icon tech-badge ${clase}">${iconoTecnica(id)}<span class="tech-id">${escapeHTML(id)}</span></span></span>`;
+ const etiqueta=cantidad===null?nombre:`${cantidad} ${nombre}`;
+ return `<span class="tech-entry" role="img" title="${etiqueta}" aria-label="${etiqueta}">${cantidad===null?'':`<span class="tech-count">${cantidad}</span>`}<span class="tech-icon tech-badge ${clase}">${iconoTecnica(id)}<span class="tech-id">${escapeHTML(id)}</span></span></span>`;
 }
 function renderTecnica(m){
  const fichas=m.tecnica_tokens??0;
- const requisitos=Object.entries(m.tecnica_requiere||{}).map(([id,cantidad])=>insigniaTecnica(id,cantidad)).join('');
- const recompensas=Object.entries(m.tecnica_otorga||{}).map(([id,cantidad])=>insigniaTecnica(id,cantidad,'reward')).join('');
+ const requisitos=requisitosTecnica(m).map(id=>insigniaTecnica(id)).join('');
+ const recompensas=(m.tecnica_otorga||[]).map(id=>insigniaTecnica(id,'reward')).join('');
  return `<aside class="tech-column" aria-label="Experiencia técnica">
   <div class="tech-group"><span class="tech-label">Requiere</span>${requisitos||'<span class="tech-empty">&mdash;</span>'}</div>
-  <div class="tech-group"><span class="tech-label">Otorga</span>${recompensas}${insigniaTecnica('FT',fichas,'reward')}</div>
+  <div class="tech-group"><span class="tech-label">Otorga</span>${recompensas}${insigniaTecnica('FT','reward',fichas)}</div>
  </aside>`;
 }
-const pruebasRecursosCarta=new Map();
-let idCartaEnPrueba='';
-const fuentesPorConjunto={
- modulos:[modulosTecnica],
- mega:[megamodulosTecnica],
- ambos:[modulosTecnica,megamodulosTecnica],
- planetas:[window.modulosPlanetas]
-};
-function fuentesSeleccionadas(){
- return fuentesPorConjunto[document.getElementById('module-set').value];
-}
-function listaCartasPrueba(){
- return fuentesSeleccionadas().filter(Array.isArray).flat();
-}
-function actualizarOpcionesPrueba(){
- const select=document.getElementById('trial-card'),cartas=listaCartasPrueba(),previo=idCartaEnPrueba;
- select.innerHTML=cartas.map(m=>'<option value="'+escapeHTML(m.id)+'">'+escapeHTML(m.id+' · '+m.nombre)+'</option>').join('');
- if(cartas.some(m=>m.id===previo))select.value=previo;else if(cartas.length)select.value=cartas[0].id;
- idCartaEnPrueba=select.value;actualizarTextoPrueba();
-}
-function actualizarTextoPrueba(){
- const carta=listaCartasPrueba().find(m=>m.id===idCartaEnPrueba);
- const actual=pruebasRecursosCarta.get(idCartaEnPrueba)||carta;
- if(actual)document.getElementById('trial-json').value=JSON.stringify(actual.etapas.map(e=>({m:{...(e.m||{})},o:{...(e.o||{})}})),null,2);
- document.getElementById('trial-error').textContent='';document.getElementById('trial-json').classList.remove('invalid');
-}
-function aplicarPrueba(){
- const carta=listaCartasPrueba().find(m=>m.id===idCartaEnPrueba);if(!carta)return;
- try{
-  const etapas=JSON.parse(document.getElementById('trial-json').value);
-  if(!Array.isArray(etapas)||etapas.length!==carta.etapas.length||etapas.some(e=>!e||typeof e!=='object'||!e.m||!e.o))throw new Error('Usá un objeto por etapa con m y o.');
-  pruebasRecursosCarta.set(carta.id,{...carta,etapas:etapas.map(e=>({m:{...e.m},o:{...e.o}})),pruebaRecursos:true});
-  document.getElementById('trial-error').textContent='';document.getElementById('trial-json').classList.remove('invalid');draw();
- }catch(error){document.getElementById('trial-error').textContent='JSON no válido: '+error.message;document.getElementById('trial-json').classList.add('invalid');}
-}
-function inicializarPrueba(){
- document.getElementById('trial-card').addEventListener('change',()=>{idCartaEnPrueba=document.getElementById('trial-card').value;actualizarTextoPrueba()});
- document.getElementById('trial-json').addEventListener('input',aplicarPrueba);
- document.getElementById('reset-trial-card').addEventListener('click',()=>{pruebasRecursosCarta.delete(idCartaEnPrueba);actualizarTextoPrueba();draw()});
- actualizarOpcionesPrueba();
-}
-function draw(){const sheet=document.getElementById('sheet');const fuentes=fuentesSeleccionadas();if(fuentes.some(fuente=>!Array.isArray(fuente))){sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';document.getElementById('cards-summary').innerHTML='';return;}const filtradas=fuentes.flat().filter(m=>!document.getElementById('hide-single-stage').checked||m.etapas.length!==1);const filtradasVista=filtradas.map(m=>pruebasRecursosCarta.get(m.id)||m);const cartas=document.getElementById('show-copies').checked?filtradasVista.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradasVista;const paginas=[];for(let i=0;i<cartas.length;i+=6){paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(render).join('')}</section>`)}sheet.innerHTML=paginas.join('');document.getElementById('cards-summary').innerHTML=renderResumenCartas(filtradas)}
+function draw(){const sheet=document.getElementById('sheet');const conjunto=document.getElementById('module-set').value;const fuentes=conjunto==='ambos'?[modulosTecnica,megamodulosTecnica]:[conjunto==='mega'?megamodulosTecnica:modulosTecnica];if(fuentes.some(fuente=>!Array.isArray(fuente))){sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';document.getElementById('cards-summary').innerHTML='';return;}const filtradas=fuentes.flat().filter(m=>!document.getElementById('hide-single-stage').checked||m.etapas.length!==1);const cartas=document.getElementById('show-copies').checked?filtradas.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradas;const paginas=[];for(let i=0;i<cartas.length;i+=6){paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(render).join('')}</section>`)}sheet.innerHTML=paginas.join('');document.getElementById('cards-summary').innerHTML=renderResumenCartas(filtradas)}
 const selectorConjunto=document.getElementById('module-set');
 const claveConjunto='sincrodyson.tecnica.module-set';
 try{
@@ -332,9 +264,7 @@ try{
   selectorConjunto.value=conjuntoGuardado;
  }
 }catch{ /* El selector sigue disponible si el navegador bloquea el almacenamiento. */ }
-inicializarPrueba();
 selectorConjunto.addEventListener('change',()=>{
- actualizarOpcionesPrueba();
  try{
   localStorage.setItem(claveConjunto,selectorConjunto.value);
  }catch{ /* La selección se puede aplicar durante esta visita. */ }
@@ -343,7 +273,5 @@ selectorConjunto.addEventListener('change',()=>{
 document.getElementById('colors').addEventListener('change',draw);
 document.getElementById('show-copies').addEventListener('change',draw);
 document.getElementById('hide-single-stage').addEventListener('change',draw);
-function ajustarEscalaCartaMobile(){document.documentElement.style.setProperty('--mobile-card-zoom',Math.min(.95,Math.max(.6,(document.documentElement.clientWidth-24)/453)));}
-ajustarEscalaCartaMobile();window.addEventListener('resize',ajustarEscalaCartaMobile);
 draw();activarDiagnosticoBalance();
 </script></body></html>

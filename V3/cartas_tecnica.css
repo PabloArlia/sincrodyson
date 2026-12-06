@@ -1,0 +1,42 @@
+.card{width:120mm;height:64mm;background:white;border:1px solid #222;border-radius:2mm;padding:1.6mm;display:flex;flex-direction:column;gap:1mm;overflow:hidden;break-inside:avoid}
+.card.recursos-excedidos{box-shadow:inset 0 0 0 2px #a020c0}.card.sin-revisar{border-color:#e0b000}.card.coef-fuera-rango{border-color:#d00000}.card.inicial .name{text-decoration:underline;text-underline-offset:2px}
+.card.borde-negro{border-color:#000;box-shadow:none}
+.heading{display:flex;gap:1.5mm;flex-shrink:0;align-items:center}
+.heading-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5mm}
+.heading-row{display:flex;justify-content:space-between;align-items:center;gap:1.5mm}
+.heading-meta{flex:1;min-width:0;display:flex;align-items:center;gap:2mm}
+.module-icon{flex:0 0 11mm;width:11mm;height:10mm;border:1px solid #222;border-radius:1mm;display:grid;place-items:center}
+.module-icon img,.module-icon svg{width:9mm;height:8mm;object-fit:contain}
+.name{flex:1;min-width:0;font-size:12pt;font-weight:800;line-height:1.05}
+.type{font-size:10pt;text-transform:uppercase}.card-id{font-weight:bold;margin-right:1mm}
+.score-row{display:flex;justify-content:flex-end;align-items:center;gap:1mm}
+.card-score{flex-shrink:0;font-size:14pt;font-weight:800;white-space:nowrap;text-align:right}
+.heading-bonus{max-width:60%;text-align:right;font-size:10pt;font-weight:800;white-space:normal}
+.heading-bonus .card-bonus,.heading-bonus .bonus-content{justify-content:flex-end}
+.card-bonus{height:5mm;overflow:visible;background:rgba(255,255,255,0.8);display:inline-flex;align-items:flex-start;justify-content:center;max-width:100%;position:relative;z-index:1}
+.bonus-content{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5mm;max-width:100%;flex-shrink:1}
+.card-bonus img{width:5mm;height:5mm;object-fit:contain}.card-bonus .bonus-break{flex-basis:100%;height:0}
+.card-bonus img.separator-bar{width:2mm}
+.stages{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--stage-count),minmax(0,1fr));gap:1mm}
+.stage{position:relative;border:1px solid #777;border-radius:1mm;padding:2mm 1mm 1mm;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.6mm}
+.stage-title{position:absolute;top:-.75mm;left:.7mm;padding:0 .5mm;background:white;font-size:6.5pt;font-weight:bold;line-height:1;color:#555}
+.items,.crew-line,.energy-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5mm}
+.energy-line{margin-bottom:auto}
+.resource-line{display:inline-flex;flex:0 0 auto}.resource-name{display:none}
+.coin{margin:0.2mm;width:10mm;height:10mm;flex:0 0 10mm;border-radius:50%;border:1px solid #222;display:inline-flex;align-items:center;justify-content:center;background:var(--c,#fff);color:var(--ink,#111);font-size:9pt;font-weight:800;white-space:nowrap}
+.opgroup,.opicons{display:inline-flex;align-items:center;gap:.3mm}.opicons{flex-wrap:wrap;justify-content:center}
+.opgroup{max-width:100%}.opicon{display:inline-flex;height:10mm;flex:0 0 auto}.opicon img,.opicon svg{width:auto;height:100%;display:block}.opicon.energy{height:8mm}
+.crew-line:empty,.energy-line:empty,.items:empty{display:none}
+.footer{border-top:1px solid #333;margin-top:1mm;padding-top:1.5mm;flex-shrink:0;position:relative}
+.initial-rule{margin:1mm 0 0;font-size:7pt;font-weight:bold;text-align:center}
+.card-cost{font-size:8pt;line-height:1.2;white-space:nowrap}
+.footer-effect{font-size:8pt;line-height:1.12;overflow-wrap:anywhere;text-align:center}.footer-effect strong{position:absolute;top:-.75mm;left:.7mm;padding:0 .5mm;background:white;font-size:6.5pt;line-height:1;font-weight:bold;text-transform:uppercase;color:#555}
+.footer-effect .inline-icon{display:inline-block;vertical-align:middle;line-height:0}.footer-effect .inline-icon img{width:3mm;height:3mm;object-fit:contain}.footer-effect .inline-icon img.separator-bar{width:1.4mm}
+.destino{position:relative;flex:0 0 7mm;width:7mm;height:7mm;border:1px solid #333;border-radius:1mm;display:grid;place-items:center}.destino img{width:5mm;height:5mm;object-fit:contain}.destino small{position:absolute;right:.2mm;bottom:.2mm;background:white;font-size:10pt}
+
+.icono-hibrido{position:relative;display:inline-block;width:100%;height:100%;min-width:24px;min-height:24px;overflow:hidden;vertical-align:middle}.icono-hibrido img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}.icono-hibrido img:first-child{clip-path:inset(0 50% 0 0)}.icono-hibrido img:nth-child(2){clip-path:inset(0 0 0 50%)}.icono-hibrido:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid currentColor;transform:translateX(-.5px)}
+.card-body{display:flex;gap:1mm;flex:1;min-height:0}.card-main{display:flex;flex-direction:column;gap:1mm;flex:1;min-width:0;min-height:0}.tech-column{flex:0 0 10mm;width:10mm;border-left:1px solid #bbb;padding-left:.7mm;display:flex;flex-direction:column;justify-content:space-between;gap:.5mm}.tech-group{display:flex;flex-direction:column;align-items:center;gap:.4mm}.tech-label{font-size:5pt;font-weight:bold;text-transform:uppercase;text-align:center}.tech-icon{width:8mm;min-height:5.5mm;display:grid;place-items:center;border:1px solid #b00020;border-radius:1mm;font-size:6pt;font-weight:bold;color:#111}.tech-icon.reward{border-color:#52845a}.tech-empty{font-size:6pt;color:#777}
+.tech-column{flex-basis:14mm;width:14mm}.tech-entry{display:flex;align-items:center;justify-content:center;gap:.7mm;width:100%}.tech-count{font-size:10pt;font-weight:bold;line-height:1;min-width:3mm;text-align:right}.tech-icon{align-content:center;line-height:1}
+.tech-badge{grid-template-columns:minmax(0,1fr) 2.5mm;padding:0 .35mm}.tech-badge img{width:4mm;height:4mm}.tech-id{grid-column:2;grid-row:1;font-size:7pt;white-space:nowrap;transform:rotate(90deg) scaleX(.7)}
+
+.balance-tooltip{position:fixed;z-index:1000;width:360px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;padding:14px 16px;border:1px solid #78877e;border-radius:8px;background:#fff;color:#17221b;box-shadow:0 6px 24px #0003;font:12px/1.45 Arial,sans-serif;white-space:pre-line;pointer-events:none}.balance-tooltip[hidden]{display:none}@media print{.balance-tooltip{display:none!important}}

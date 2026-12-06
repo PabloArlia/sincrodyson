@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Syncrodyson · Esfera de Dyson</title>
+    <style>
+        :root {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #202723;
+            background: white;
+            font-synthesis: none;
+            --ink: #28343a;
+            --green: #277347;
+            --line: #aeb8b2;
+            --pale: #f4f6f3;
+            --blue: #4d7b9b;
+            --gold: #d39d35;
+            --purple: #725487;
+            --red: #b54b4b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            padding: 18px
+        }
+
+        .toolbar {
+            width: min(100%, 281mm);
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 16px;
+            background: var(--ink);
+            color: #fff;
+            border-radius: 7px
+        }
+
+        .toolbar h1 {
+            font-size: 17px;
+            margin: 0;
+            letter-spacing: .04em
+        }
+
+        button {
+            border: 0;
+            border-radius: 5px;
+            background: #70b684;
+            color: #15221b;
+            padding: 10px 16px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        .poster {
+            position: relative;
+            width: 281mm;
+            height: 404mm;
+            margin: 0 auto;
+            background: white;
+            border: 1.2mm solid var(--ink);
+            border-radius: 3mm;
+            padding: 15mm;
+            box-shadow: 0 3px 14px #0002
+        }
+
+        .board-content {
+            height: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1fr);
+            gap: 0
+        }
+
+        .board-left {
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2mm
+        }
+
+        .board-heading { margin: 0; height: 6mm; flex: none; font-size: 10pt; text-align: center; letter-spacing: .04em; }
+
+        .score-track {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(22, minmax(0, 1fr));
+            grid-template-rows: repeat(30, minmax(0, 1fr));
+            pointer-events: none
+        }
+
+        .score-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: .35mm solid var(--ink);
+            font-size: 16pt;
+            font-weight: bold;
+            background: white
+        }
+
+        .score-cell.milestone {
+            background: white
+        }
+
+        .score-cell.start {
+            background: white;
+            color: var(--ink)
+        }
+
+        .score-cell small {
+            font-size: 8pt;
+            margin-left: 2mm
+        }
+
+        .main {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden
+        }
+
+        .sphere-panel {
+            position: absolute;
+            width: 216mm;
+            height: 216mm;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: grid;
+            place-items: center
+        }
+
+        .sphere {
+            display: block;
+            width: 100%;
+            height: 100%
+        }
+
+        .sphere circle,
+        .sphere line {
+            fill: none;
+            stroke: #78837c;
+            stroke-width: 1.4
+        }
+
+        .sphere .major {
+            stroke: var(--ink);
+            stroke-width: 2.6
+        }
+
+        .sphere .number {
+            font: 700 17px Arial, sans-serif;
+            fill: var(--ink);
+            stroke: none;
+            text-anchor: middle;
+            dominant-baseline: middle
+        }
+
+        .sphere .layer-icon {
+            stroke: none
+        }
+
+        .sphere .map-die rect {
+            fill: white;
+            stroke: var(--ink);
+            stroke-width: 1.5
+        }
+
+        .sphere .map-die .pip {
+            fill: var(--ink);
+            stroke: none
+        }
+
+        .sphere .zone-label {
+            font: 900 18px Arial, sans-serif;
+            fill: var(--ink);
+            stroke: white;
+            stroke-width: 4;
+            paint-order: stroke;
+            letter-spacing: .7px;
+            text-anchor: middle;
+            dominant-baseline: middle
+        }
+
+        .zone {
+            position: absolute;
+            width: 123mm;
+            height: auto;
+            padding: 1.5mm;
+            border: .5mm solid #000;
+            border-radius: 3.5mm;
+            background: white;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 86mm;
+            gap: 1mm;
+            z-index: 1
+        }
+
+        .zone-a {
+            left: 0;
+            top: 0
+        }
+
+        .zone-b {
+            right: 0;
+            top: 0
+        }
+
+        .zone-c {
+            right: 0;
+            bottom: 0
+        }
+
+        .zone-d {
+            left: 0;
+            bottom: 0
+        }
+
+        .zone h2 {
+            grid-column: 1 / -1;
+            margin: 0;
+            text-align: center;
+            color: var(--ink);
+            font-size: 7pt;
+            letter-spacing: .06em;
+            text-transform: uppercase
+        }
+
+        .zone-slots {
+            min-height: 0;
+            flex: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            height: 64mm;
+            gap: .7mm
+        }
+
+        .support-slot {
+            height: 100%;
+            align-self: center;
+            border: .3mm dashed #aab3ac;
+            border-radius: 1mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .3mm;
+            font-size: 5.5pt;
+            color: #66716a;
+            text-align: center
+        }
+
+        .support-icon {
+            width: 7mm;
+            height: 7mm;
+            object-fit: contain
+        }
+
+        /* Medidas físicas a escala 1:1: Mini USA de 41 × 63 mm más holgura. */
+        .objective-slots {
+            display: grid;
+            grid-template-columns: repeat(2, 42mm);
+            gap: 2mm;
+            justify-content: center;
+            margin-top: 0;
+        }
+
+        .objective-slot {
+            width: 42mm;
+            height: 64mm;
+            border: .3mm dashed var(--line);
+            border-radius: 2mm;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            color: #66716a;
+            font-size: 8pt;
+            line-height: 1.5;
+        }
+
+        .print-page {
+            width: 281mm;
+            height: 404mm;
+            margin: 0 auto;
+            display: grid;
+            place-items: center;
+            background: white
+        }
+
+        .poster {
+            zoom: 1;
+            margin: 0
+        }
+
+        @page {
+            size: A3 portrait;
+            margin: 0
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white
+            }
+
+            .toolbar {
+                display: none
+            }
+
+            .print-page {
+                width: 297mm;
+                height: 420mm;
+                margin: 0;
+                padding-top: 0;
+                break-inside: avoid
+            }
+
+            .poster {
+                zoom: 1;
+                box-shadow: none;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact
+            }
+        }
+
+        @media screen and (max-width:1000px) {
+            body {
+                overflow-x: auto
+            }
+
+            .print-page {
+                margin-left: 0;
+                margin-right: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="toolbar">
+        <h1>ESFERA DE DYSON · A3 vertical · 297 × 420 mm · Imprimir al 100 %</h1><button onclick="window.print()">Imprimir / guardar PDF</button>
+    </header>
+    <div class="print-page">
+        <main class="poster">
+            <nav class="score-track" id="score-track"
+                aria-label="Recorrido de puntuación de 0 a 99, en sentido horario"></nav>
+            <div class="board-content">
+                <div class="board-left">
+                    <h1 class="board-heading">SYNCRODYSON - MAPA SECUENCIA PRINCIPAL</h1>
+                    <section class="main">
+                        <article class="zone zone-a">
+                            <h2>Cuadrante Alpha - soporte</h2>
+                            <div class="zone-slots">
+                                <div class="support-slot"><img class="support-icon" src="./iconos/CO-control.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/SN-sensores.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                            </div>
+                            <div class="objective-slots" aria-label="Dos cartas de objetivos Mini USA">
+                                <div class="objective-slot">Objetivo 1<br>Mini USA · 41 × 63 mm</div>
+                                <div class="objective-slot">Objetivo 2<br>Mini USA · 41 × 63 mm</div>
+                            </div>
+                        </article>
+                        <article class="zone zone-b">
+                            <h2>Cuadrante Beta - soporte</h2>
+                            <div class="zone-slots">
+                                <div class="support-slot"><img class="support-icon" src="./iconos/CO-control.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/SN-sensores.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                            </div>
+                            <div class="objective-slots" aria-label="Dos cartas de objetivos Mini USA">
+                                <div class="objective-slot">Objetivo 1<br>Mini USA · 41 × 63 mm</div>
+                                <div class="objective-slot">Objetivo 2<br>Mini USA · 41 × 63 mm</div>
+                            </div>
+                        </article>
+                        <div class="sphere-panel"><svg class="sphere" id="sphere" viewBox="-62 -62 1124 1124" role="img"
+                                aria-label="Esfera de Dyson con dieciséis sectores y cuatro cuadrantes"></svg></div>
+                        <article class="zone zone-c">
+                            <h2>Cuadrante Gamma - soporte</h2>
+                            <div class="zone-slots">
+                                <div class="support-slot"><img class="support-icon" src="./iconos/CO-control.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/SN-sensores.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                            </div>
+                            <div class="objective-slots" aria-label="Dos cartas de objetivos Mini USA">
+                                <div class="objective-slot">Objetivo 1<br>Mini USA · 41 × 63 mm</div>
+                                <div class="objective-slot">Objetivo 2<br>Mini USA · 41 × 63 mm</div>
+                            </div>
+                        </article>
+                        <article class="zone zone-d">
+                            <h2>Cuadrante Delta - soporte</h2>
+                            <div class="zone-slots">
+                                <div class="support-slot"><img class="support-icon" src="./iconos/CO-control.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/SN-sensores.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                                <div class="support-slot"><img class="support-icon" src="./iconos/MN-mantenimiento.svg"
+                                        alt=""></div>
+                            </div>
+                            <div class="objective-slots" aria-label="Dos cartas de objetivos Mini USA">
+                                <div class="objective-slot">Objetivo 1<br>Mini USA · 41 × 63 mm</div>
+                                <div class="objective-slot">Objetivo 2<br>Mini USA · 41 × 63 mm</div>
+                            </div>
+                        </article>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script>
+        const track = document.getElementById('score-track'), scorePositions = [];
+        for (let col = 1; col <= 22; col++)scorePositions.push([col, 1]);
+        for (let row = 2; row <= 30; row++)scorePositions.push([22, row]);
+        for (let col = 21; col >= 1; col--)scorePositions.push([col, 30]);
+        for (let row = 29; row >= 2; row--)scorePositions.push([1, row]);
+        scorePositions.forEach(([col, row], score) => {
+            const cell = document.createElement('div');
+            cell.className = 'score-cell' + (score === 0 ? ' start' : score % 5 === 0 ? ' milestone' : '');
+            cell.style.gridColumn = col; cell.style.gridRow = row; cell.textContent = score;
+            if (score === 0) { const arrow = document.createElement('small'); arrow.textContent = '\u2192'; cell.append(arrow) }
+            track.append(cell);
+        });
+        // Ajuste moderado: punto medio entre anchos iguales y superficies iguales.
+        const svg = document.getElementById('sphere'), ns = 'http://www.w3.org/2000/svg', cx = 500, cy = 500, rings = Array.from({ length: 6 }, (_, i) => (135 + i * 70 + Math.sqrt(135 ** 2 + i * (485 ** 2 - 135 ** 2) / 5)) / 2), icons = ['ES-estructura.svg', 'FV-fotovoltaico.svg', 'TS-transmision.svg', 'RF-refrigeracion.svg', 'MO-microondas.svg'];
+        function node(name, attrs = {}) { const el = document.createElementNS(ns, name); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el }
+        function mapDie(value, x, y, label) {
+            const faces = {
+                1: [[0, 0]],
+                2: [[-7, -7], [7, 7]],
+                3: [[-7, -7], [0, 0], [7, 7]],
+                4: [[-7, -7], [7, -7], [-7, 7], [7, 7]],
+                5: [[-7, -7], [7, -7], [0, 0], [-7, 7], [7, 7]]
+            };
+            const die = node('g', { class: 'map-die', transform: `translate(${x} ${y}) scale(0.65)`, role: 'img', 'aria-label': label, 'data-value': value });
+            die.append(node('rect', { x: -15, y: -15, width: 30, height: 30, rx: 4 }));
+            for (const [px, py] of faces[value]) die.append(node('circle', { cx: px, cy: py, r: 2.4, class: 'pip' }));
+            return die;
+        }
+        for (let i = 0; i < rings.length; i++)svg.append(node('circle', { cx, cy, r: rings[i], class: i === 0 || i === rings.length - 1 ? 'major' : '' }));
+        function polar(deg, r) { const a = deg * Math.PI / 180; return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r } }
+        const zones = [{ name: 'Alpha', start: 180, end: 270, sweep: 1 }, { name: 'Beta', start: 270, end: 360, sweep: 1 }, { name: 'Gamma', start: 90, end: 0, sweep: 0 }, { name: 'Delta', start: 180, end: 90, sweep: 0 }], defs = node('defs');
+        for (let i = 0; i < zones.length; i++) { const zone = zones[i], a = polar(zone.start, 105), b = polar(zone.end, 105); defs.append(node('path', { id: `arc-${i}`, d: `M${a.x} ${a.y} A105 105 0 0 ${zone.sweep} ${b.x} ${b.y}` })) }
+        svg.append(defs);
+        for (let i = 0; i < zones.length; i++) { const zone = zones[i], label = node('text', { class: 'zone-label' }), path = node('textPath', { href: `#arc-${i}`, 'startOffset': '50%' }); path.innerHTML = zone.name; label.append(path); svg.append(label) }
+        zones.forEach((zone, i) => {
+            const position = polar((zone.start + zone.end) / 2, 72);
+            svg.append(mapDie(i + 1, position.x, position.y, `Cuadrante ${zone.name}: dado ${i + 1}`));
+        });
+        const sectionsPerQuadrant = 4, sectionCount = zones.length * sectionsPerQuadrant, sectionAngle = 2 * Math.PI / sectionCount;
+        for (let s = 0; s < sectionCount; s++) {
+            const angle = -Math.PI / 2 + s * sectionAngle, midAngle = angle + sectionAngle / 2, ux = Math.cos(angle), uy = Math.sin(angle), outer = 500;
+            const isZoneEdge = s % sectionsPerQuadrant === 0, lineStart = isZoneEdge ? 103 : rings[0], lineEnd = isZoneEdge ? 525 : outer;
+            svg.append(node('line', { x1: cx + ux * lineStart, y1: cy + uy * lineStart, x2: cx + ux * lineEnd, y2: cy + uy * lineEnd, class: isZoneEdge ? 'major' : '' }));
+            const sector = s % sectionsPerQuadrant + 1, quadrant = ['Beta', 'Gamma', 'Delta', 'Alpha'][Math.floor(s / sectionsPerQuadrant)];
+            const labelX = cx + Math.cos(midAngle) * 525, labelY = cy + Math.sin(midAngle) * 525;
+            const index = node('text', { x: labelX - 12, y: labelY, class: 'number' });
+            index.textContent = String(s + 1).padStart(2, '0');
+            svg.append(index);
+            svg.append(mapDie(sector, labelX + 12, labelY, `Sector ${sector} de ${quadrant}: dado ${sector}`));
+            for (let layer = 0; layer < 5; layer++) {
+                const r = (rings[layer] + rings[layer + 1]) / 2, x = cx + Math.cos(midAngle) * r, y = cy + Math.sin(midAngle) * r;
+                svg.append(node('image', { x: x - 10, y: y - 10, width: 20, height: 20, href: `./iconos/${icons[layer]}`, class: 'layer-icon' }));
+            }
+        }
+        svg.append(node('image', { x: cx - 54, y: cy - 54, width: 108, height: 108, href: './iconos/SO-sol.svg' }));
+    </script>
+</body>
+
+</html>

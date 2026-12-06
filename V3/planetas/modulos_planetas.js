@@ -1,29 +1,5 @@
 window.modulosPlanetas = [
   {
-    id: 'P201',
-    revisada: 1,
-    tecnica_requiere: { HAB: 1, SEN: 1 },
-    "tecnica_otorga": {
-      "PL": 1
-    },
-    nombre: 'Puesto avanzado',
-    tipo: 'planeta',
-    puntos: '1 [PI] [/] [SC]',
-    bono: "1 [DA] / 1 [MS] [y] 1 [PC]",
-    puntos_carta: 0,
-    tecnica_tokens: 1,
-    puntos_capas: 0,
-    puntos_ingenieros: 0,
-    puntos_otros: 5,
-    discos_planeta: 1,
-    copias: 1,
-    efecto: '[DA] Coloca un disco en un planeta o toma 3 [MS] fichas de misión y coloca una junto a un disco tuyo en un planeta. \nLuego [PC] mira una carta a tu elección de ese planeta y obten 1 [PI] punto por cada seccion completa [SC] en la esfera.\nObtén 1 [FT] ficha de técnica.',
-    etapas: [
-      { m: { Ti: 2, Fe: 3, Al: 3, Si: 2 }, o: { AI: 1, Tr: 1, LJ: 1 } }
-    ],
-    destino: 'completados'
-  },
-  {
     id: 'P202',
     revisada: 1,
     nota_balance: 'Materiales y costos de las etapas 1 y 3 provisionales.',

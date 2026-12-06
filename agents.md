@@ -8,3 +8,4 @@ ignora V1 excepto orden expresa
 - Cuando la carta pasa al jugador de la derecha, termina el efecto con un salto de línea y «Luego debes darle esta carta al jugador a tu derecha.» (en el archivo JavaScript: `\nLuego debes darle esta carta al jugador a tu derecha.`).
 - No cambies `revisada` por ajustes de redacción. Las dudas de reglas se anotan debajo de ese campo.
 - El símbolo `[=<]` significa «menor o igual» y fija el máximo de cuadrantes distintos. Ejemplo: `[=<]2[QU]` permite colocar todo en el mismo cuadrante o repartirlo entre hasta 2 cuadrantes distintos. Úsalo para «hasta N cuadrantes»; conserva las condiciones que exigen exactamente N cuadrantes y las referencias al mismo cuadrante.
+- Ignora V!,v2,v3, etc

@@ -16,7 +16,7 @@ final class Market
             ['Nd', 'Neodimio', 'Tierras raras', 5, 9, 15, '#e72e98'],
             ['Gd', 'Gadolinio', 'Tierras raras', 3, 6, 10, '#28b8b0'],
             ['Er', 'Erbio', 'Tierras raras', 3, 6, 10, '#ef8c32'],
-            ['Ce', 'Cerio', 'Tierras raras', 3, 6, 10, '#b47745'],
+            ['Ce', 'Cerio', 'Tierras raras', 3, 6, 10, '#8650c0'],
             ['H2SO4', 'Ácido sulfúrico', 'Reactivos', 2, 3, 5, '#b89ef7'],
             ['HCl', 'Ácido clorhídrico', 'Reactivos', 2, 3, 5, '#8eafff'],
             ['Tr', 'Transporte', 'Servicios', 4, 7, 15, '#72a9fa'],

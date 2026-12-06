@@ -1091,42 +1091,6 @@ window.modulos = [
     ]
   },
   {
-    "id": "P026",
-    "descripcion": "Paneles que alimentan los equipos locales con electricidad de origen solar.",
-    "revisada": 1,
-    "tecnica_requiere": {
-      "FOT": 1
-    },
-    "tecnica_otorga": {},
-    "tecnica_tokens": 1,
-    "nombre": "Paneles solares",
-    "tipo": "generador",
-    "puntos": "0 [PI]",
-    "puntos_carta": 0,
-    "puntos_capas": 0,
-    "puntos_ingenieros": 0,
-    "puntos_otros": 2,
-    "copias": 4,
-    "discos": 0,
-    "bono": "+2 [PE]",
-    "disco_soporte": 0,
-    "efecto": "Aumenta en 2 tu [PE] producción de energía.\nObtén 1 [FT] ficha de técnica, luego puedes devolver esta carta a tu mano.",
-    "destino": "mano",
-    "etapas": [
-      {
-        "m": {
-          "Si": 2,
-          "Al": 1,
-          "Cu": 1
-        },
-        "o": {
-          "IM": 1,
-          "En": 1
-        }
-      }
-    ]
-  },
-  {
     "id": "P027",
     "descripcion": "Termopares convierten en electricidad el calor de la desintegración radiactiva.",
     "revisada": 1,
