@@ -226,7 +226,7 @@
   function refineries() {
     const ready=game.refineriesReady?.[game.me]===true;
     const disabled=ready||busy||!!readLocal(pendingKey);
-    return `<section class="p-4" aria-labelledby="refineries-notice"><h1 class="card-title" id="refineries-notice">Producciones sin uso</h1><p>En la fase 2 (Refinerías), cada productor grande que esté aquí genera 1 recurso de su mismo color.</p><div aria-live="polite"><button type="button" class="btn btn-primary" data-command="refineries-ready" ${disabled?'disabled':''}>${ready?'Listo · esperando al resto':'Listo'}</button></div></section>`;
+    return `<section class="p-4" aria-labelledby="refineries-notice"><h1 class="card-title" id="refineries-notice">Producciones sin uso</h1><p>En la fase 2 (Refinerías), cada productor grande que esté en productores sin uso genera 1 recurso de su mismo color.</p><div aria-live="polite"><button type="button" class="btn btn-primary" data-command="refineries-ready" ${disabled?'disabled':''}>${ready?'Listo · esperando al resto':'Listo'}</button></div></section>`;
   }
   function minePurchase() {
     const disabled=busy||!!readLocal(pendingKey);
@@ -247,7 +247,8 @@
   }
   function marketPrices() {
     if(game.phase==='planning') return resourceGroups();
-    return `<details id="closing-prices" class="card closing-prices mb-3" data-context="${esc(game.code+':'+game.round+':'+game.phase)}"><summary class="card-header"><span class="card-title">Precios de cierre</span></summary><div class="closing-prices-body"><p class="text-secondary small p-3 mb-0">Un mismo precio para todos. El agente externo cubre las diferencias.</p>${resourceGroups()}</div></details>`;
+    const title=game.phase==='execution'?'Compra de emergencia':'Precios de cierre';
+    return `<details id="closing-prices" class="card closing-prices mb-3" data-context="${esc(game.code+':'+game.round+':'+game.phase)}"><summary class="card-header"><span class="card-title">${title}</span></summary><div class="closing-prices-body"><p class="text-secondary small p-3 mb-0">Un mismo precio para todos. El agente externo cubre las diferencias.</p>${resourceGroups()}</div></details>`;
   }
   function marketView() {
     if(game.phase==='mine-purchase') return phaseCard(minePurchase());
