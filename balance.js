@@ -1,5 +1,5 @@
 // Supuestos de balance; no modifican las reglas ni los puntos impresos.
-const supuestosBalance={puntosDisco:3,puntosSoporte:9,puntosDiscoPlaneta:6,costoIngenieroAnclado:4,costoIngeniero:4,costoEnergia:2,costoTransporte:7,factorEtapa:1.5};
+const supuestosBalance={puntosDisco:3,puntosSoporte:9,puntosDiscoPlaneta:6,costoIngenieroAnclado:4,costoIngeniero:4,costoEnergia:2,costoTransporte:7};
 const recursosBasicos=['Fe','Cu','Si','Ti','Al','C'];
 function recursosBasicosEtapa(etapa){return recursosBasicos.reduce((total,id)=>total+(Number(etapa.m?.[id])||0),0);}
 const codigosIngenieros=['II','IQ','IE','IM','IS','AE','AM','AQ','AS','AI','EE','EM','EQ','SX','EI'];
@@ -29,7 +29,7 @@ function balanceModulo(m){
    else costosOperativos.otros+=n*costoOperativo(id);
   }
  }
- const costo=costoModulo(m),etapas=m.etapas.length,factor=Math.pow(supuestosBalance.factorEtapa,etapas),costoAjustado=costo*factor;
+ const costo=costoModulo(m),etapas=m.etapas.length,factor=window.factorEtapa**etapas,costoAjustado=costo*factor;
  const coef=base?costoAjustado/base:null;
  return {carta,capas,ingenieros,otros,aproximados,discos,soporte,discosPlaneta,base,materiales,costosOperativos,operativos:costo-materiales,costo,etapas,factor,costoAjustado,coef};
 }
@@ -45,7 +45,7 @@ function diagnosticoBalance(m,b){
   `Costo de transporte: $${numero(b.costosOperativos.transporte)}`,
   ...(b.costosOperativos.otros?[`Costo de otros operativos: $${numero(b.costosOperativos.otros)}`]:[]),
   `Costo total: $${numero(b.costo)}`,
-  `Etapas: ${b.etapas}; factor: 1,7 ^ ${b.etapas} = ${numero(b.factor)}`,
+  `Etapas: ${b.etapas}; factor: ${window.factorEtapa.toLocaleString('es-AR')} ^ ${b.etapas} = ${numero(b.factor)}`,
   `Costo multiplicado por etapas: $${numero(b.costoAjustado)}`,
   '',
   `Puntos de carta (fijos): ${numero(b.carta)}`,

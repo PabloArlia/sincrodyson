@@ -36,6 +36,11 @@ body { min-width:320px; font-feature-settings:"tnum"; }
 .phase-tabs .nav-item { flex:1 1 0; min-width:0; }
 .phase-tabs .nav-item:last-child { flex-grow:1.5; }
 .phase-tabs .nav-link { justify-content:center; padding-inline:.2rem; font-size:clamp(.6rem,2.6cqw,.8rem); white-space:nowrap; }
+.phase-tabs-with-mines .nav-item { flex-basis:auto; }
+.phase-tabs-with-mines .nav-link { font-size:clamp(.6rem,2.3cqw,.8rem); }
+@container (max-width:350px) {
+  .phase-tabs-with-mines.nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 .phase-pane > .card:first-child { border:0; border-radius:0; }
 .phase-pane > .stock-panel:first-child { padding:1rem; }
 .phase-pane > .card:last-child { margin-bottom:0!important; }
@@ -94,6 +99,8 @@ button:disabled { cursor:default; }
 .track-cover { position:absolute; width:23px; height:23px; object-fit:contain; filter:grayscale(1) invert(.85); }
 .maintenance-circle.uncovered .track-cover { display:none; }
 .maintenance-circle.covered .track-value { visibility:hidden; }
+.maintenance-circle[data-maintenance-track="operatingCosts"] .track-value { visibility:visible; }
+.maintenance-circle[data-maintenance-track="operatingCosts"] .track-cover { display:none; }
 .maintenance-circle:disabled { cursor:default; opacity:.65; }
 .engineer-track .maintenance-circle { width:46px; height:68px; border:0; border-radius:5px; background:transparent; padding:0; display:flex; flex-direction:column; justify-content:flex-end; gap:3px; }
 .engineer-track .track-engineer { width:38px; height:45px; object-fit:contain; filter:grayscale(1) invert(.85); }

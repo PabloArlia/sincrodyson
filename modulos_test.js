@@ -103,7 +103,7 @@ window.modulos = [
         "m": {
           "Cu": 2,
           "Al": 2,
-          "Ce": 1
+          "Er": 1
         },
         "o": {
           "IS": 1,
@@ -131,9 +131,9 @@ window.modulos = [
     "puntos_otros": 8,
     "copias": 3,
     "discos": 0,
-    "bono": "-4 [PE] + 4[II] [/] [CN]",
+    "bono": "-4 [En] + 4[II] [/] [CN]",
     "disco_soporte": 0,
-    "efecto": "Disminuye en 4 tu [PE] y coloca hasta 4 [II] ingenieros a eleccion de la reserva en tus barracas sin gastar fichas de contratación; por cada ingeniero no disponible obten 1 ficha de contratacion [CN].",
+    "efecto": "Gasta 4 [En] fichas de energía y coloca hasta 4 [II] ingenieros a eleccion de la reserva en tus barracas sin gastar fichas de contratación; por cada ingeniero no disponible obten 1 ficha de contratacion [CN].",
     "destino": "completados",
     "etapas": [
       {
@@ -394,7 +394,7 @@ window.modulos = [
         "m": {
           "Si": 5,
           "Cu": 3,
-          "Gd": 1
+          "Nd": 1
         },
         "o": {
           "IQ": 2,
@@ -488,7 +488,7 @@ window.modulos = [
       {
         "m": {
           "Cu": 3,
-          "Gd": 1,
+          "Nd": 1,
           "Al": 2
         },
         "o": {
@@ -529,7 +529,7 @@ window.modulos = [
       {
         "m": {
           "Ti": 1,
-          "Ce": 1,
+          "Er": 1,
           "Si": 4,
           "Cu": 1,
           "Al": 5
@@ -542,9 +542,8 @@ window.modulos = [
       },
       {
         "m": {
-          "Gd": 1,
+          "Nd": 2,
           "Ti": 1,
-          "Nd": 1,
           "Al": 2
         },
         "o": {
@@ -623,7 +622,7 @@ window.modulos = [
         "m": {
           "C": 10,
           "Si": 3,
-          "Ce": 1
+          "Er": 1
         },
         "o": {
           "IQ": 2,
@@ -665,7 +664,7 @@ window.modulos = [
         "m": {
           "C": 12,
           "Cu": 4,
-          "Gd": 1
+          "Nd": 1
         },
         "o": {
           "IQ": 2,
@@ -717,7 +716,7 @@ window.modulos = [
         "m": {
           "Ti": 2,
           "Al": 3,
-          "Ce": 1
+          "Er": 1
         },
         "o": {
           "IE": 1,
@@ -987,7 +986,7 @@ window.modulos = [
         "m": {
           "Si": 4,
           "Al": 2,
-          "Ce": 1
+          "Er": 1
         },
         "o": {
           "IQ": 1,
@@ -1061,8 +1060,7 @@ window.modulos = [
       {
         "m": {
           "Al": 2,
-          "Nd": 1,
-          "Gd": 1
+          "Nd": 2
         },
         "o": {
           "AM": 1,
@@ -1127,7 +1125,7 @@ window.modulos = [
           "Cu": 2,
           "Al": 2,
           "Si": 2,
-          "Ce": 1
+          "Er": 1
         },
         "o": {
           "IM": 1,
@@ -1158,9 +1156,8 @@ window.modulos = [
         "m": {
           "Ti": 1,
           "Fe": 1,
-          "Gd": 1,
-          "Cu": 3,
-          "Nd": 1
+          "Nd": 2,
+          "Cu": 3
         },
         "o": {
           "IQ": 1,
@@ -1246,7 +1243,7 @@ window.modulos = [
       {
         "m": {
           "Al": 2,
-          "Gd": 2,
+          "Nd": 2,
           "Fe": 1
         },
         "o": {
@@ -1288,7 +1285,7 @@ window.modulos = [
       {
         "m": {
           "Al": 2,
-          "Ce": 1,
+          "Er": 1,
           "Fe": 2
         },
         "o": {
@@ -1373,8 +1370,7 @@ window.modulos = [
         "m": {
           "Ti": 2,
           "Fe": 3,
-          "Nd": 1,
-          "Gd": 1
+          "Nd": 2
         },
         "o": {
           "IQ": 1,
@@ -1457,7 +1453,7 @@ window.modulos = [
       {
         "m": {
           "Si": 4,
-          "Ce": 2
+          "Er": 2
         },
         "o": {
           "MO": 1,
@@ -1530,7 +1526,7 @@ window.modulos = [
           "Ti": 2,
           "Al": 1,
           "Cu": 2,
-          "Ce": 1
+          "Er": 1
         },
         "o": {
           "FV": 1,
@@ -1659,7 +1655,7 @@ window.modulos = [
         "m": {
           "Al": 2,
           "Si": 2,
-          "Ce": 2
+          "Er": 2
         },
         "o": {
           "RF": 1,
@@ -1688,7 +1684,7 @@ window.modulos = [
       {
         "m": {
           "Cu": 2,
-          "Gd": 1,
+          "Nd": 1,
           "Fe": 1
         },
         "o": {
@@ -1731,7 +1727,7 @@ window.modulos = [
     "etapas": [
       {
         "m": {
-          "Gd": 1,
+          "Nd": 1,
           "Cu": 2,
           "Si": 4
         },

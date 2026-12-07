@@ -14,12 +14,12 @@
 }
 </style></head><body>
 <div class="toolbar"><button id="generate">↻ Generar otras 9 cartas</button><button onclick="window.print()">Imprimir / PDF</button><label><input type="checkbox" id="ink" checked> Color solo en fichas</label><small>Tarot vertical · 64 × 120 mm · 6 cartas por hoja A4</small></div>
-<p class="hint">Valor objetivo: 1 licencia ≈ $15, 2 ≈ $22, 3 ≈ $30, con una variación de −$3 a +$3. Las tierras raras aportan solo ⅓ de su precio al valor efectivo, porque requieren reactivos. Cada carta contiene 2–5 recursos comunes distintos y, como máximo, una tierra rara. Tamaño variable de 4 a 7 casillas; el valor objetivo aumenta $2 por cada casilla menos de 7. Reactivos: HCl para Gd y Er; H₂SO₄ para Ce y Nd.</p>
+<p class="hint">Valor objetivo: 1 licencia ≈ $15, 2 ≈ $22, 3 ≈ $30, con una variación de −$3 a +$3. Las tierras raras aportan solo ⅓ de su precio al valor efectivo, porque requieren reactivos. Cada carta contiene 2–5 recursos comunes distintos y, como máximo, una tierra rara. Tamaño variable de 4 a 7 casillas; el valor objetivo aumenta $2 por cada casilla menos de 7. Reactivos: HCl para Er y H₂SO₄ para Nd.</p>
 <main id="sheet" class="sheet"></main>
 <script>
 const basics=[{id:'Fe',name:'Hierro',price:1,color:'#d84242'},{id:'Cu',name:'Cobre',price:3,color:'#3977dc'},{id:'Si',name:'Silicio',price:2,color:'#f0d54d'},{id:'Ti',name:'Titanio',price:6,color:'#58a85c'},{id:'Al',name:'Aluminio',price:3,color:'#292929'},{id:'C',name:'Carbono',price:1,color:'#ffffff'}];
-const rares=[{id:'Nd',name:'Neodimio',price:8,color:'#e345ad'},{id:'Gd',name:'Gadolinio',price:8,color:'#42c5c1'},{id:'Er',name:'Erbio',price:12,color:'#ec933c'},{id:'Ce',name:'Cerio',price:7,color:'#8650c0'}];
-const reactivosPorTierra={Nd:'H₂SO₄',Gd:'HCl',Er:'HCl',Ce:'H₂SO₄'};
+const rares=[{id:'Nd',name:'Neodimio',price:8,color:'#e345ad'},{id:'Er',name:'Erbio',price:12,color:'#ec933c'}];
+const reactivosPorTierra={Nd:'H₂SO₄',Er:'HCl'};
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 const target={1:15,2:22,3:30};

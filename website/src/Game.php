@@ -17,6 +17,7 @@ final class Game
             'project-sell' => ['label' => 'Venta de proyectos', 'unitAmount' => 200],
             'engineer-hire' => ['label' => 'Contratación de ingenieros', 'unitAmount' => -500],
             'engineer-fire' => ['label' => 'Despido de ingenieros', 'unitAmount' => 0],
+            'mine-buy' => ['label' => 'Compra de yacimiento', 'unitAmount' => -500],
         ];
     }
 
@@ -27,15 +28,14 @@ final class Game
 
     public static function maintenanceRules(): array
     {
-        return ['mines' => [-100, -300, -600, -1000, -1500, -2000],
-            'discs' => range(1000, 4200, 200),
-            'barracks' => [200, 400, 600, 800, 1000, 1300, 1500, 1800, 2000, 2300, 2500, 3000],
+        return ['discs' => range(1000, 4200, 200),
+            'operatingCosts' => [-600, -800, -1000, -1200, -1500, -1700, -1800, -2000, -2300, -2500, -2800, -3000, -3500, -4000, -4500, -5000, -5500],
             'supportPerEngineer' => 100];
     }
 
     private static function emergencyPrices(array $s): array
     {
-        $prices = array_column($s['catalog'], 'max', 'id');
+        $prices = array_column(array_intersect_key($s['catalog'], Market::catalog()), 'max', 'id');
         foreach (self::engineerTypes() as $id => $name) $prices[$id] = 700;
         $prices['project'] = -self::tradeRules()['project-buy']['unitAmount'];
         return $prices;
@@ -47,7 +47,26 @@ final class Game
             $s['catalog'][$id] ??= $resource;
             $s['catalog'][$id]['color'] = $resource['color'];
             $s['catalog'][$id]['max'] = $resource['max'];
+            unset($s['catalog'][$id]['buyable']);
             $s['history'][$id] ??= Market::warmup([$id => $resource], $s['seed'])[$id];
+        }
+        // Una liquidación abierta conserva los recursos y precios con los que se cerró ese mercado.
+        if ($s['phase'] === 'settlement') return;
+        $retired = ['Gd' => 'Nd', 'Ce' => 'Er', 'H2SO4' => null, 'HCl' => null, 'FT' => null, 'En' => null];
+        foreach ($retired as $previous => $replacement) {
+            unset($s['catalog'][$previous], $s['history'][$previous]);
+            foreach ($s['players'] as &$player) {
+                foreach (['orders', 'debts'] as $field) {
+                    if (!isset($player[$field][$previous])) continue;
+                    $previousQuantity = $player[$field][$previous];
+                    unset($player[$field][$previous]);
+                    if ($replacement === null) continue;
+                    $quantity = ($player[$field][$replacement] ?? 0) + $previousQuantity;
+                    if ($quantity === 0) unset($player[$field][$replacement]);
+                    else $player[$field][$replacement] = $quantity;
+                }
+            }
+            unset($player);
         }
     }
 
@@ -139,8 +158,8 @@ final class Game
         if (!is_array($input)) throw new GameError('Órdenes inválidas.');
         $out = [];
         foreach ($input as $id => $qty) {
-            if ($id !== 'project' && !isset(self::engineerTypes()[$id])) throw new GameError('Proyecto o tipo de ingeniero desconocido.');
-            $qty = self::integer($qty, -1000000, 1000000);
+            if ($id !== 'project' && $id !== 'mine' && !isset(self::engineerTypes()[$id])) throw new GameError('Tipo de compra o venta desconocido.');
+            $qty = $id === 'mine' ? self::integer($qty, 0, 1) : self::integer($qty, -1000000, 1000000);
             if ($qty !== 0) $out[$id] = $qty;
         }
         return $out;
@@ -150,7 +169,11 @@ final class Game
     {
         $amount = 0;
         foreach ($orders as $id => $qty) {
-            $operation = $id === 'project' ? ($qty > 0 ? 'project-buy' : 'project-sell') : ($qty > 0 ? 'engineer-hire' : 'engineer-fire');
+            $operation = match ($id) {
+                'mine' => 'mine-buy',
+                'project' => $qty > 0 ? 'project-buy' : 'project-sell',
+                default => $qty > 0 ? 'engineer-hire' : 'engineer-fire',
+            };
             $amount += abs($qty) * $rules[$operation]['unitAmount'];
         }
         return $amount;
@@ -189,12 +212,20 @@ final class Game
                 if (StockMarket::enabled($s)) $p['stockOrders'] = $stockOrders;
                 if ($action === 'pass') {
                     $p['pass'] = ++$s['passCounter'];
-                    if (count(array_filter($s['players'], fn($x) => $x['pass'] !== null)) === count($s['players'])) self::closeMarket($s);
+                    if (count(array_filter($s['players'], fn($x) => $x['pass'] !== null)) === count($s['players'])) {
+                        $s['refineriesReady'] = [];
+                        $s['phase'] = 'refineries';
+                    }
                 }
                 break;
             case 'unpass':
                 self::phase($s, 'planning');
                 $p['pass'] = null;
+                break;
+            case 'refineries-ready':
+                self::phase($s, 'refineries');
+                $s['refineriesReady'][$p['id']] = true;
+                if (count($s['refineriesReady']) === count($s['players'])) self::closeMarket($s);
                 break;
             case 'settle':
                 self::phase($s, 'settlement');
@@ -231,8 +262,14 @@ final class Game
                     }
                     unset($person);
                     $s['markets'][] = $s['settlement'] + ['round' => $s['round']];
-                    $s['phase'] = 'execution';
+                    $s['phase'] = empty($s['settlement']['mineBuyers']) ? 'execution' : 'mine-purchase';
+                    self::updateCatalog($s);
                 }
+                break;
+            case 'finish-mine-purchase':
+                self::phase($s, 'mine-purchase');
+                if (!$host) throw new GameError('Solo el anfitrión puede avanzar de fase.', 403);
+                $s['phase'] = 'execution';
                 break;
             case 'repay':
                 self::phase($s, 'planning', 'execution', 'maintenance');
@@ -286,16 +323,16 @@ final class Game
                 self::phase($s, 'maintenance');
                 if (isset($s['maintenance']['results'][$p['id']])) throw new GameError('Ya registraste el mantenimiento de esta ronda.', 409);
                 $rules = self::maintenanceRules();
-                $mines = self::integer($data['mines'] ?? null, 0, count($rules['mines']) - 1);
-                $barracks = self::integer($data['barracks'] ?? null, 0, count($rules['barracks']) - 1);
+                $operatingCosts = self::integer($data['operatingCosts'] ?? null, 0, count($rules['operatingCosts']) - 1);
                 $support = self::integer($data['support'] ?? null, 0, 14);
                 $discs = self::integer($data['discs'] ?? 0, 0, count($rules['discs']) - 1);
                 $pv = StockMarket::enabled($s) ? self::integer($data['pv'] ?? null, -1000000, 1000000) : null;
-                $amount = $rules['mines'][$mines] - $rules['barracks'][$barracks] + $support * $rules['supportPerEngineer'] + $rules['discs'][$discs];
+                $cost = $rules['operatingCosts'][$operatingCosts];
+                $amount = $cost + $support * $rules['supportPerEngineer'] + $rules['discs'][$discs];
                 self::cashChange($s, $actor, $amount);
-                $p['maintenanceChoice'] = compact('mines', 'barracks', 'support', 'discs');
+                $p['maintenanceChoice'] = compact('operatingCosts', 'support', 'discs');
                 $result = ['amount' => $amount, 'balance' => $p['cash'],
-                    'mines' => $rules['mines'][$mines], 'barracks' => $rules['barracks'][$barracks],
+                    'operatingCosts' => $cost,
                     'discs' => $discs, 'discsIncome' => $rules['discs'][$discs],
                     'support' => $support, 'supportIncome' => $support * $rules['supportPerEngineer']];
                 if (StockMarket::enabled($s)) $result['pv'] = $pv;
@@ -313,6 +350,7 @@ final class Game
                 ++$s['round']; $s['phase'] = 'planning'; $s['passCounter'] = 0;
                 foreach ($s['players'] as &$person) { $person['pass'] = null; $person['orders'] = []; $person['fixedOrders'] = []; }
                 unset($person);
+                unset($s['refineriesReady']);
                 $s['settlement'] = null;
                 $s['maintenance'] = null;
                 if (StockMarket::enabled($s)) StockMarket::beginRound($s);
@@ -338,6 +376,7 @@ final class Game
         $ordered = $s['players'];
         usort($ordered, fn($a, $b) => $a['pass'] <=> $b['pass']);
         $s['settlement'] = ['prices' => $prices, 'flows' => $flows, 'fixedRules' => self::tradeRules(), 'order' => array_column($ordered, 'id'), 'index' => 0, 'results' => []];
+        $s['settlement']['mineBuyers'] = array_column(array_filter($ordered, fn($p) => ($p['fixedOrders']['mine'] ?? 0) === 1), 'id');
         if (StockMarket::enabled($s)) StockMarket::closeMarket($s);
         $s['phase'] = 'settlement';
     }
@@ -353,7 +392,7 @@ final class Game
         foreach ($s['players'] as $i => &$p) {
             unset($p['tokenHash']);
             $p['fixedOrders'] ??= [];
-            if ($s['phase'] === 'planning' && $i !== $actor) unset($p['orders'], $p['fixedOrders'], $p['stockOrders']);
+            if (in_array($s['phase'], ['planning', 'refineries'], true) && $i !== $actor) unset($p['orders'], $p['fixedOrders'], $p['stockOrders']);
         }
         unset($p);
         return $s;

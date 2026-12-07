@@ -13,8 +13,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": "?",
-    "tecnica_tokens_balance": 6,
     "nombre": "Centro de fusión nuclear",
     "tipo": "generador",
     "puntos": "25 [PV]",
@@ -24,44 +22,25 @@ window.modulos = [
     "puntos_otros": 20,
     "copias": 1,
     "discos": 0,
-    "bono": "[TJ] [PE][=<]9 [=] +3 [PE] +2 [PI]",
+    "bono": "[TJ] [En][=<]9 [=] +3 [En] +2 [PI]",
     "disco_soporte": 0,
-    "efecto": "Todos los jugadores con 9 [PE] o menos aumentan en 3 sus [PE] producción de energía, no pueden negarse. Ganas 2 [PI] y 1 [FT] ficha de técnica por cada jugador que lo haya echo. Puedes volver a colocar el cubo en la etapa 3.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
-    "destino": "etapa:3",
-    "etapas": [
-      {
-        "m": {
-          "Cu": 3,
-          "Fe": 3
-        },
-        "o": {
-          "IQ": 1,
-          "IE": 1,
-          "En": 1
-        }
-      },
-      {
-        "m": {
-          "Ti": 3,
-          "Gd": 2
-        },
-        "o": {
-          "IE": 1,
-          "IM": 1,
-          "En": 1
-        }
-      },
-      {
-        "m": {
-          "Al": 2,
-          "Nd": 1
-        },
-        "o": {
-          "IS": 1,
-          "En": 1
-        }
-      }
-    ]
+    "efecto": "Cada jugador con 9 [En] fichas de energía disponibles o menos recibe 3 [En] fichas de energía. Ganas 2 [PI] por cada jugador que las reciba.\nPuedes quitar todos los recursos [RE].\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
+    "recursos": [
+      ["Fe", 3],
+      ["Cu", 3],
+      ["Ti", 3],
+      ["Nd", 2],
+      ["En", 2],
+      ["Al", 2, "renovable"],
+      ["Nd", 1, "renovable"],
+      ["En", 1, "renovable"]
+    ],
+    "operativos": [
+      ["IQ", 1],
+      ["IE", 1]
+    ],
+    "eficiencia": "4",
+    "destino": "repetible"
   },
   {
     "id": "P101",
@@ -76,7 +55,6 @@ window.modulos = [
       "MEG": 1,
       "FOT": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Sistema fotovoltaico de concentración",
     "tipo": "fotovoltaico",
     "puntos": "20 [PV]",
@@ -88,33 +66,20 @@ window.modulos = [
     "discos": 8,
     "bono": "1-8 [DS][FV] [=]2[QU]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en cada celda libre de [FV] Fotovoltaica de 2 cuadrantes.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Al": 5,
-          "Ti": 5,
-          "Si": 5
-        },
-        "o": {
-          "IE": 1,
-          "IM": 1,
-          "En": 3
-        }
-      },
-      {
-        "m": {
-          "Cu": 5,
-          "Si": 5
-        },
-        "o": {
-          "IE": 1,
-          "IM": 1,
-          "En": 1,
-          "Tr": 3
-        }
-      }
+    "efecto": "Coloca un disco en todas las celdas libres de [FV] Fotovoltaica de 2 cuadrantes.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
+    "recursos": [
+      ["Cu", 5],
+      ["Si", 10],
+      ["Ti", 5],
+      ["Al", 5],
+      ["Tr", 3],
+      ["En", 4]
     ],
+    "operativos": [
+      ["IE", 1],
+      ["IM", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -130,7 +95,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Células solares multiunión",
     "tipo": "fotovoltaico",
     "puntos": "15 [PV]",
@@ -142,32 +106,21 @@ window.modulos = [
     "discos": 4,
     "bono": "1-4 [DS][FV][AD] [=][QU]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en cada celda libre de [FV] Fotovoltaica de 1 cuadrante.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 15 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Si": 2,
-          "Cu": 2,
-          "Gd": 1
-        },
-        "o": {
-          "IM": 1,
-          "IQ": 1,
-          "En": 3
-        }
-      },
-      {
-        "m": {
-          "Ti": 2,
-          "Al": 2
-        },
-        "o": {
-          "IM": 1,
-          "En": 3,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en todas las celdas libres de [FV] Fotovoltaica de 1 cuadrante.\n[FJ] Al final de la partida, obtén 15 [PV] puntos de victoria.",
+    "recursos": [
+      ["Cu", 2],
+      ["Si", 2],
+      ["Ti", 2],
+      ["Al", 2],
+      ["Nd", 1],
+      ["Tr", 2],
+      ["En", 6]
     ],
+    "operativos": [
+      ["IM", 1],
+      ["IQ", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -183,7 +136,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 2,
     "nombre": "Centro de coordinación integral",
     "tipo": "control",
     "puntos": "1 [PV] [/] [DP]",
@@ -195,31 +147,19 @@ window.modulos = [
     "discos": 0,
     "bono": "2 [DP][CO]",
     "disco_soporte": 2,
-    "efecto": "Coloca un disco en 2 celdas libres de [CO] Control de dos áreas de soporte distintas. Coloca el ingeniero de la última etapa junto a cualquiera de los discos colocados. \nConsulta la pérdida de puntos por personal anclado. \nObten 2 [FT] fichas de técnica.\n[FJ] Al final de la partida, obtén 1 [PV] por cada [DP] disco de cualquier jugador en cualquier área de soporte.",
-    "etapas": [
-      {
-        "m": {
-          "Fe": 2,
-          "Cu": 2,
-          "Er": 1
-        },
-        "o": {
-          "IE": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Cu": 3,
-          "Al": 2
-        },
-        "o": {
-          "AE": 1,
-          "En": 2,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 2 celdas libres de [CO] Control de dos áreas de soporte distintas. Ancla un ingeniero del proyecto junto a cualquiera de los discos colocados.\nConsulta la pérdida de puntos por personal anclado.\n[FJ] Al final de la partida, obtén 1 [PV] por cada [DP] disco de cualquier jugador en cualquier área de soporte.",
+    "recursos": [
+      ["Fe", 2],
+      ["Cu", 5],
+      ["Al", 2],
+      ["Er", 1],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["AE", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -234,7 +174,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 0,
     "nombre": "Plataforma de reparaciones sobre rieles",
     "tipo": "mantenimiento",
     "puntos": "+1 [PV] [/] [SI][ES]",
@@ -246,32 +185,20 @@ window.modulos = [
     "discos": 0,
     "bono": "4 [DP][MN] [=] 2 [QU]",
     "disco_soporte": 4,
-    "efecto": "Coloca un disco en 4 celdas libres de [MN] Mantenimiento de dos áreas de soporte, 2 en cada una, y los ingenieros de la última etapa junto a cualquiera de ellos.\n[FJ] Al final de la partida, obtén 1 [PV] punto de victoria por cada celda de [ES] Estructura con un disco en ella.\nConsulta la pérdida de puntos por personal anclado.",
-    "etapas": [
-      {
-        "m": {
-          "Fe": 5,
-          "Al": 3,
-          "Ti": 3
-        },
-        "o": {
-          "IE": 2,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Fe": 5,
-          "Cu": 4,
-          "Nd": 3
-        },
-        "o": {
-          "Tr": 2,
-          "AE": 2,
-          "En": 2
-        }
-      }
+    "efecto": "Coloca un disco en 4 celdas libres de [MN] Mantenimiento de dos áreas de soporte, 2 en cada una. Ancla los ingenieros del proyecto junto a cualquiera de ellos.\n[FJ] Al final de la partida, obtén 1 [PV] punto de victoria por cada celda de [ES] Estructura con un disco en ella.\nConsulta la pérdida de puntos por personal anclado.",
+    "recursos": [
+      ["Fe", 10],
+      ["Cu", 4],
+      ["Ti", 3],
+      ["Al", 3],
+      ["Nd", 3],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["AE", 2]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -287,7 +214,6 @@ window.modulos = [
       "MEG": 1,
       "PROP": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Estación de propulsión por láser dirigido",
     "tipo": "produccion",
     "puntos": "+1 [PV] [/] [Tr] [=<] 10",
@@ -299,29 +225,20 @@ window.modulos = [
     "discos": 0,
     "bono": "+4 [Tr] [RE]",
     "disco_soporte": 0,
-    "efecto": "Obtén 4 [Tr] Transporte de la reserva y 1 [FT] ficha de técnica. \nPuedes volver a colocar el cubo en la etapa 2.\n[FJ] Al final de la partida, obtén 1 [PV] punto de victoria por cada [Tr] Transporte en la reserva de trasporte de todos los jugadores hasta una maximo de 10.",
-    "destino": "etapa:2",
-    "etapas": [
-      {
-        "m": {
-          "Ti": 5,
-          "Cu": 3,
-          "Er": 1,
-          "Nd": 1
-        },
-        "o": {
-          "IM": 1,
-          "En": 3
-        }
-      },
-      {
-        "m": {},
-        "o": {
-          "IS": 2,
-          "En": 5
-        }
-      }
-    ]
+    "efecto": "Obtén 4 [Tr] Transporte de la reserva.\nPuedes quitar todos los recursos [RE].\n[FJ] Al final de la partida, obtén 1 [PV] punto de victoria por cada [Tr] Transporte en la reserva de transporte de todos los jugadores, hasta un máximo de 10.",
+    "recursos": [
+      ["Cu", 3],
+      ["Ti", 5],
+      ["Nd", 1],
+      ["Er", 1],
+      ["En", 3],
+      ["En", 5, "renovable"]
+    ],
+    "operativos": [
+      ["IS", 2]
+    ],
+    "eficiencia": "4",
+    "destino": "repetible"
   },
   {
     "id": "P106",
@@ -334,7 +251,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Estructura de nanotubos de carbono",
     "tipo": "estructura",
     "puntos": "10 [PV]",
@@ -346,39 +262,18 @@ window.modulos = [
     "discos": 8,
     "bono": "8 [DS][ES]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en 8 celdas libres de [ES] Estructura.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "C": 5,
-          "Nd": 1
-        },
-        "o": {
-          "IQ": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "C": 5,
-          "Al": 1
-        },
-        "o": {
-          "IQ": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "C": 10,
-          "Al": 1
-        },
-        "o": {
-          "IE": 1,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 8 celdas libres de [ES] Estructura.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
+    "recursos": [
+      ["Al", 2],
+      ["C", 20],
+      ["Nd", 1],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["IQ", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -393,7 +288,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Células solares de perovskita",
     "tipo": "fotovoltaico",
     "puntos": "10 [PV]",
@@ -405,31 +299,19 @@ window.modulos = [
     "discos": 8,
     "bono": "8 [DS][FV] [=<]3[QU][AD]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en 8 celdas libres de [FV] Fotovoltaica de hasta 3 cuadrantes adyacentes.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Si": 5,
-          "C": 5
-        },
-        "o": {
-          "IQ": 2,
-          "En": 4
-        }
-      },
-      {
-        "m": {
-          "Al": 7,
-          "Cu": 6,
-          "Si": 2
-        },
-        "o": {
-          "IM": 1,
-          "En": 2,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 8 celdas libres de [FV] Fotovoltaica en [=<]3[QU]. Si usas varios cuadrantes, deben ser adyacentes.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
+    "recursos": [
+      ["Cu", 6],
+      ["Si", 7],
+      ["Al", 7],
+      ["C", 5],
+      ["Tr", 2],
+      ["En", 6]
     ],
+    "operativos": [
+      ["IQ", 2]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -444,7 +326,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Células solares de arseniuro de galio",
     "tipo": "fotovoltaico",
     "puntos": "15 [PV]",
@@ -456,36 +337,22 @@ window.modulos = [
     "discos": 7,
     "bono": "1-8 [DS][FV] [=<]2[QU][AD]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en cada celda libre de [FV] Fotovoltaica de hasta dos cuadrantes adyacentes.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Ti": 2,
-          "Si": 5,
-          "Nd": 1,
-          "Ce": 1
-        },
-        "o": {
-          "IQ": 2,
-          "IM": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Si": 5,
-          "Cu": 2,
-          "Al": 2,
-          "Nd": 1
-        },
-        "o": {
-          "IQ": 1,
-          "IM": 1,
-          "En": 2,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en todas las celdas libres de [FV] Fotovoltaica en [=<]2[QU]. Si usas dos cuadrantes, deben ser adyacentes.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
+    "recursos": [
+      ["Cu", 2],
+      ["Si", 10],
+      ["Ti", 2],
+      ["Al", 2],
+      ["Nd", 2],
+      ["Er", 1],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["IQ", 2],
+      ["IM", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -502,7 +369,6 @@ window.modulos = [
       "MEG": 1,
       "CUA": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Control remoto por teletransportación cuántica",
     "tipo": "control",
     "puntos": "17 [PV]",
@@ -514,34 +380,22 @@ window.modulos = [
     "discos": 3,
     "bono": "1 [DP][CO] + 3 [DS][MO] [=] [QU]",
     "disco_soporte": 1,
-    "efecto": "Coloca un disco en una celda libre de [CO] Control de un área de soporte y un disco en 3 celdas libres de [MO] Microondas del mismo cuadrante.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Ti": 2,
-          "Fe": 3,
-          "Nd": 1,
-          "Gd": 1
-        },
-        "o": {
-          "IQ": 1,
-          "IE": 1,
-          "En": 3
-        }
-      },
-      {
-        "m": {
-          "Al": 3,
-          "Er": 1,
-          "Si": 2
-        },
-        "o": {
-          "IQ": 1,
-          "IE": 1,
-          "Tr": 3
-        }
-      }
+    "efecto": "Coloca un disco en 1 celda libre de [CO] Control de un área de soporte y coloca un disco en 3 celdas libres de [MO] Microondas del mismo cuadrante.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
+    "recursos": [
+      ["Fe", 3],
+      ["Si", 2],
+      ["Ti", 2],
+      ["Al", 3],
+      ["Nd", 2],
+      ["Er", 1],
+      ["Tr", 3],
+      ["En", 3]
     ],
+    "operativos": [
+      ["IQ", 1],
+      ["IE", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -557,7 +411,6 @@ window.modulos = [
       "MEG": 1,
       "BIO": 1
     },
-    "tecnica_tokens": 0,
     "nombre": "Jardines bioclimáticos",
     "tipo": "mantenimiento",
     "puntos": "20 [PV]",
@@ -569,34 +422,22 @@ window.modulos = [
     "discos": 0,
     "bono": "2 [DH][MN] [=][QU] - 3 [AI]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en 2 celdas libres de [MN] Mantenimiento sin cobrar bonos de colocación. Luego puedes retirar hasta 3 [AI] ingenieros anclados de cualquier número de celdas con discos de tu color dle mimso cuadrante y devuélvelos a la reserva de ingenieros correspondiente.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Ti": 1,
-          "Al": 2,
-          "Si": 2
-        },
-        "o": {
-          "IE": 1,
-          "IQ": 1,
-          "En": 4
-        }
-      },
-      {
-        "m": {
-          "Cu": 2,
-          "Nd": 1,
-          "Si": 1,
-          "Er": 1
-        },
-        "o": {
-          "IE": 1,
-          "IQ": 1,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 2 celdas libres de [MN] Mantenimiento sin cobrar bonos de colocación. Luego puedes retirar hasta 3 [AI] ingenieros anclados de cualquier número de celdas con discos de tu color del mismo cuadrante y devolverlos a la reserva de ingenieros correspondiente.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
+    "recursos": [
+      ["Cu", 2],
+      ["Si", 3],
+      ["Ti", 1],
+      ["Al", 2],
+      ["Nd", 1],
+      ["Er", 1],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["IE", 1],
+      ["IQ", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -610,7 +451,6 @@ window.modulos = [
       "MEG": 1,
       "HAB": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Gimnasio y spa de gravedad cero",
     "tipo": "mantenimiento",
     "puntos": "1 [PV] [/] [AI]",
@@ -622,23 +462,20 @@ window.modulos = [
     "discos": 0,
     "bono": "2 [DH][MN]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en 2 celdas libres de [MN] Mantenimiento sin cobrar bonos de colocación.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 1 [PV] por cada [AI] ingeniero anclado de cualquier jugador.",
-    "etapas": [
-      {
-        "m": {
-          "Ti": 1,
-          "Al": 2,
-          "Fe": 3,
-          "Cu": 2,
-          "Si": 2
-        },
-        "o": {
-          "IE": 1,
-          "En": 2,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 2 celdas libres de [MN] Mantenimiento sin cobrar bonos de colocación.\n[FJ] Al final de la partida, obtén 1 [PV] por cada [AI] ingeniero anclado de cualquier jugador.",
+    "recursos": [
+      ["Fe", 3],
+      ["Cu", 2],
+      ["Si", 2],
+      ["Ti", 1],
+      ["Al", 2],
+      ["Tr", 2],
+      ["En", 2]
     ],
+    "operativos": [
+      ["IE", 1]
+    ],
+    "eficiencia": "max",
     "destino": "completados"
   },
   {
@@ -653,7 +490,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Analizadores de plasma solar",
     "tipo": "sensores",
     "puntos": "18 [PV]",
@@ -665,39 +501,30 @@ window.modulos = [
     "discos": 0,
     "bono": "2 [DP][SN]",
     "disco_soporte": 2,
-    "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas. Coloca el ingeniero de la última etapa junto a cualquiera de los discos colocados. Luego obten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.\nConsulta la pérdida de puntos por personal anclado.",
-    "etapas": [
-      {
-        "m": {
-          "Ti": 2,
-          "Cu": 4,
-          "Si": 5
-        },
-        "o": {
-          "IM": 1,
-          "IS": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Al": 2,
-          "Nd": 1,
-          "Gd": 1
-        },
-        "o": {
-          "AM": 1,
-          "En": 2,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas. Ancla un ingeniero del proyecto junto a cualquiera de los discos colocados.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.\nConsulta la pérdida de puntos por personal anclado.",
+    "recursos": [
+      ["Cu", 4],
+      ["Si", 5],
+      ["Ti", 2],
+      ["Al", 2],
+      ["Nd", 2],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["AM", 1],
+      ["IS", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
     "id": "P112",
     "descripcion": "Sensores detectan actividad solar y activan la protección de sectores expuestos.",
     "revisada": 1,
+    "balance_pendiente": [
+      "Se mantienen los tres ingenieros de la etapa con mayor dotación y los dos anclajes del original. Confirmar que se anclan un químico y un ingeniero en sistemas."
+    ],
     "tecnica_requiere": {
       "MAT": 1,
       "MAG": 1,
@@ -707,7 +534,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Anticipación y blindaje contra llamaradas solares",
     "tipo": "mantenimiento",
     "puntos": "15 [PV]",
@@ -719,34 +545,22 @@ window.modulos = [
     "discos": 4,
     "bono": "4 [DP][MN] 4[DS][ES] [=]2-6[QU]",
     "disco_soporte": 4,
-    "efecto": "Coloca un disco en 4 celdas libres de [MN] Mantenimiento y 4 celdas libres de [ES] Estructura, Debes colocar por lo menos 1 disco en cada cuadrante.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.\nConsulta la pérdida de puntos por personal anclado.",
-    "etapas": [
-      {
-        "m": {
-          "Gd": 3,
-          "Cu": 5,
-          "Si": 5
-        },
-        "o": {
-          "IQ": 2,
-          "IS": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Ti": 5,
-          "Al": 3,
-          "Nd": 3
-        },
-        "o": {
-          "AM": 1,
-          "AS": 1,
-          "Tr": 1,
-          "En": 1
-        }
-      }
+    "efecto": "Coloca un disco en 4 celdas libres de [MN] Mantenimiento y coloca un disco en 4 celdas libres de [ES] Estructura. Debes colocar por lo menos 1 disco en cada cuadrante.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.\nConsulta la pérdida de puntos por personal anclado.",
+    "recursos": [
+      ["Cu", 5],
+      ["Si", 5],
+      ["Ti", 5],
+      ["Al", 3],
+      ["Nd", 6],
+      ["Tr", 1],
+      ["En", 3]
     ],
+    "operativos": [
+      ["IQ", 1],
+      ["AQ", 1],
+      ["AS", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -762,7 +576,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Detección y ablación láser de micrometeoritos",
     "tipo": "mantenimiento",
     "puntos": "30 [PV]",
@@ -774,34 +587,22 @@ window.modulos = [
     "discos": 4,
     "bono": "2 [DP][MN]  [=][QU] [y] 1-4 [DS][MO] [=][QU]",
     "disco_soporte": 2,
-    "efecto": "Coloca un disco en 2 celdas libres de [MN] Mantenimiento de un área de soporte y un disco en cada celda libre de [MO] Microondas de otro cuadrante.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.\nConsulta la pérdida de puntos por personal anclado.",
-    "etapas": [
-      {
-        "m": {
-          "Si": 5,
-          "Cu": 5,
-          "Nd": 4
-        },
-        "o": {
-          "IM": 1,
-          "IS": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Ti": 2,
-          "Al": 6,
-          "Er": 2
-        },
-        "o": {
-          "AM": 1,
-          "AS": 1,
-          "Tr": 1,
-          "En": 1
-        }
-      }
+    "efecto": "Coloca un disco en 2 celdas libres de [MN] Mantenimiento de un área de soporte y coloca un disco en todas las celdas libres de [MO] Microondas de otro cuadrante.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.\nConsulta la pérdida de puntos por personal anclado.",
+    "recursos": [
+      ["Cu", 5],
+      ["Si", 5],
+      ["Ti", 2],
+      ["Al", 6],
+      ["Nd", 4],
+      ["Er", 2],
+      ["Tr", 1],
+      ["En", 3]
     ],
+    "operativos": [
+      ["AM", 1],
+      ["AS", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -816,7 +617,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Generador Stirling de concentración solar",
     "tipo": "refrigeracion",
     "puntos": "10 [PV]",
@@ -828,33 +628,21 @@ window.modulos = [
     "discos": 12,
     "bono": "4 [DS][FV] [AD] 4 [DS][RF] [AD] 4 [DS][TS]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en 4 celdas libres de [FV] Fotovoltaica, en 4 celdas libres de [RF] Refrigeración y en 4 celdas libres de [TS] Transmisión; cada disco debe ser adyacente a otro disco colocado por este proyecto.\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Fe": 5,
-          "Cu": 5,
-          "Si": 5
-        },
-        "o": {
-          "IM": 2,
-          "En": 3
-        }
-      },
-      {
-        "m": {
-          "Ti": 5,
-          "Al": 7,
-          "Ce": 2
-        },
-        "o": {
-          "IE": 1,
-          "IM": 1,
-          "En": 1,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en 4 celdas libres de [FV] Fotovoltaica, en 4 celdas libres de [RF] Refrigeración y en 4 celdas libres de [TS] Transmisión; cada disco debe ser adyacente a otro disco colocado por este proyecto.\n[FJ] Al final de la partida, obtén 10 [PV] puntos de victoria.",
+    "recursos": [
+      ["Fe", 5],
+      ["Cu", 5],
+      ["Si", 5],
+      ["Ti", 5],
+      ["Al", 7],
+      ["Er", 2],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["IM", 2]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -869,7 +657,6 @@ window.modulos = [
     "tecnica_otorga": {
       "MEG": 1
     },
-    "tecnica_tokens": 1,
     "nombre": "Transmisor láser de haz estrecho",
     "tipo": "microondas",
     "puntos": "20 [PV]",
@@ -881,35 +668,23 @@ window.modulos = [
     "discos": 8,
     "bono": "1-8 [DS][MO] [=] 2 [QU][AD]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en todas las celdas libres de [MO] Microondas de dos cuadrantes distintos adyacentes\nObten 1 [FT] ficha de técnica.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
-    "etapas": [
-      {
-        "m": {
-          "Si": 5,
-          "Cu": 5,
-          "Er": 1
-        },
-        "o": {
-          "IQ": 1,
-          "IE": 1,
-          "IS": 1,
-          "En": 2
-        }
-      },
-      {
-        "m": {
-          "Ti": 3,
-          "Al": 5,
-          "Nd": 2
-        },
-        "o": {
-          "IE": 1,
-          "IM": 1,
-          "En": 2,
-          "Tr": 2
-        }
-      }
+    "efecto": "Coloca un disco en todas las celdas libres de [MO] Microondas de dos cuadrantes distintos adyacentes.\n[FJ] Al final de la partida, obtén 20 [PV] puntos de victoria.",
+    "recursos": [
+      ["Cu", 5],
+      ["Si", 5],
+      ["Ti", 3],
+      ["Al", 5],
+      ["Nd", 2],
+      ["Er", 1],
+      ["Tr", 2],
+      ["En", 4]
     ],
+    "operativos": [
+      ["IQ", 1],
+      ["IE", 1],
+      ["IS", 1]
+    ],
+    "eficiencia": "4",
     "destino": "completados"
   },
   {
@@ -924,7 +699,6 @@ window.modulos = [
       "MEG": 1,
       "HAB": 1
     },
-    "tecnica_tokens": 0,
     "nombre": "Urbanización de lujo interna",
     "tipo": "recursoshumanos",
     "puntos": "0 [PV]",
@@ -936,29 +710,21 @@ window.modulos = [
     "discos": 0,
     "bono": "-4 [AI] [RE] [=] [OP] +7 [Di]",
     "disco_soporte": 0,
-    "efecto": "[QD] Retira uno de tus discos de una celda de [ES] Estructura o [FV] Fotovoltaico y devuelve hasta 4 [AI] ingenieros anclados a la reserva. \nOtros jugadores pueden ofrecete $7 para que quites uno de sus ingenieros ($7 por ingeniero, uno por oponente por ronda, si aceptas es vinculante).\nPuedes volver a colocar el cubo en la etapa 2.",
-    "etapas": [
-      {
-        "m": {
-          "Fe": 7,
-          "Al": 3,
-          "Si": 4,
-          "Nd": 1
-        },
-        "o": {
-          "IE": 2,
-          "IS": 1,
-          "En": 3
-        }
-      },
-      {
-        "m": {},
-        "o": {
-          "txt": "([ES][/][FV])",
-          "En": 2
-        }
-      }
+    "efecto": "[QD] Retira uno de tus discos de una celda de [ES] Estructura o [FV] Fotovoltaico y devuelve hasta 4 [AI] ingenieros anclados a la reserva.\nOtros jugadores pueden ofrecerte $7 para que quites uno de sus ingenieros ($7 por ingeniero, uno por oponente por ronda, si aceptas es vinculante).\nPuedes quitar todos los recursos [RE].",
+    "recursos": [
+      ["Fe", 7],
+      ["Si", 4],
+      ["Al", 3],
+      ["Nd", 1],
+      ["En", 3],
+      ["En", 2, "renovable"],
+      ["ES/FV", 1, "renovable"]
     ],
-    "destino": "etapa:2"
+    "operativos": [
+      ["IE", 2],
+      ["IS", 1]
+    ],
+    "eficiencia": "4",
+    "destino": "repetible"
   }
 ];

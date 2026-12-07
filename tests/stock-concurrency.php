@@ -48,11 +48,16 @@ try {
     $passB = $job($bToken, 'concurrent-pass-b01', 'pass', ['round' => 1, 'stockOrders' => [$a => 10]]);
     $results = parallel($path, [$passA, $passB]);
     verify($results[0]['ok'] && $results[1]['ok'], 'Pases simultáneos aceptados');
+    verify($store->read($code)['phase'] === 'refineries', 'Un único avance a Refinerías');
+    $readyA = $job($aToken, 'concurrent-ready-a01', 'refineries-ready', ['round' => 1]);
+    $readyB = $job($bToken, 'concurrent-ready-b01', 'refineries-ready', ['round' => 1]);
+    $results = parallel($path, [$readyA, $readyB]);
+    verify($results[0]['ok'] && $results[1]['ok'], 'Confirmaciones simultáneas de Refinerías aceptadas');
     $s = $store->read($code);
     verify($s['phase'] === 'settlement', 'Un único cierre de mercado');
     verify(count($s['stock']['round']['market']['trades']) === 2, 'Dos adjudicaciones únicas');
     verify($s['stock']['companies'][$a]['available'] === 380, 'Inventario consistente');
-    $results = parallel($path, [$passA, $passA]);
+    $results = parallel($path, [$readyA, $readyA]);
     verify($results[0]['ok'] && $results[1]['ok'], 'Reintentos concurrentes de misma clave');
     verify($store->read($code) === $s, 'Reintentos no modifican estado');
 
@@ -64,7 +69,7 @@ try {
     $s = $store->read($code);
     $store->mutate($code, $aToken, 'concurrent-settle-03', 'settle', ['round' => 1, 'player' => $s['settlement']['order'][1]]);
     $store->mutate($code, $aToken, 'concurrent-maint-01', 'maintenance', ['round' => 1]);
-    $entry = ['round' => 1, 'mines' => 3, 'barracks' => 0, 'support' => 0, 'pv' => 3];
+    $entry = ['round' => 1, 'operatingCosts' => 3, 'support' => 0, 'pv' => 3];
     $results = parallel($path, [
         $job($aToken, 'concurrent-maint-a01', 'maintain', $entry),
         $job($bToken, 'concurrent-maint-b01', 'maintain', $entry)]);

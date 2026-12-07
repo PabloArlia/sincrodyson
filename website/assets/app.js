@@ -51,6 +51,7 @@
     if (game && game.code === s.code && game.version > s.version) return;
     const previous = game;
     game = s; session = {code:s.code, token:session.token, name:s.players.find(p=>p.id===s.me).name};
+    if(s.phase==='refineries'||previous?.phase==='refineries'&&s.phase==='settlement'||s.phase==='mine-purchase'&&previous?.phase!==s.phase) tab='market';
     // Polling in an older tab must never overwrite a QR login made in another tab.
     const savedSession=readLocal(key);
     if(savedSession?.code===session.code&&savedSession?.token===session.token) storage(key,session);
@@ -67,6 +68,11 @@
       dirty = s.phase === 'planning' && (JSON.stringify(draft) !== JSON.stringify(me.orders) || JSON.stringify(fixedDraft) !== JSON.stringify(me.fixedOrders || {}) || JSON.stringify(stockDraft) !== JSON.stringify(me.stockOrders || {}));
       draftRound = s.round;
     } else if (!dirty) { draft = {...me.orders}; fixedDraft = {...me.fixedOrders}; stockDraft = {...me.stockOrders}; }
+    if(s.phase==='planning' && me.pass===null) {
+      const allowed=Object.fromEntries(Object.entries(draft??{}).filter(([id])=>Object.hasOwn(s.catalog,id)));
+      if(JSON.stringify(allowed)!==JSON.stringify(draft)) dirty=true;
+      draft=allowed;
+    }
     if(s.stock && s.phase==='planning' && me.pass===null) {
       const normalized={}; let remaining=s.stock.round.buyAllowed[s.me]?10:0;
       for(const [id,value] of Object.entries(stockDraft)) {
@@ -130,10 +136,11 @@
     const previousPrices = $('#closing-prices');
     const pricesWereOpen = previousPrices?.open;
     const pricesContext = previousPrices?.dataset.context;
-    $('#header-menu').innerHTML = game ? navigationMenu() : '';
-    document.body.classList.toggle('has-finance-bar', !!game);
+    const showGameControls=!!game&&game.phase!=='refineries';
+    $('#header-menu').innerHTML = showGameControls ? navigationMenu() : '';
+    document.body.classList.toggle('has-finance-bar',showGameControls);
     app.innerHTML = pendingBanner() + (game ? gameView() : restoring ? '<div class="card"><div class="card-body"><h2 class="card-title">Recuperando tu sala…</h2><p class="text-secondary mb-0">Estamos sincronizando la partida guardada.</p></div></div>' : welcome());
-    if(game) updateFinanceBar();
+    if(showGameControls) updateFinanceBar();
     if(menuWasOpen && $('#game-menu')) $('#game-menu').open=true;
     const prices = $('#closing-prices');
     if(prices && pricesWereOpen && prices.dataset.context===pricesContext) prices.open=true;
@@ -155,11 +162,14 @@
     return `<details id="game-menu" class="game-menu"><summary class="btn menu-summary"><span aria-hidden="true">☰</span> Menú</summary><div class="game-menu-panel"><nav aria-label="Secciones de la partida"><button class="game-menu-item ${tab==='market'?'active':''}" data-tab="market" ${tab==='market'?'aria-current="page"':''}>Mercado</button><button class="game-menu-item ${tab==='account'?'active':''}" data-tab="account" ${tab==='account'?'aria-current="page"':''}>Caja y deudas</button><button class="game-menu-item ${tab==='activity'?'active':''}" data-tab="activity" ${tab==='activity'?'aria-current="page"':''}>Registro público</button></nav><div class="game-menu-code"><span class="eyebrow">Código de partida</span><strong class="room-code">${esc(game.code)}</strong></div><button class="game-menu-item" data-action="share">Invitar jugadores · QR y enlace</button><div class="game-menu-divider"></div><button class="game-menu-item" data-action="rename">Cambiar mi nombre</button><button class="game-menu-item" data-action="refresh">Actualizar ahora</button><button class="game-menu-item" data-action="leave">Cambiar de partida</button></div></details>`;
   }
   function gameView() {
+    if(game.phase==='refineries')return phaseCard(refineries());
     const p = me();
-    const phases = {lobby:'Sala de espera',planning:'Planificación',settlement:'Mercado',execution:'Ejecución',maintenance:'Mantenimiento',finished:'Partida finalizada'};
+    const debtPvThisRound=game.ledger.reduce((total,entry)=>
+      entry.player===p.id && entry.round===game.round && entry.debtValue!==undefined ? total-entry.pv : total,0);
+    const phases = {lobby:'Sala de espera',planning:'Planificación',settlement:'Mercado','mine-purchase':'Comprar yacimientos',execution:'Ejecución',maintenance:'Mantenimiento',finished:'Partida finalizada'};
     return `<div class="page-header m-0 mb-3"><div><div class="eyebrow">${game.round ? 'Ronda '+game.round : 'Preparación'} / ${esc(p.name)}${game.options?.stockMarket?' / Bolsa activada':''}</div>${game.phase!=='planning'?`<h1 class="page-title mt-1">${phases[game.phase]}</h1>`:''}</div></div>
     ${!connection?'<div class="alert alert-warning sync-warning">Reconectando. Las acciones pendientes se pueden reintentar sin duplicarlas.</div>':''}
-    <div class="top-stats"><div class="card"><div class="card-body"><div class="eyebrow">Tu saldo</div><div class="stat-value ${p.cash<0?'money-negative':''}">${money(p.cash)}</div></div></div><div class="card"><div class="card-body"><div class="eyebrow">PV por deudas</div><div class="stat-value ${p.lostPv?'money-negative':''}">−${p.lostPv} <span class="small">PV</span></div></div></div><div class="card"><div class="card-body"><div class="eyebrow">${game.phase==='lobby'?'En la sala':'Pases'}</div><div class="stat-value">${game.phase==='maintenance'?Object.keys(game.maintenance?.results||{}).length:game.phase==='lobby'?game.players.length:game.players.filter(p=>p.pass!==null).length} <span class="text-secondary small">/ ${game.phase==='lobby'?12:game.players.length}</span></div></div></div></div>
+    <div class="top-stats"><div class="card"><div class="card-body"><div class="eyebrow">Tu saldo</div><div class="stat-value ${p.cash<0?'money-negative':''}">${money(p.cash)}</div></div></div><div class="card"><div class="card-body"><div class="eyebrow">PV por deudas</div><div class="stat-value"><span class="text-nowrap ${debtPvThisRound?'money-negative':''}">${debtPvThisRound?'−'+debtPvThisRound:'0'} <span class="small">PV</span></span> <span class="small text-nowrap text-secondary" title="Acumulado de todas las rondas">(${p.lostPv?'−'+p.lostPv:'0'} PV)</span></div></div></div><div class="card"><div class="card-body"><div class="eyebrow">${game.phase==='lobby'?'En la sala':'Pases'}</div><div class="stat-value">${game.phase==='maintenance'?Object.keys(game.maintenance?.results||{}).length:game.phase==='lobby'?game.players.length:game.players.filter(p=>p.pass!==null).length} <span class="text-secondary small">/ ${game.phase==='lobby'?12:game.players.length}</span></div></div></div></div>
 
     ${tab==='account'?phaseCard(account()):tab==='activity'?phaseCard(activity()):marketView()}${financeBar()}`;
   }
@@ -204,18 +214,33 @@
     }).join('')}</div></div>`;
   }
   function phaseTabs() {
-    return `<div class="card-header phase-steps" role="region" aria-label="Fases de la ronda"><ul class="nav nav-tabs card-header-tabs phase-tabs">${[['planning','Planificar'],['settlement','Mercado'],['execution','Ejecutar'],['maintenance','Mantenimiento']].map(([phase,label])=>`<li class="nav-item"><span class="nav-link phase-step ${game.phase===phase?'active':''}" ${game.phase===phase?'aria-current="step"':''}>${label}</span></li>`).join('')}</ul></div>`;
+    const hasMinePurchase=!!game.settlement?.mineBuyers?.length;
+    const phases=[['planning','Planificar'],['refineries','Refinerías'],['settlement','Mercado']];
+    if(hasMinePurchase) phases.push(['mine-purchase','Yacimientos']);
+    phases.push(['execution','Ejecutar'],['maintenance','Mantenimiento']);
+    return `<div class="card-header phase-steps" role="region" aria-label="Fases de la ronda"><ul class="nav nav-tabs card-header-tabs phase-tabs ${hasMinePurchase?'phase-tabs-with-mines':''}">${phases.map(([phase,label])=>`<li class="nav-item"><span class="nav-link phase-step ${game.phase===phase?'active':''}" ${game.phase===phase?'aria-current="step"':''}>${label}</span></li>`).join('')}</ul></div>`;
   }
   function phaseCard(content) {
     return `<section class="card phase-card mb-4" data-phase="${esc(game.phase)}">${phaseTabs()}<div class="card-body p-0"><div class="tab-content"><div class="tab-pane active show phase-pane">${content}</div></div></div></section>`;
+  }
+  function refineries() {
+    const ready=game.refineriesReady?.[game.me]===true;
+    const disabled=ready||busy||!!readLocal(pendingKey);
+    return `<section class="p-4" aria-labelledby="refineries-notice"><h1 class="card-title" id="refineries-notice">Producciones sin uso</h1><p>En la fase 2 (Refinerías), cada productor grande que esté aquí genera 1 recurso de su mismo color.</p><div aria-live="polite"><button type="button" class="btn btn-primary" data-command="refineries-ready" ${disabled?'disabled':''}>${ready?'Listo · esperando al resto':'Listo'}</button></div></section>`;
+  }
+  function minePurchase() {
+    const buyers=game.settlement.mineBuyers;
+    const disabled=busy||!!readLocal(pendingKey);
+    return `<section class="p-4" aria-label="Compradores de yacimientos"><p>En este orden, cada comprador toma 1 yacimiento. El precio ya se descontó en el Mercado.</p><ol>${buyers.map(id=>`<li>${esc(person(id).name)}</li>`).join('')}</ol><div aria-live="polite">${isHost()?`<button type="button" class="btn btn-primary" data-command="finish-mine-purchase" ${disabled?'disabled':''}>Siguiente fase</button>`:'<p class="text-secondary mb-0">Esperando al anfitrión para pasar a Ejecución.</p>'}</div></section>`;
   }
   function marketPrices() {
     if(game.phase==='planning') return resourceGroups();
     return `<details id="closing-prices" class="card closing-prices mb-3" data-context="${esc(game.code+':'+game.round+':'+game.phase)}"><summary class="card-header"><span class="card-title">Precios de cierre</span></summary><div class="closing-prices-body"><p class="text-secondary small p-3 mb-0">Un mismo precio para todos. El agente externo cubre las diferencias.</p>${resourceGroups()}</div></details>`;
   }
   function marketView() {
+    if(game.phase==='mine-purchase') return phaseCard(minePurchase());
     if(game.phase==='maintenance') return `<div class="market-layout"><div>${maintenance()}${stockPanel()}${marketPrices()}</div><aside class="market-sidebar"><div class="sticky-panel">${playersPanel()}</div></aside></div>`;
-    if (game.phase==='lobby') return `<div class="row g-4"><div class="col-md-7">${phaseCard(`<div class="card"><div class="card-body p-4"><div class="eyebrow mb-2">Todo empieza con una mesa</div><h2>Jugá solo o invitá a otros jugadores</h2><p class="text-secondary">Podés iniciar con un solo jugador. Para jugar acompañado, compartí el código o el QR desde Menú antes de comenzar.</p>${isHost()?`<button class="btn btn-primary" data-command="start" ${busy?'disabled':''}>Iniciar partida</button>`:'<span class="text-secondary">Esperando al anfitrión…</span>'}</div></div><div class="card mt-3"><div class="card-body"><h3>Dos cierres antes de empezar</h3><p class="text-secondary mb-0">El mercado ya tiene dos rondas simuladas. Los precios conservarán su historia durante la partida. El último cierre orienta tus decisiones; el precio de tus órdenes se conoce al pasar todos.</p></div></div>`)}</div><div class="col-md-5">${playersPanel()}</div></div>`;
+    if (game.phase==='lobby') return `<div class="row g-4"><div class="col-md-7">${phaseCard(`<div class="card"><div class="card-body p-4"><div class="eyebrow mb-2">Todo empieza con una mesa</div><h2>Jugá solo o invitá a otros jugadores</h2><p class="text-secondary">Podés iniciar con un solo jugador. Para jugar acompañado, compartí el código o el QR desde Menú antes de comenzar.</p>${isHost()?`<button class="btn btn-primary" data-command="start" ${busy?'disabled':''}>Iniciar partida</button>`:'<span class="text-secondary">Esperando al anfitrión…</span>'}</div></div><div class="card mt-3"><div class="card-body"><h3>Dos cierres antes de empezar</h3><p class="text-secondary mb-0">El mercado ya tiene dos rondas simuladas. Los precios conservarán su historia durante la partida. El último cierre orienta tus decisiones; el precio de tus órdenes se conoce al entrar en Mercado.</p></div></div>`)}</div><div class="col-md-5">${playersPanel()}</div></div>`;
     return `<div class="market-layout"><div>${phaseCard(`${game.phase==='settlement'?settlement():game.phase==='execution'||game.phase==='finished'?execution():''}${stockPanel()}${marketPrices()}`)}</div><aside class="market-sidebar"><div class="sticky-panel">${planningPanel()}${playersPanel()}</div></aside></div>`;
   }
   function stockPanel() {
@@ -277,16 +302,17 @@
     return game.phase==='planning' && me().pass===null;
   }
   function fixedTradeInfo(id, qty) {
-    const engineer=id!=='project';
-    const operation=engineer?(qty<0?'engineer-fire':'engineer-hire'):(qty<0?'project-sell':'project-buy');
-    const amount=(game.settlement?.fixedRules || game.tradeRules)[operation].unitAmount*Math.abs(qty);
+    const engineer=Object.hasOwn(game.engineerTypes,id);
+    const operation=id==='mine'?'mine-buy':engineer?(qty<0?'engineer-fire':'engineer-hire'):(qty<0?'project-sell':'project-buy');
+    const rule=game.settlement?.fixedRules?.[operation] ?? game.tradeRules[operation];
+    const amount=rule.unitAmount*Math.abs(qty);
     const direction=qty===0?'—':engineer?(qty<0?'Despedir':'Contratar'):(qty<0?'Venta':'Compra');
     const total=qty===0?'Precio fijo':amount===0?'Sin devolución de dinero':`${amount<0?'Pagás':'Cobrás'} ${money(Math.abs(amount))}`;
-    return {operation,amount,direction,total};
+    return {unitAmount:rule.unitAmount,amount,direction,total};
   }
   function resourceIcon(id) {
-    const icons={IM:'IM-ingeniero-electromecanico.svg',IQ:'IQ-ingeniero-quimico.svg',IE:'IE-ingeniero-estructural.svg',IS:'IS-ingeniero-sistemas.svg',project:'CP-carta-proyecto.svg',En:'En-energia.svg',Tr:'Tr-transporte.svg',H2SO4:'RQ-reactivos.svg',HCl:'RQ-reactivos.svg',FT:'FT-ficha.svg'};
-    const symbol=id==='project'?'CP':id==='H2SO4'?'H'+String.fromCharCode(8322)+'SO'+String.fromCharCode(8324):id;
+    const icons={IM:'IM-ingeniero-electromecanico.svg',IQ:'IQ-ingeniero-quimico.svg',IE:'IE-ingeniero-estructural.svg',IS:'IS-ingeniero-sistemas.svg',project:'CP-carta-proyecto.svg',mine:'YA-yacimientos.svg',Tr:'Tr-transporte.svg'};
+    const symbol=id==='project'?'CP':id;
     const icon=icons[id]?`<img class="market-resource-icon" src="assets/icons/${icons[id]}" alt="">`:`<span class="market-resource-token" style="--token-color:${game.catalog[id]?.color||'#fff'};--token-ink:${['Si','C'].includes(id)?'#222':'#fff'}" aria-hidden="true">${esc(symbol)}</span>`;
     return icon;
   }
@@ -300,23 +326,30 @@
     const quantity=game.ledger.reduce((sum,entry)=>sum+(entry.round===game.round&&entry.player===game.me&&entry.emergency?.item===id?entry.emergency.qty:0),0);
     return `<strong class="emergency-count fs-2 ${quantity?'text-success':'text-secondary'}" data-emergency-count="${esc(id)}" title="Unidades compradas de emergencia en esta ronda">${quantity}</strong>`;
   }
+  const gastosOperativosIcon='<img src="assets/icons/GP-gastos-operativos.svg" alt="GP">';
   function fixedTradeRows() {
     if(!game.tradeRules) return '';
     const disabled=!fixedTradeAllowed() || busy || !!readLocal(pendingKey);
-    return [['project','Cartas de proyecto'],...Object.entries(game.engineerTypes).map(([id,name])=>[id,'Ingeniero '+name.toLocaleLowerCase('es')])].map(([id,name])=>{
-      const engineer=id!=='project', qty=(fixedTradeAllowed()?fixedDraft:me().fixedOrders)?.[id]||0, info=fixedTradeInfo(id,qty);
-      const buy=game.phase==='execution'?game.emergencyPrices[id]:-game.tradeRules[engineer?'engineer-hire':'project-buy'].unitAmount;
-      const sell=game.tradeRules[engineer?'engineer-fire':'project-sell'].unitAmount;
-      const priceDetail=game.phase==='execution'&&engineer
-        ? '<span class="contract-reminder d-block">Gasta <img src="assets/icons/CN-ficha-contratacion.svg" alt="CN"></span>'
-        : `<span class="market-change text-secondary">${engineer?'Despedir':'Vender'} ${money(sell)}</span>`;
-      return `<tr class="fixed-trade-row" style="--resource-color:${engineer?({IM:'#e74c3c',IQ:'#2ecc71',IE:'#f1c40f'}[id]||'#8eafff'):'#de7ebe'}"><th scope="row"><span class="market-symbol">${resourceIcon(id)}</span><span class="market-resource-name">${esc(name)}</span></th><td><span class="market-price-line"><strong class="market-close">${money(buy)}</strong></span>${priceDetail}</td><td class="market-history ${game.phase==='execution'?'text-center':''}">${game.phase==='execution'?emergencyCount(id):'<span class="text-secondary small">Precio fijo</span>'}</td><td><div class="signed-order fixed-trade-order" data-fixed-id="${id}" data-side="${qty>0?'buy':qty<0?'sell':'none'}">${game.phase==='execution'?emergencyButton(id):fixedTradeAllowed()?`<div class="quantity-stepper"><button type="button" class="btn step-button" data-fixed-step="-1" data-fixed-id="${id}" aria-label="Restar una unidad de ${esc(name)}" ${disabled?'disabled':''}>−</button><label class="visually-hidden" for="fixed-qty-${id}">Cantidad de ${esc(name)}: positivo ${engineer?'contrata':'compra'}, negativo ${engineer?'despide':'vende'}</label><input id="fixed-qty-${id}" data-fixed-qty="${id}" class="form-control signed-quantity" type="number" inputmode="decimal" min="-1000000" max="1000000" step="1" value="${qty}" required ${disabled?'disabled':''}><button type="button" class="btn step-button" data-fixed-step="1" data-fixed-id="${id}" aria-label="Sumar una unidad de ${esc(name)}" ${disabled?'disabled':''}>+</button></div>`:`<strong class="settled-quantity">${qty>0?'+':''}${qty}</strong>`}<span class="order-direction" data-fixed-direction>${info.direction}</span></div></td></tr>`;
+    const items=[['project','Cartas de proyecto'],...Object.entries(game.engineerTypes).map(([id,name])=>[id,'Ingeniero '+name.toLocaleLowerCase('es')])];
+    if(game.phase==='planning') items.push(['mine','Yacimiento']);
+    return items.map(([id,name])=>{
+      const mine=id==='mine', engineer=Object.hasOwn(game.engineerTypes,id);
+      const qty=(fixedTradeAllowed()?fixedDraft:me().fixedOrders)?.[id]||0, info=fixedTradeInfo(id,qty);
+      const buy=game.phase==='execution'?game.emergencyPrices[id]:-fixedTradeInfo(id,1).unitAmount;
+      const priceDetail=mine?'<span class="market-change text-secondary">Máximo 1 por ronda</span>':game.phase==='execution'&&engineer
+        ? `<span class="contract-reminder d-block">Gasta 1 ficha de Gastos Operativos ${gastosOperativosIcon}</span>`
+        : `<span class="market-change text-secondary">${engineer?'Despedir':'Vender'} ${money(fixedTradeInfo(id,-1).unitAmount)}</span>`;
+      const min=mine?0:-1000000, max=mine?1:1000000;
+      const label=mine?'Cantidad de yacimientos a comprar, 0 o 1':`Cantidad de ${name}: positivo ${engineer?'contrata':'compra'}, negativo ${engineer?'despide':'vende'}`;
+      return `<tr class="fixed-trade-row" style="--resource-color:${engineer?({IM:'#e74c3c',IQ:'#2ecc71',IE:'#f1c40f'}[id]||'#8eafff'):'#de7ebe'}"><th scope="row"><span class="market-symbol">${resourceIcon(id)}</span><span class="market-resource-name">${esc(name)}</span></th><td><span class="market-price-line"><strong class="market-close">${money(buy)}</strong></span>${priceDetail}</td><td class="market-history ${game.phase==='execution'?'text-center':''}">${game.phase==='execution'?emergencyCount(id):'<span class="text-secondary small">Precio fijo</span>'}</td><td><div class="signed-order fixed-trade-order" data-fixed-id="${id}" data-side="${qty>0?'buy':qty<0?'sell':'none'}">${game.phase==='execution'?emergencyButton(id):fixedTradeAllowed()?`<div class="quantity-stepper"><button type="button" class="btn step-button" data-fixed-step="-1" data-fixed-id="${id}" aria-label="Restar una unidad de ${esc(name)}" ${disabled||qty<=min?'disabled':''}>−</button><label class="visually-hidden" for="fixed-qty-${id}">${esc(label)}</label><input id="fixed-qty-${id}" data-fixed-qty="${id}" class="form-control signed-quantity" type="number" inputmode="${mine?'numeric':'decimal'}" min="${min}" max="${max}" step="1" value="${qty}" required ${disabled?'disabled':''}><button type="button" class="btn step-button" data-fixed-step="1" data-fixed-id="${id}" aria-label="Sumar una unidad de ${esc(name)}" ${disabled||qty>=max?'disabled':''}>+</button></div>`:`<strong class="settled-quantity">${qty>0?'+':''}${qty}</strong>`}<span class="order-direction" data-fixed-direction>${info.direction}</span></div></td></tr>`;
     }).join('');
   }
   function updateTradeTotal(control) {
     const id=control.dataset.fixedId, input=control.querySelector('[data-fixed-qty]'), qty=Number(input.value);
-    const valid=input.value.trim()!=='' && Number.isInteger(qty) && Math.abs(qty)<=1000000;
+    const valid=input.validity.valid;
     if(valid) { if(qty) fixedDraft[id]=qty; else delete fixedDraft[id]; }
+    control.querySelector('[data-fixed-step="-1"]').disabled=input.disabled||!valid||qty<=Number(input.min);
+    control.querySelector('[data-fixed-step="1"]').disabled=input.disabled||!valid||qty>=Number(input.max);
     const info=fixedTradeInfo(id,valid?qty:0);
     control.dataset.side=valid?(qty>0?'buy':qty<0?'sell':'none'):'none';
     control.querySelector('[data-fixed-direction]').textContent=valid?info.direction:'Cantidad inválida';
@@ -344,14 +377,21 @@
   }
   function resourceRow(r) {
     const h=game.history[r.id], last=h[h.length-1].price, delta=last-h[h.length-2].price;
-    const editable=game.phase==='planning'&&me().pass===null;
+    const executing=game.phase==='execution', editable=game.phase==='planning'&&me().pass===null;
     const disabled=busy||!!readLocal(pendingKey);
     const q=editable?(draft[r.id]||0):(me().orders[r.id]||0);
-    return `<tr style="--resource-color:${r.color}"><th scope="row"><span class="market-symbol">${resourceIcon(r.id)}</span><span class="market-resource-name">${esc(r.name)}</span></th><td><span class="market-price-line"><strong class="market-close">${money(last)}</strong> <span class="market-nominal">(r ${money(r.nominal)})</span></span><span class="market-change ${delta>0?'money-positive':delta<0?'money-negative':'text-secondary'}">${delta>0?'↗':delta<0?'↘':'→'} ${money(Math.abs(delta))}</span></td><td class="market-history ${game.phase==='execution'?'text-center':''}">${game.phase==='execution'?emergencyCount(r.id):spark(r,h)}</td><td><div class="signed-order" data-order="${r.id}" data-side="${q>0?'buy':q<0?'sell':'none'}">${game.phase==='execution'?emergencyButton(r.id):editable?`<div class="quantity-stepper"><button type="button" class="btn step-button" data-step="-1" data-resource="${r.id}" aria-label="Restar una unidad de ${esc(r.name)}" ${disabled?'disabled':''}>−</button><label class="visually-hidden" for="qty-${r.id}">Cantidad de ${esc(r.name)}: negativo vende, positivo compra</label><input id="qty-${r.id}" data-qty="${r.id}" class="form-control signed-quantity" type="number" inputmode="decimal" min="-1000000" max="1000000" step="1" value="${q}" ${disabled?'disabled':''}><button type="button" class="btn step-button" data-step="1" data-resource="${r.id}" aria-label="Sumar una unidad de ${esc(r.name)}" ${disabled?'disabled':''}>+</button></div>`:`<strong class="settled-quantity">${q>0?'+':''}${q}</strong>`}<span id="side-${r.id}" class="order-direction">${q>0?'Compra':q<0?'Venta':'—'}</span></div></td></tr>`;
+    const direction=q>0?'Compra':q<0?'Venta':'—';
+    const history=executing?emergencyCount(r.id):spark(r,h);
+    const order=editable?resourceOrderStepper(r,q,disabled):`<strong class="settled-quantity">${q>0?'+':''}${q}</strong>`;
+    return `<tr style="--resource-color:${r.color}"><th scope="row"><span class="market-symbol">${resourceIcon(r.id)}</span><span class="market-resource-name">${esc(r.name)}</span></th><td><span class="market-price-line"><strong class="market-close">${money(last)}</strong> <span class="market-nominal">(r ${money(r.nominal)})</span></span><span class="market-change ${delta>0?'money-positive':delta<0?'money-negative':'text-secondary'}">${delta>0?'↗':delta<0?'↘':'→'} ${money(Math.abs(delta))}</span></td><td class="market-history ${executing?'text-center':''}">${history}</td><td><div class="signed-order" data-order="${r.id}" data-side="${q>0?'buy':q<0?'sell':'none'}">${executing?emergencyButton(r.id):order}<span id="side-${r.id}" class="order-direction">${direction}</span></div></td></tr>`;
+  }
+  function resourceOrderStepper(r,qty,disabled) {
+    const name=esc(r.name);
+    return `<div class="quantity-stepper"><button type="button" class="btn step-button" data-step="-1" data-resource="${r.id}" aria-label="Restar una unidad de ${name}" ${disabled?'disabled':''}>−</button><label class="visually-hidden" for="qty-${r.id}">Cantidad de ${name}: negativo vende, positivo compra</label><input id="qty-${r.id}" data-qty="${r.id}" class="form-control signed-quantity" type="number" inputmode="decimal" min="-1000000" max="1000000" step="1" value="${qty}" ${disabled?'disabled':''}><button type="button" class="btn step-button" data-step="1" data-resource="${r.id}" aria-label="Sumar una unidad de ${name}" ${disabled||qty>=1000000?'disabled':''}>+</button></div>`;
   }
   function fixedOrderSummary(orders) {
     return Object.entries(orders || {}).map(([id,qty])=>{
-      const info=fixedTradeInfo(id,qty), name=id==='project'?'cartas de proyecto':'ingenieros \u00b7 '+game.engineerTypes[id];
+      const info=fixedTradeInfo(id,qty), name=id==='mine'?'yacimiento':id==='project'?'cartas de proyecto':'ingenieros \u00b7 '+game.engineerTypes[id];
       return `<div class="small text-secondary">${info.direction}: ${Math.abs(qty)} ${esc(name)} \u00b7 ${info.total}</div>`;
     }).join('');
   }
@@ -360,11 +400,9 @@
   }
   function fixedSettlementRows(orders) {
     return Object.entries(orders||{}).map(([id,qty])=>{
-      const info=fixedTradeInfo(id,qty), engineer=id!=='project';
-      const name=engineer?'Ingeniero '+game.engineerTypes[id]:'Cartas de proyecto';
-      const rules=game.settlement.fixedRules||game.tradeRules;
-      const unitAmount=rules[info.operation].unitAmount;
-      return `<div class="trade-row"><div class="settlement-resource">${settlementDirection(qty>0)}${resourceIcon(id)}<div><strong>${esc(info.direction)} ${Math.abs(qty)} ${esc(name)}</strong><div class="text-secondary small">${money(Math.abs(unitAmount))} por unidad &middot; ${info.amount<0?'paga':info.amount>0?'cobra':'sin movimiento de dinero'}${info.amount?' '+money(Math.abs(info.amount)):''}</div>${engineer&&qty>0?`<p class="contract-reminder">Entrega ${qty} ${qty===1?'ficha de contratación':'fichas de contratación'} <img src="assets/icons/CN-ficha-contratacion.svg" alt="CN"></p>`:''}</div></div></div>`;
+      const info=fixedTradeInfo(id,qty), engineer=Object.hasOwn(game.engineerTypes,id);
+      const name=id==='mine'?'yacimiento':engineer?'Ingeniero '+game.engineerTypes[id]:'Cartas de proyecto';
+      return `<div class="trade-row"><div class="settlement-resource">${id==='mine'?'':settlementDirection(qty>0)}${resourceIcon(id)}<div><strong>${esc(info.direction)} ${Math.abs(qty)} ${esc(name)}</strong><div class="text-secondary small">${money(Math.abs(info.unitAmount))} por unidad &middot; ${info.amount<0?'paga':info.amount>0?'cobra':'sin movimiento de dinero'}${info.amount?' '+money(Math.abs(info.amount)):''}</div>${id==='mine'?'<p class="text-secondary small mb-0">Retira el yacimiento en la siguiente fase.</p>':engineer&&qty>0?`<p class="contract-reminder">Entrega ${qty} ${qty===1?'ficha':'fichas'} de Gastos Operativos ${gastosOperativosIcon}</p>`:''}</div></div></div>`;
     }).join('');
   }
   function settlement() {
@@ -382,17 +420,20 @@
   }
   function maintenanceChoice() {
     const saved=readLocal('syncrodyson-maintenance-'+game.code);
-    const choice=saved?.round===game.round&&saved.player===game.me?saved.choice:me().maintenanceChoice||(saved?.player===game.me?saved.choice:{mines:2,barracks:0,support:0});
-    return {...choice,mines:Math.max(0,Math.min(game.maintenanceRules.mines.length-1,choice.mines)),barracks:Math.max(0,Math.min(game.maintenanceRules.barracks.length-1,Number.isInteger(choice.barracks)?choice.barracks:0)),support:Math.max(0,Math.min(14,choice.support)),discs:Math.max(0,Math.min(game.maintenanceRules.discs.length-1,Number.isInteger(choice.discs)?choice.discs:0))};
+    const localChoice=saved?.player===game.me?saved.choice:null;
+    const choice=(saved?.round===game.round?localChoice:null)??me().maintenanceChoice??localChoice??{};
+    const position=(value,max)=>Number.isInteger(value)?Math.max(0,Math.min(max,value)):0;
+    return {operatingCosts:position(choice.operatingCosts,game.maintenanceRules.operatingCosts.length-1),
+      support:position(choice.support,14),discs:position(choice.discs,game.maintenanceRules.discs.length-1),pv:choice.pv};
   }
   function maintenanceAmount(choice) {
     const rules=game.maintenanceRules;
-    return rules.mines[choice.mines]-rules.barracks[choice.barracks]+choice.support*rules.supportPerEngineer+rules.discs[choice.discs];
+    return rules.operatingCosts[choice.operatingCosts]+choice.support*rules.supportPerEngineer+rules.discs[choice.discs];
   }
   function maintenanceTrack(kind,title,icon,values,selected,disabled) {
     return `<fieldset class="maintenance-track ${kind==='support'?'engineer-track':''}"><legend class="maintenance-track-title"><img src="assets/icons/${icon}" alt="">${title}</legend><input id="maintenance-${kind}" name="${kind}" type="hidden" value="${selected}"><div class="maintenance-circles">${values.map((value,index)=>{
       const position=kind==='support'?value:index;
-      const label=kind==='support'?String(value):(value<0||kind==='barracks'&&value>0?'−':(kind==='mines'||kind==='discs')&&value>0?'+':'')+'$'+Math.abs(value)/100;
+      const label=kind==='support'?String(value):(value<0?'−':value>0?'+':'')+'$'+Math.abs(value)/100;
       return `<button type="button" class="maintenance-circle p-0 ${position<=selected?'uncovered':'covered'} ${position===selected?'selected':''}" data-maintenance-track="${kind}" data-value="${position}" aria-pressed="${position===selected}" aria-label="${esc(title)}: ${esc(kind==='support'?value+' ingenieros':label)}" title="${esc(kind==='support'?value+' ingenieros':label)}" ${disabled?'disabled':''}>${kind==='support'&&value>0?'<img class="track-engineer" src="assets/icons/II-ingeniero.svg" alt="">':''}<span class="track-value text-nowrap">${esc(label)}</span><img class="track-cover" src="assets/icons/${icon}" alt=""></button>`;
     }).join('')}</div></fieldset>`;
   }
@@ -410,13 +451,13 @@
     const result=game.maintenance.results[game.me],complete=Object.keys(game.maintenance.results).length===game.players.length&&(!game.stock||!!game.stock.round.maintenance);
     const disabled=busy||!!readLocal(pendingKey);
     const supportValues=Array.from({length:15},(_,i)=>i);
-    const primary = `${result?`<div class="card-body"><h2 class="card-title">Mantenimiento registrado</h2><strong class="fs-2 ${result.amount<0?'money-negative':'money-positive'}">${signed(result.amount)}</strong></div>`:`<form id="maintenance-form"><div class="card-body">${game.stock?`<label class="form-label" for="maintenance-pv">Puntaje actual del tablero (PV)</label><input id="maintenance-pv" name="pv" type="number" min="-1000000" max="1000000" step="1" inputmode="numeric" class="form-control mb-2" value="${esc(choice.pv??'')}" required ${disabled?'disabled':''}><p class="small text-secondary mb-3">Incluí las penalizaciones por deudas y los ajustes bursátiles anteriores. No incluyas el premio o penalización bursátil de esta ronda. Puntaje al comenzar: ${game.stock.round.basePv[game.me]} PV.</p>`:''}${maintenanceTrack('discs','Discos','DS-disco.svg',rules.discs,choice.discs,disabled)}${maintenanceTrack('mines','Yacimientos','YA-yacimientos.svg',rules.mines,choice.mines,disabled)}${maintenanceTrack('barracks','Barracas · contratos','CN-ficha-contratacion.svg',rules.barracks,choice.barracks,disabled)}${maintenanceTrack('support','Soporte externo · ingenieros','SP-soporte-externo.svg',supportValues,choice.support,disabled)}<div class="d-flex justify-content-between align-items-center mb-3"><span>Total</span><strong id="maintenance-total" class="fs-2">${signed(maintenanceAmount(choice))}</strong></div><button class="btn btn-primary w-100" ${disabled?'disabled':''}>Confirmar mantenimiento</button></div></form>`}`;
+    const primary = `${result?`<div class="card-body"><h2 class="card-title">Mantenimiento registrado</h2><strong class="fs-2 ${result.amount<0?'money-negative':'money-positive'}">${signed(result.amount)}</strong></div>`:`<form id="maintenance-form"><div class="card-body">${game.stock?`<label class="form-label" for="maintenance-pv">Puntaje actual del tablero (PV)</label><input id="maintenance-pv" name="pv" type="number" min="-1000000" max="1000000" step="1" inputmode="numeric" class="form-control mb-2" value="${esc(choice.pv??'')}" required ${disabled?'disabled':''}><p class="small text-secondary mb-3">Incluí las penalizaciones por deudas y los ajustes bursátiles anteriores. No incluyas el premio o penalización bursátil de esta ronda. Puntaje al comenzar: ${game.stock.round.basePv[game.me]} PV.</p>`:''}${maintenanceTrack('discs','Discos','DS-disco.svg',rules.discs,choice.discs,disabled)}${maintenanceTrack('operatingCosts','Costos operativos','GP-gastos-operativos.svg',rules.operatingCosts,choice.operatingCosts,disabled)}${maintenanceTrack('support','Soporte externo · ingenieros','SP-soporte-externo.svg',supportValues,choice.support,disabled)}<div class="d-flex justify-content-between align-items-center mb-3"><span>Total</span><strong id="maintenance-total" class="fs-2">${signed(maintenanceAmount(choice))}</strong></div><button class="btn btn-primary w-100" ${disabled?'disabled':''}>Confirmar mantenimiento</button></div></form>`}`;
     return `${phaseCard(primary)}${maintenancePvResults()}<section class="card mb-3 maintenance-events"><div class="card-body"><h2 class="card-title">Eventos de la ronda</h2><p>Resolvé los eventos con efecto «en mantenimiento».</p><p class="maintenance-event-count">Sacá ${game.players.length} ${game.players.length===1?'evento':'eventos'}</p>${game.stock&&!game.stock.round.maintenance?'<p class="text-secondary mb-0">Primero todos deben confirmar el mantenimiento para calcular los ajustes de PV y los dividendos. Después resuelvan los eventos.</p>':''}</div></section>${isHost()?`<div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" data-command="next" ${!complete||disabled?'disabled':''}>Abrir ronda ${game.round+1}</button><button class="btn" data-action="finish" ${!complete||disabled?'disabled':''}>Finalizar partida</button></div>`:''}`;
   }
   function updateMaintenanceChoice() {
     const form=$('#maintenance-form');
     if(!form) return;
-    const data=new FormData(form),choice={mines:Number(data.get('mines')),barracks:Number(data.get('barracks')),support:Number(data.get('support')),discs:Number(data.get('discs'))};
+    const data=new FormData(form),choice={operatingCosts:Number(data.get('operatingCosts')),support:Number(data.get('support')),discs:Number(data.get('discs'))};
     if(!Number.isInteger(choice.support)||choice.support<0||choice.support>14) return;
     if(game.stock) choice.pv=data.get('pv');
     storage('syncrodyson-maintenance-'+game.code,{round:game.round,player:game.me,choice});
@@ -440,7 +481,7 @@
     return `<div class="account-grid"><div>${cashForm()}</div><div><div class="card mb-3"><div class="card-header"><h2 class="card-title">Tus deudas</h2></div><div class="card-body"><div class="d-flex justify-content-between"><span>Descubierto monetario</span><strong>${money(Math.max(0,-p.cash))}</strong></div>${Object.entries(p.debts).map(([rid,q])=>`<form class="repay-form debt-row" data-resource="${rid}"><div><strong>${q} ${esc(game.catalog[rid].name)}</strong><div class="small text-secondary">Valor máximo: ${money(q*game.catalog[rid].max)}</div></div><div class="d-flex gap-2"><label class="visually-hidden" for="repay-${rid}">Unidades a devolver de ${esc(game.catalog[rid].name)}</label><input id="repay-${rid}" name="qty" type="number" min="1" max="${q}" value="${q}" step="1" class="form-control" style="width:75px" required><button class="btn btn-sm" ${!['planning','execution','maintenance'].includes(game.phase)||busy?'disabled':''}>Entregar</button></div></form>`).join('')}<hr><div class="d-flex justify-content-between"><span>Valor penalizable actual</span><strong>${money(debtValue)}</strong></div><p class="text-secondary small mt-3 mb-0">Con esta deuda perderías <strong>${Math.floor(debtValue/500)} PV</strong> al terminar el próximo mercado. Se suma el descubierto y los recursos pendientes a precio máximo. Entregar recursos no mueve dinero ni devuelve PV perdidos.</p></div></div></div></div>`;
   }
   function activity() {
-    return `<div class="card"><div class="card-header"><h2 class="card-title">Movimientos de toda la mesa</h2><button class="btn btn-sm ms-auto" data-action="export">Exportar registro</button></div><div class="table-responsive"><table class="table table-vcenter ledger-table mb-0"><thead><tr><th>Ronda</th><th>Jugador</th><th>Motivo</th><th class="text-end">Movimiento</th></tr></thead><tbody>${[...game.ledger].reverse().map(l=>`<tr><td>${l.round||'Inicio'}</td><td>${esc(person(l.player)?.name)}</td><td>${esc(l.reason)}${l.by&&l.by!==l.player?`<div class="small text-secondary">Confirmó ${esc(person(l.by)?.name)}</div>`:''}${l.debtValue!==undefined?`<div class="small text-secondary">Deuda valorada: ${money(l.debtValue)}</div>`:''}${fixedOrderSummary(l.fixedOrders)}${l.stock?`<div class="small text-secondary">Empresa: ${esc(person(l.stock.company)?.name)}${l.stock.requested!==undefined?` · ${l.stock.qty} acciones de ${l.stock.requested} solicitadas · ${money(l.stock.price)} por acción`:''}${l.stock.result?` · ${l.stock.result.declaredPv} PV declarados → ${l.stock.result.finalPv} PV finales`:''}</div>`:''}${l.trade?`<div class="small text-secondary">${l.trade.qty} ${l.trade.type?'ingenieros · '+esc(game.engineerTypes[l.trade.type]):'cartas de proyecto'} · ${l.trade.unitAmount===0?'sin devolución de dinero':money(Math.abs(l.trade.unitAmount))+' por unidad'}</div>`:''}${l.maintenance?`<div class="small text-secondary">${l.maintenance.discsIncome!==undefined?'Discos '+signed(l.maintenance.discsIncome)+' / ':''}Yacimientos ${signed(l.maintenance.mines)} / Barracas ${signed(-l.maintenance.barracks)} / Soporte ${signed(l.maintenance.supportIncome)}</div>`:''}${l.units?`<div class="small text-secondary">${Object.entries(l.units).map(([r,q])=>`${q} ${esc(r)}`).join(' · ')}</div>`:''}${l.missing&&Object.keys(l.missing).length?`<div class="small money-negative">Pendiente: ${Object.entries(l.missing).map(([r,q])=>`${q} ${esc(r)}`).join(' · ')}</div>`:''}</td><td class="text-end ${l.amount<0||l.pv<0?'money-negative':l.amount>0?'money-positive':''}">${l.pv!==undefined?l.pv+' PV':signed(l.amount)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    return `<div class="card"><div class="card-header"><h2 class="card-title">Movimientos de toda la mesa</h2><button class="btn btn-sm ms-auto" data-action="export">Exportar registro</button></div><div class="table-responsive"><table class="table table-vcenter ledger-table mb-0"><thead><tr><th>Ronda</th><th>Jugador</th><th>Motivo</th><th class="text-end">Movimiento</th></tr></thead><tbody>${[...game.ledger].reverse().map(l=>`<tr><td>${l.round||'Inicio'}</td><td>${esc(person(l.player)?.name)}</td><td>${esc(l.reason)}${l.by&&l.by!==l.player?`<div class="small text-secondary">Confirmó ${esc(person(l.by)?.name)}</div>`:''}${l.debtValue!==undefined?`<div class="small text-secondary">Deuda valorada: ${money(l.debtValue)}</div>`:''}${fixedOrderSummary(l.fixedOrders)}${l.stock?`<div class="small text-secondary">Empresa: ${esc(person(l.stock.company)?.name)}${l.stock.requested!==undefined?` · ${l.stock.qty} acciones de ${l.stock.requested} solicitadas · ${money(l.stock.price)} por acción`:''}${l.stock.result?` · ${l.stock.result.declaredPv} PV declarados → ${l.stock.result.finalPv} PV finales`:''}</div>`:''}${l.trade?`<div class="small text-secondary">${l.trade.qty} ${l.trade.type?'ingenieros · '+esc(game.engineerTypes[l.trade.type]):'cartas de proyecto'} · ${l.trade.unitAmount===0?'sin devolución de dinero':money(Math.abs(l.trade.unitAmount))+' por unidad'}</div>`:''}${l.maintenance?`<div class="small text-secondary">${l.maintenance.discsIncome!==undefined?'Discos '+signed(l.maintenance.discsIncome)+' / ':''}Costos operativos ${signed(l.maintenance.operatingCosts??((l.maintenance.mines??0)-(l.maintenance.barracks??0)))} / Soporte ${signed(l.maintenance.supportIncome)}</div>`:''}${l.units?`<div class="small text-secondary">${Object.entries(l.units).map(([r,q])=>`${q} ${esc(r)}`).join(' · ')}</div>`:''}${l.missing&&Object.keys(l.missing).length?`<div class="small money-negative">Pendiente: ${Object.entries(l.missing).map(([r,q])=>`${q} ${esc(r)}`).join(' · ')}</div>`:''}</td><td class="text-end ${l.amount<0||l.pv<0?'money-negative':l.amount>0?'money-positive':''}">${l.pv!==undefined?l.pv+' PV':signed(l.amount)}</td></tr>`).join('')}</tbody></table></div></div>`;
   }
   function showShare() {
     const url=new URL(location.pathname,location.origin); url.searchParams.set('join',game.code);
@@ -463,7 +504,6 @@
     for(const input of app.querySelectorAll('[data-fixed-qty]')) {
       if(!input.reportValidity()) return null;
       const qty=Number(input.value);
-      if(!Number.isInteger(qty)||Math.abs(qty)>1000000) return null;
       if(qty) fixedDraft[input.dataset.fixedQty]=qty; else delete fixedDraft[input.dataset.fixedQty];
     }
     if(game.stock) {
@@ -479,7 +519,11 @@
   function updateOrder(id,qty) {
     if(qty) draft[id]=qty; else delete draft[id];
     const control=$('[data-order="'+id+'"]');
-    if(control) control.dataset.side=qty>0?'buy':qty<0?'sell':'none';
+    if(control) {
+      control.dataset.side=qty>0?'buy':qty<0?'sell':'none';
+      const input=control.querySelector('[data-qty]'), increase=control.querySelector('[data-step="1"]');
+      if(input&&increase) increase.disabled=input.disabled||qty>=Number(input.max);
+    }
     const label=$('#side-'+id);
     if(label) label.textContent=qty>0?'Compra':qty<0?'Venta':'—';
     try { persistDraft(); } catch(err) { notify(err.message,true); }
@@ -491,7 +535,7 @@
     if(input.id==='maintenance-support') updateMaintenanceChoice();
     if(input.id==='maintenance-pv') updateMaintenanceChoice();
     if(input.dataset.stockQty) updateStockOrder(input);
-    if(input.dataset.qty&&game?.phase==='planning') {
+    if(input.dataset.qty&&game?.phase==='planning'&&input.validity.valid) {
       const n=Number(input.value); if(Number.isInteger(n)&&n>= -1000000&&n<=1000000) updateOrder(input.dataset.qty,n);
     }
   });
@@ -521,7 +565,7 @@
       if(action==='create') { data.cash=Math.round(Number(values.cash)*100); data.stockMarket=values.stockMarket==='on'; } else data.code=values.code.toUpperCase().trim();
       await act(action,data,random());
     } else if(f.id==='maintenance-form') {
-      await act('maintain',{mines:Number(values.mines),barracks:Number(values.barracks),support:Number(values.support),discs:Number(values.discs),...(game.stock?{pv:Number(values.pv)}:{})});
+      await act('maintain',{operatingCosts:Number(values.operatingCosts),support:Number(values.support),discs:Number(values.discs),...(game.stock?{pv:Number(values.pv)}:{})});
     } else if(f.id==='settle-form') {
       const missing={}; for(const [k,v] of Object.entries(values)) if(k.startsWith('missing-')&&Number(v)) missing[k.slice(8)]=Number(v);
       const player=game.settlement.order[game.settlement.index];
@@ -562,14 +606,14 @@
       if(busy || !fixedTradeAllowed() || readLocal(pendingKey)) return;
       const input=$('#fixed-qty-'+b.dataset.fixedId);
       if(!input.reportValidity()) return;
-      input.value=String(Math.max(-1000000,Math.min(1000000,Number(input.value)+Number(b.dataset.fixedStep))));
+      input.value=String(Math.max(Number(input.min),Math.min(Number(input.max),Number(input.value)+Number(b.dataset.fixedStep))));
       updateTradeTotal(input.closest('.fixed-trade-order'));return;
     }
     if(b.dataset.step) {
       if(busy||game?.phase!=='planning'||me().pass!==null||readLocal(pendingKey)) return;
       const id=b.dataset.resource,input=$('#qty-'+id);
       if(!input.reportValidity()) return;
-      const qty=Math.max(-1000000,Math.min(1000000,Number(input.value)+Number(b.dataset.step)));
+      const qty=Math.max(Number(input.min),Math.min(Number(input.max),Number(input.value)+Number(b.dataset.step)));
       input.value=String(qty);updateOrder(id,qty);return;
     }
     if(b.dataset.tab) { tab=b.dataset.tab; render(); return; }

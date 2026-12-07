@@ -23,14 +23,15 @@ function fresh(int $count = 2, bool $enabled = true, int $cash = 4000): array {
 function closeMarket(array &$s, array $stocks = [], array $resources = [], array $fixed = []): void {
     foreach ($s['players'] as $actor => $p) Game::command($s, $actor, 'pass', [
         'stockOrders' => $stocks[$actor] ?? [], 'orders' => $resources[$actor] ?? [], 'fixedOrders' => $fixed[$actor] ?? []]);
+    foreach ($s['players'] as $actor => $p) Game::command($s, $actor, 'refineries-ready', []);
 }
 function settle(array &$s): void {
     while ($s['phase'] === 'settlement') Game::command($s, 0, 'settle', []);
 }
-// These stock fixtures offset $10 discs + $1 support with $1 mines + $10 barracks.
+// The stock fixtures offset $10 in disc income with $10 in operating costs.
 function maintain(array &$s, array $pv): void {
     Game::command($s, 0, 'maintenance', []);
-    foreach ($s['players'] as $actor => $p) Game::command($s, $actor, 'maintain', ['mines' => 0, 'barracks' => 4, 'support' => 1, 'discs' => 0, 'pv' => $pv[$actor]]);
+    foreach ($s['players'] as $actor => $p) Game::command($s, $actor, 'maintain', ['operatingCosts' => 2, 'support' => 0, 'discs' => 0, 'pv' => $pv[$actor]]);
 }
 function inventory(array $s): void {
     foreach ($s['stock']['companies'] as $id => $company) {
@@ -41,8 +42,12 @@ function inventory(array $s): void {
 }
 
 // Maintenance tracks match the printed board and reject invalid positions.
-eq(Game::maintenanceRules()['mines'], [-100, -300, -600, -1000, -1500, -2000], 'Seis posiciones de yacimientos');
-eq(Game::maintenanceRules()['barracks'], [200, 400, 600, 800, 1000, 1300, 1500, 1800, 2000, 2300, 2500, 3000], 'Doce posiciones de barracas desde $2 hasta $30');
+$board = file_get_contents(__DIR__ . '/../tablero-jugador.html');
+preg_match('/<div class="player-track player-expense-track"[^>]*>(.*?)<\/div>/s', $board, $expenseTrack);
+preg_match_all('/<span>−\$(\d+)<\/span>/u', $expenseTrack[1], $expenseAmounts);
+$printedCosts = array_map(fn(string $amount) => -100 * (int) $amount, $expenseAmounts[1]);
+eq(count($printedCosts), 17, 'Diecisiete posiciones de costos operativos');
+eq(Game::maintenanceRules()['operatingCosts'], $printedCosts, 'Los costos son iguales a los del tablero');
 eq(Game::maintenanceRules()['discs'], range(1000, 4200, 200), 'Diecisiete ingresos de discos');
 foreach ([false, true] as $withStocks) {
     foreach (range(0, 16) as $discPosition) {
@@ -50,45 +55,95 @@ foreach ([false, true] as $withStocks) {
         closeMarket($m); settle($m); Game::command($m, 0, 'maintenance', []);
         $beforeCash = $m['players'][0]['cash'];
         foreach ([-1, 17, 1.5, '2'] as $invalid) {
-            rejected(function() use (&$m, $invalid) {
-                Game::command($m, 0, 'maintain', ['mines' => 5, 'barracks' => 3, 'support' => 2, 'discs' => $invalid, 'pv' => 0]);
+            rejected(function() use (&$m, $invalid, $discPosition) {
+                Game::command($m, 0, 'maintain', ['operatingCosts' => $discPosition, 'support' => 2, 'discs' => $invalid, 'pv' => 0]);
             }, 'Rechaza posición de discos inválida');
+            rejected(function() use (&$m, $invalid, $discPosition) {
+                Game::command($m, 0, 'maintain', ['operatingCosts' => $invalid, 'support' => 2, 'discs' => $discPosition, 'pv' => 0]);
+            }, 'Rechaza posición de costos operativos inválida');
         }
-        Game::command($m, 0, 'maintain', ['mines' => 5, 'barracks' => 3, 'support' => 2, 'discs' => $discPosition, 'pv' => 0]);
+        Game::command($m, 0, 'maintain', ['operatingCosts' => $discPosition, 'support' => 2, 'discs' => $discPosition, 'pv' => 0]);
         $income = 1000 + 200 * $discPosition;
         $result = $m['maintenance']['results'][$m['players'][0]['id']];
         eq($result['discsIncome'], $income, 'Ingreso de discos');
-        eq($result['amount'], $income - 2000 - 800 + 200, 'Total incluye discos y sexto yacimiento');
+        eq($result['operatingCosts'], $printedCosts[$discPosition], 'Registra el importe elegido');
+        eq($result['amount'], $income + $printedCosts[$discPosition] + 200, 'Total incluye discos, costos operativos y soporte');
         eq((int) $m['players'][0]['cash'], $beforeCash + $result['amount'], 'El total se aplica al saldo');
         eq($m['players'][0]['maintenanceChoice']['discs'], $discPosition, 'Recuerda la selección confirmada');
         $beforeRepeat = $m;
-        rejected(function() use (&$m) { Game::command($m, 0, 'maintain', ['mines' => 5, 'barracks' => 0, 'support' => 0, 'discs' => 16, 'pv' => 0]); }, 'No cobra discos dos veces');
+        rejected(function() use (&$m) { Game::command($m, 0, 'maintain', ['operatingCosts' => 7, 'support' => 0, 'discs' => 16, 'pv' => 0]); }, 'No cobra discos dos veces');
         eq($m, $beforeRepeat, 'Reintento no modifica el saldo ni la elección');
     }
 }
 
 // Emergency purchases charge server prices for one unit and only during execution.
-foreach (['Ti' => 1000, 'Al' => 600, 'Nd' => 1500, 'Gd' => 1000, 'Er' => 1000, 'Ce' => 1000, 'Tr' => 1500] as $item => $maximum) {
+foreach (['Ti' => 1000, 'Al' => 600, 'Nd' => 1500, 'Er' => 1000, 'Tr' => 1500] as $item => $maximum) {
     eq(Market::catalog()[$item]['max'], $maximum, 'Nuevo precio máximo: ' . $item);
 }
+$legacyResources = ['Gd' => 'Nd', 'Ce' => 'Er', 'H2SO4' => null, 'HCl' => null, 'FT' => null, 'En' => null];
+$previousCatalog = static function (array &$game) use ($legacyResources): void {
+    foreach ($legacyResources as $previous => $replacement) {
+        $band = match ($previous) {
+            'FT' => [100, 300, 600],
+            'En' => [100, 200, 400],
+            'H2SO4', 'HCl' => [200, 300, 500],
+            default => [300, 600, 1000],
+        };
+        $game['catalog'][$previous] = array_replace($game['catalog'][$replacement ?? 'Fe'], [
+            'id' => $previous, 'min' => $band[0], 'nominal' => $band[1], 'max' => $band[2],
+        ]);
+        $game['history'][$previous] = Market::warmup([$previous => $game['catalog'][$previous]], $game['seed'])[$previous];
+    }
+};
+$previousPlanning = fresh(1, false);
+$previousCatalog($previousPlanning);
+$previousPlanning['players'][0]['orders'] = ['Gd' => 2, 'Nd' => 3, 'Ce' => -1, 'Er' => 1, 'En' => 3, 'H2SO4' => 2, 'FT' => -2];
+$previousPlanning['players'][0]['debts'] = ['Gd' => 2, 'Nd' => 1, 'Ce' => 1, 'HCl' => 4, 'FT' => 1, 'En' => 1];
+$migrated = Game::view($previousPlanning, 0);
+eq($migrated['players'][0]['orders'], ['Nd' => 5], 'Combina las tierras raras y limpia las compras retiradas');
+eq($migrated['players'][0]['debts'], ['Nd' => 3, 'Er' => 1], 'Conserva las tierras raras adeudadas y retira las deudas en recursos eliminados');
+eq(array_keys(array_intersect_key($migrated['catalog'], $legacyResources)), [], 'El catálogo activo excluye los recursos retirados');
+eq($migrated['catalog']['Tr']['color'], '#8650c0', 'Transporte conserva su color en partidas guardadas');
+$previousSettlement = fresh(1, false);
+closeMarket($previousSettlement);
+$previousCatalog($previousSettlement);
+$previousSettlement['players'][0]['orders'] = ['Gd' => -2, 'Nd' => 1, 'En' => 1, 'HCl' => 1, 'FT' => -1];
+$previousSettlement['settlement']['prices']['Gd'] = 600;
+$previousSettlement['settlement']['prices']['HCl'] = 300;
+$previousSettlement['settlement']['prices']['FT'] = 400;
+$previousSettlement['settlement']['prices']['En'] = 200;
+$priceNd = $previousSettlement['settlement']['prices']['Nd'];
+$priceEn = $previousSettlement['settlement']['prices']['En'];
+Game::command($previousSettlement, 0, 'settle', ['missing' => ['Gd' => 1, 'FT' => 1]]);
+eq($previousSettlement['players'][0]['cash'], 4000 + 1200 - $priceNd - $priceEn - 300 + 400, 'Una liquidación abierta conserva los precios ya cerrados');
+eq($previousSettlement['players'][0]['debts'], ['Nd' => 1], 'Convierte la deuda al salir de la liquidación');
+eq(array_keys(array_intersect_key($previousSettlement['catalog'], $legacyResources)), [], 'Retira del catálogo los recursos al terminar la liquidación');
+$energy = fresh(1, false);
+eq(array_intersect_key($energy['catalog'], $legacyResources), [], 'Una partida nueva excluye los recursos retirados');
+foreach (['plan', 'pass'] as $action) {
+    rejected(function() use (&$energy, $action) { Game::command($energy, 0, $action, ['orders' => ['En' => 1]]); }, 'No permite comprar Energía en Mercado');
+    rejected(function() use (&$energy, $action) { Game::command($energy, 0, $action, ['orders' => ['En' => -1]]); }, 'No permite vender Energía en Mercado');
+}
+closeMarket($energy); settle($energy);
+check(!isset($energy['settlement']['prices']['En']) && !isset($energy['history']['En']), 'El cierre y el historial excluyen Energía');
+check(!isset(Game::view($energy, 0)['emergencyPrices']['En']), 'La Energía no tiene un precio de compra de emergencia');
+rejected(function() use (&$energy) { Game::command($energy, 0, 'emergency-buy', ['item' => 'En']); }, 'No permite comprar Energía de emergencia');
 $ti = Market::catalog()['Ti'];
 eq(Market::price($ti, 400, 0), 420, 'El titanio recorre el 10 % hacia la referencia con demanda neta cero');
 eq(Market::price($ti, 400, 10), 710, 'Ejemplo de titanio con 10 compras netas');
 eq(Market::price($ti, 400, -10), 360, 'Ejemplo de titanio con 10 ventas netas');
-$ft = Market::catalog()['FT'];
-eq([$ft['min'], $ft['nominal'], $ft['max'], $ft['liquidity']], [100, 300, 600, 10], 'Banda de precios y liquidez de FT');
-eq(Market::price($ft, 300, 10), 450, 'La demanda neta sube el precio de FT');
-eq(Market::price($ft, 300, -10), 200, 'La oferta neta baja el precio de FT');
 $oldGame = fresh(2, false);
-unset($oldGame['catalog']['FT'], $oldGame['history']['FT']);
-$ftHistory = Game::view($oldGame, 0)['history']['FT'];
-eq(count($ftHistory), 3, 'La partida guardada muestra un historial inicial de FT');
-closeMarket($oldGame, [], [['FT' => 14], ['FT' => -4]]);
-eq($oldGame['settlement']['flows']['FT'], ['buy' => 14, 'sell' => 4, 'external' => 10], 'El mercado calcula la demanda neta de FT');
-$ftPrice = Market::price($ft, end($ftHistory)['price'], 10);
-eq($oldGame['settlement']['prices']['FT'], $ftPrice, 'El cierre aplica la presión al precio de FT');
+rejected(function() use (&$oldGame) { Game::command($oldGame, 0, 'plan', ['orders' => ['FT' => 1]]); }, 'No permite operar con fichas de técnica');
+unset($oldGame['catalog']['Cu'], $oldGame['history']['Cu']);
+$cuHistory = Game::view($oldGame, 0)['history']['Cu'];
+eq(count($cuHistory), 3, 'La partida guardada recupera el historial inicial del Cobre');
+closeMarket($oldGame, [], [['Cu' => 14], ['Cu' => -4]]);
+eq($oldGame['settlement']['flows']['Cu'], ['buy' => 14, 'sell' => 4, 'external' => 10], 'El mercado calcula la demanda neta de Cobre');
+$cuPrice = Market::price(Market::catalog()['Cu'], end($cuHistory)['price'], 10);
+eq($oldGame['settlement']['prices']['Cu'], $cuPrice, 'El cierre aplica la presión al precio del Cobre');
 settle($oldGame);
-eq(array_column($oldGame['players'], 'cash'), [4000 - 14 * $ftPrice, 4000 + 4 * $ftPrice], 'La liquidación cobra la compra y acredita la venta de FT');
+eq(array_column($oldGame['players'], 'cash'), [4000 - 14 * $cuPrice, 4000 + 4 * $cuPrice], 'La liquidación cobra la compra y acredita la venta de Cobre');
+rejected(function() use (&$oldGame) { Game::command($oldGame, 0, 'emergency-buy', ['item' => 'FT']); }, 'No permite comprar fichas de técnica de emergencia');
 $oldLimits = fresh(1, false);
 closeMarket($oldLimits); settle($oldLimits);
 $oldLimits['catalog']['Tr']['max'] = 1100;
@@ -125,6 +180,7 @@ $emergencyView = $emergencyStore->enter('create', ['name' => 'Emergencia'], $eme
 $emergencyCode = $emergencyView['code'];
 $emergencyStore->mutate($emergencyCode, $emergencyToken, 'emergency-start-001', 'start', ['round' => 0]);
 $emergencyStore->mutate($emergencyCode, $emergencyToken, 'emergency-pass-0001', 'pass', ['round' => 1]);
+$emergencyStore->mutate($emergencyCode, $emergencyToken, 'emergency-ready-001', 'refineries-ready', ['round' => 1]);
 $emergencyView = $emergencyStore->read($emergencyCode);
 $emergencyStore->mutate($emergencyCode, $emergencyToken, 'emergency-settle-01', 'settle', ['round' => 1, 'player' => $emergencyView['players'][0]['id']]);
 $emergencyStore->mutate($emergencyCode, $emergencyToken, 'emergency-buy-00001', 'emergency-buy', ['round' => 1, 'item' => 'IM']);
@@ -174,6 +230,16 @@ Game::command($s, 0, 'pass', ['stockOrders' => [$a => 2, $b => 8]]);
 Game::command($s, 0, 'unpass', []);
 Game::command($s, 1, 'pass', ['stockOrders' => [$a => 3]]);
 Game::command($s, 0, 'pass', ['stockOrders' => [$a => 2, $b => 8]]);
+eq($s['phase'], 'refineries', 'El último pase inicia Refinerías');
+eq($s['settlement'], null, 'Mercado todavía no liquida');
+check(!isset(Game::view($s, 0)['players'][1]['stockOrders']), 'Órdenes ajenas ocultas durante Refinerías');
+rejected(function() use (&$s) { Game::command($s, 0, 'settle', []); }, 'No permite liquidar durante Refinerías');
+Game::command($s, 0, 'refineries-ready', []);
+Game::command($s, 0, 'refineries-ready', []);
+eq($s['phase'], 'refineries', 'Dos confirmaciones del mismo jugador cuentan como una');
+Game::command($s, 1, 'refineries-ready', []);
+eq($s['phase'], 'settlement', 'El último listo abre Mercado');
+eq($s['settlement']['order'], [$b, $a], 'La liquidación conserva el orden de pase');
 eq(count($s['stock']['round']['market']['trades']), 3, 'Todas las operaciones ejecutadas juntas');
 eq($s['stock']['companies'][$a]['price'], 300, 'Compras no alteran precio de ejecución');
 eq($s['players'][0]['cashUnits'], 1000 * 200, 'Compra debita caja');
@@ -238,9 +304,9 @@ $s['stock']['holdings'][$b][$a] = 10; $s['stock']['companies'][$b]['available'] 
 StockMarket::credit($s, 0, 131999 - $s['players'][0]['cashUnits']);
 Game::command($s, 0, 'maintenance', []);
 rejected(function() use (&$s) { Game::command($s, 0, 'cash', ['amount' => 100, 'reason' => 'Tarde']); }, 'Caja bloqueada durante evaluación');
-Game::command($s, 0, 'maintain', ['mines' => 0, 'barracks' => 4, 'support' => 1, 'discs' => 0, 'pv' => 6]);
-rejected(function() use (&$s) { Game::command($s, 0, 'maintain', ['mines' => 0, 'barracks' => 4, 'support' => 1, 'discs' => 0, 'pv' => 6]); }, 'No repite mantenimiento individual');
-Game::command($s, 1, 'maintain', ['mines' => 0, 'barracks' => 4, 'support' => 1, 'discs' => 0, 'pv' => 5]);
+Game::command($s, 0, 'maintain', ['operatingCosts' => 2, 'support' => 0, 'discs' => 0, 'pv' => 6]);
+rejected(function() use (&$s) { Game::command($s, 0, 'maintain', ['operatingCosts' => 2, 'support' => 0, 'discs' => 0, 'pv' => 6]); }, 'No repite mantenimiento individual');
+Game::command($s, 1, 'maintain', ['operatingCosts' => 2, 'support' => 0, 'discs' => 0, 'pv' => 5]);
 $r = $s['stock']['round']['maintenance']['results'];
 eq($r[$a]['status'], 'unpaid', 'Falta medio centavo: impaga');
 eq($r[$a]['paidUnits'], 0, 'No paga parcialmente');
@@ -282,9 +348,13 @@ eq($store->read($code), $saved, 'Reintento no duplica acciones ni caja');
 rejected(fn() => $store->mutate($code, $token, 'pass-stock-000001', 'pass', ['round' => 1]), 'Clave reutilizada con otro contenido');
 rejected(fn() => $store->mutate($code, $token, 'pass-stock-000002', 'pass', $plan), 'Clave nueva no repite fase');
 eq($store->read($code), $saved, 'Rechazos hacen rollback completo');
+$store->mutate($code, $token, 'ready-stock-00001', 'refineries-ready', ['round' => 1]);
+$readyState = $store->read($code);
+$store->mutate($code, $token, 'ready-stock-00001', 'refineries-ready', ['round' => 1]);
+eq($store->read($code), $readyState, 'Reintentar Listo conserva un único cierre de mercado');
 $store->mutate($code, $token, 'settle-stock-001', 'settle', ['round' => 1, 'player' => $id]);
 $store->mutate($code, $token, 'maint-stock-0001', 'maintenance', ['round' => 1]);
-$entry = ['round' => 1, 'mines' => 0, 'barracks' => 4, 'support' => 1, 'discs' => 0, 'pv' => 3];
+$entry = ['round' => 1, 'operatingCosts' => 2, 'support' => 0, 'discs' => 0, 'pv' => 3];
 $store->mutate($code, $token, 'maintain-stock01', 'maintain', $entry); $saved = $store->read($code);
 $store->mutate($code, $token, 'maintain-stock01', 'maintain', $entry);
 eq($store->read($code), $saved, 'Reintento no duplica cierre ni dividendos');
@@ -293,6 +363,7 @@ rejected(fn() => $store->mutate($code, $token, 'maintain-stock02', 'maintain', $
 $store->mutate($code, $token, 'next-stock-00001', 'next', ['round' => 1]);
 rejected(fn() => $store->mutate($code, $token, 'stale-stock-0001', 'pass', $plan), 'Rechaza ronda anterior');
 eq($store->read($code)['stock']['round']['round'], 2, 'Recarga conserva ronda y cartera');
+check(!isset($store->read($code)['refineriesReady']), 'La siguiente ronda reinicia las confirmaciones de Refinerías');
 
 // Cash movements and debt thresholds retain fractions from earlier dividends.
 $s = fresh(1); $a = $s['players'][0]['id'];

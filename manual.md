@@ -48,7 +48,7 @@ Una vez resueltas estas cartas, comienza la Planificación de la primera ronda.
 
 El tablero personal dispone de cuatro espacios de ejecución, ocupados por refinerías o proyectos. También incluye el almacén de recursos, las barracas, el área de contratos, el área de licencias y Soporte externo. Las operaciones de mercado se programan en la aplicación web.
 
-Los recursos no asignados a proyectos o refinerías se guardan en el almacén. La energía disponible puede asignarse durante la ronda; toda la energía que sobre al final de la ronda se descarta. Los ingenieros disponibles permanecen en las barracas, salvo que estén asignados a otra tarea.
+Los recursos no asignados a proyectos o refinerías se guardan en el almacén, incluidas las fichas de energía. Los ingenieros disponibles permanecen en las barracas, salvo que estén asignados a otra tarea.
 
 ### Esfera y adyacencia
 
@@ -63,7 +63,7 @@ Si un efecto limita la adyacencia a una capa, solo se consideran las celdas de e
 
 ### Valores y límites
 
-Los precios de los recursos se consultan en la aplicación web. Los proyectos cuestan $3 al comprarlos y se venden por $2; contratar un ingeniero cuesta $5 y despedirlo no genera ingresos. La generación de energía y las capacidades se consultan en los tableros correspondientes.
+Los precios de los recursos se consultan en la aplicación web. Los proyectos cuestan $3 al comprarlos y se venden por $2; contratar un ingeniero cuesta $5 y despedirlo no genera ingresos. Las capacidades se consultan en los tableros correspondientes.
 
 El saldo monetario se lleva íntegramente en la aplicación. Registren allí los ingresos, pagos y transferencias que produzcan proyectos, discos, eventos y otras acciones del tablero. Los recursos, ingenieros, contratos, cartas y discos se manejan físicamente en la mesa. Los PV que muestra la aplicación corresponden a penalizaciones por deuda: el puntaje completo se lleva en el tablero.
 
@@ -118,11 +118,15 @@ Cuando termina de preparar su tablero y sus órdenes, el jugador pulsa **Guardar
 
 Mientras no se haya cerrado el mercado, puede retirar su pase para modificar las órdenes o la planificación del tablero. Al hacerlo pierde su prioridad; cuando vuelva a pasar obtiene una nueva posición.
 
-El último pase cierra el mercado automáticamente. Desde ese momento las órdenes son obligatorias y ya no se pueden modificar. El orden de pase se utiliza tanto para liquidar el mercado como para ejecutar proyectos y resolver los desempates que dependan del orden.
+El último pase cierra Planificación y abre Refinerías. Desde ese momento las órdenes son obligatorias y ya no se pueden modificar. El orden de pase se utiliza tanto para liquidar el mercado como para ejecutar proyectos y resolver los desempates que dependan del orden.
 
 ## 2. Refinerías · simultánea
 
 Después de Planificación y antes de Mercado, cada jugador activa sus refinerías que tengan asignados todos los recursos e ingenieros obligatorios.
+
+Cada productor grande que esté en «Producciones sin uso» genera 1 recurso de su mismo color. Coloca ese recurso en tu almacén.
+
+Al terminar, cada jugador toca **Listo** en la aplicación. Cuando todos confirman, se abre Mercado.
 
 ### Activar una refinería
 
@@ -140,7 +144,7 @@ Resuelvan las operaciones indicadas por la aplicación. Al terminar, realicen la
 
 ### Cierre y precio de las operaciones
 
-Cuando todos han pasado, la aplicación reúne las compras y ventas y calcula un único precio final para cada recurso. Todos los jugadores compran y venden ese recurso al mismo precio durante esa ronda, independientemente de su posición.
+Al abrir Mercado, la aplicación reúne las compras y ventas y calcula un único precio final para cada recurso. Todos los jugadores compran y venden ese recurso al mismo precio durante esa ronda, independientemente de su posición.
 
 Para calcular el precio, la aplicación parte del cierre anterior y recorre un 10 % de la distancia hacia el valor de referencia. Luego aplica la presión del mercado. La demanda neta empuja el precio hacia arriba y la oferta neta lo empuja hacia abajo, dentro de sus límites. Con demanda neta cero, el precio queda en el valor calculado tras el acercamiento. La aplicación redondea los precios a centavos y muestra el historial. El precio final se conoce al cerrar el mercado.
 
@@ -153,7 +157,6 @@ La aplicación liquida un jugador por vez, según el orden de pase. El jugador a
 - Los recursos comprados se toman de la reserva general y pueden asignarse inmediatamente a proyectos o colocarse en el almacén.
 - Los recursos vendidos se entregan desde el almacén; la energía se entrega de las unidades disponibles, no de la asignada a proyectos.
 - Transporte se compra y vende como cualquier otro recurso.
-- La energía comprada puede asignarse a proyectos o mantenerse disponible durante la ronda. Toda la sobrante se descarta al final de la ronda.
 
 Las operaciones comprometidas no se cancelan por falta de dinero. El saldo puede quedar negativo. Si un jugador no entrega todos los recursos vendidos, declara las unidades faltantes al confirmar la liquidación. Cobra la venta completa y esas unidades quedan como deuda de recursos. El agente externo cubre igualmente las compras de los demás jugadores.
 
@@ -306,7 +309,6 @@ El anfitrión abre la fase en la aplicación al terminar la Ejecución. Mantenim
 3. Revelar y resolver un evento por jugador.
 4. Repartir 2 cartas de proyecto a cada jugador.
 5. Disminuir en 5 PV la meta de fin de partida.
-6. Descartar la energía sobrante y generar energía para la siguiente ronda.
 
 ### Soporte externo
 
@@ -316,12 +318,12 @@ Los ingenieros que ya estaban en las barracas no generan ingresos.
 
 ### Ingresos y costos de mantenimiento
 
-Cada jugador resuelve los valores descubiertos de su tablero antes de generar energía nueva. El total incluye Soporte externo, subvención, licencias y contratos y se registra una sola vez. Si los valores mostrados en la aplicación no coinciden con el tablero y las reglas vigentes, registra en la caja la diferencia con un motivo que identifique la corrección:
+Cada jugador resuelve los valores descubiertos de su tablero. El total incluye Soporte externo, subvención, licencias y contratos y se registra una sola vez. Si los valores mostrados en la aplicación no coinciden con el tablero y las reglas vigentes, registra en la caja la diferencia con un motivo que identifique la corrección:
 
 - **Licencias de excavación:** aplica el valor más alto descubierto, respetando su signo. Un valor positivo es un ingreso que cobra del banco; un valor negativo es un costo que paga al banco; con $0 no cobra ni paga. Los valores impresos en el tablero, en su orden, son +$6, +$3, $0, −$5, −$10 y −$15. Si no hay ningún valor descubierto, no hay ingreso ni costo por licencias.
 - **Contratos:** paga el costo más alto descubierto. Los valores impresos en el tablero, en su orden, son $0, $2, $4, $6, $8, $10, $13, $15, $18, $20, $23, $25, $30 y $33.
 
-La energía no tiene un costo de mantenimiento por casillas descubiertas: el tablero actual utiliza un marcador de producción y la energía sobrante se descarta al final de la ronda.
+Las fichas de energía que queden en el almacén se conservan para la siguiente ronda.
 
 ### Comprobación del fin de partida
 
@@ -343,11 +345,7 @@ Si la partida continúa, cada jugador recibe 2 cartas del mazo de proyectos. No 
 
 Después del reparto de proyectos, disminuyan en 5 PV la meta, moviendo su indicador. La meta comienza en 60 PV: tras la primera reducción queda en 55 PV; tras seis, en 30 PV; tras doce, en 0 PV. Esta reducción se realiza una vez por ronda y reemplaza la reducción por cartas de subvención. No resta PV a los jugadores ni termina la partida hasta la comprobación del siguiente Mantenimiento.
 
-### Generación de energía
-
-Después de reducir la meta, cada jugador descarta toda la energía que le haya sobrado de la ronda. Luego recibe la energía gratuita indicada por sus generadores en el tablero, disponible para la ronda siguiente. Al completar este paso, el anfitrión abre la ronda siguiente en la aplicación; el nuevo orden se determinará al pasar durante Planificación.
-
-La energía generada durante Mantenimiento queda disponible para la ronda siguiente y se asigna a proyectos durante Planificación.
+El anfitrión abre la ronda siguiente en la aplicación. El nuevo orden se determina al pasar durante Planificación.
 
 ## Fin de partida y puntuación
 

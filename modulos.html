@@ -30,13 +30,12 @@ button{background:white;border:1px solid #333;padding:8px 12px;cursor:pointer}
  .summary-row{padding:3px 5px}
  .tech-legend{font-size:11px}
 }
-</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option><option value="planetas">Planetas</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><a href="./planetas/tablero-auxiliar.html">Tablero auxiliar</a><small>Cartas de 64 × 120 mm</small></div>
+</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button><label>Conjunto: <select id="module-set"><option value="modulos">Módulos</option><option value="mega">Megamódulos</option><option value="ambos">Ambos</option><option value="defecto">Proyectos por defecto</option></select></label><label><input id="colors" type="checkbox" checked> has</label><label><input id="show-copies" type="checkbox"> Mostrar copias</label><label><input id="hide-single-stage" type="checkbox"> Ocultar cartas de una sola etapa</label><small>Cartas de 64 × 120 mm</small></div>
     <details class="price-lab"><summary>Probar recursos de una carta</summary><label class="trial-select-label">Carta: <select id="trial-card"></select></label><label class="trial-json-label">Recursos por etapa (m = materiales, o = operativos):</label><textarea id="trial-json" spellcheck="false"></textarea><div id="trial-error" role="status"></div><button id="reset-trial-card" type="button">Restablecer carta original</button><small>Edición temporal de la vista. No modifica los archivos originales.</small></details>
-    <div class="tech-legend">Borde interior violeta: alguna etapa supera 15 recursos básicos (Fe, Cu, Si, Ti, Al y C). <b>Requiere (borde rojo) / otorga (verde):</b> <span id="tech-legend-items"></span>. Las tecnologías con borde verde cuentan mientras conserves la carta.</div><aside class="cards-summary" id="cards-summary" aria-label="Cantidad de cartas por tipo"></aside><main class="sheet" id="sheet"></main><script src="./modulos.js"></script><script>const modulosTecnica=window.modulos;window.modulos=undefined;</script><script src="./megamodulos.js"></script><script>const megamodulosTecnica=window.modulos;</script><script src="./balance.js"></script>
-<script src="./planetas/modulos_planetas.js"></script>
+    <div class="tech-legend">El borde violeta indica que los recursos de una etapa no caben en ocho columnas. <b>Requiere (borde rojo) / otorga (verde):</b> <span id="tech-legend-items"></span>. Las tecnologías con borde verde cuentan mientras conserves la carta.</div><aside class="cards-summary" id="cards-summary" aria-label="Cantidad de cartas por tipo"></aside><main class="sheet" id="sheet"></main><script src="./modulos.js"></script><script>const modulosTecnica=window.modulos;window.modulos=undefined;</script><script src="./megamodulos.js"></script><script>const megamodulosTecnica=window.modulos;</script><script src="./modulos_defecto.js"></script><script src="./balance.js"></script>
 <script src="./cartas.js"></script>
 <script>
-document.getElementById('tech-legend-items').innerHTML=[...tecnicas,{id:'FT',nombre:'Fichas de Técnica al completar'}].map(({id,nombre})=>
+document.getElementById('tech-legend-items').innerHTML=tecnicas.map(({id,nombre})=>
  `<span class="tech-legend-item">${iconoTecnica(id)} <b>${escapeHTML(id)}</b> ${escapeHTML(nombre)}</span>`
 ).join(' · ');
 const pruebasRecursosCarta=new Map();
@@ -45,7 +44,7 @@ const fuentesPorConjunto={
  modulos:[modulosTecnica],
  mega:[megamodulosTecnica],
  ambos:[modulosTecnica,megamodulosTecnica],
- planetas:[window.modulosPlanetas]
+ defecto:[window.modulosDefecto]
 };
 function fuentesSeleccionadas(){
  return fuentesPorConjunto[document.getElementById('module-set').value];
@@ -62,15 +61,17 @@ function actualizarOpcionesPrueba(){
 function actualizarTextoPrueba(){
  const carta=listaCartasPrueba().find(m=>m.id===idCartaEnPrueba);
  const actual=pruebasRecursosCarta.get(idCartaEnPrueba)||carta;
- if(actual)document.getElementById('trial-json').value=JSON.stringify(actual.etapas.map(e=>({m:{...(e.m||{})},o:{...(e.o||{})}})),null,2);
+ if(actual)document.getElementById('trial-json').value=JSON.stringify(etapasCarta(actual),null,2);
  document.getElementById('trial-error').textContent='';document.getElementById('trial-json').classList.remove('invalid');
 }
 function aplicarPrueba(){
  const carta=listaCartasPrueba().find(m=>m.id===idCartaEnPrueba);if(!carta)return;
  try{
   const etapas=JSON.parse(document.getElementById('trial-json').value);
-  if(!Array.isArray(etapas)||etapas.length!==carta.etapas.length||etapas.some(e=>!e||typeof e!=='object'||!e.m||!e.o))throw new Error('Usá un objeto por etapa con m y o.');
-  pruebasRecursosCarta.set(carta.id,{...carta,etapas:etapas.map(e=>({m:{...e.m},o:{...e.o}})),pruebaRecursos:true});
+  if(!Array.isArray(etapas)||etapas.length!==etapasCarta(carta).length||etapas.some(e=>!e?.m||!e?.o||!costosDePruebaValidos(e.m)||!costosDePruebaValidos(e.o,true))){
+   throw new Error('Conservá la cantidad de etapas. Usá [código, cantidad] en m y o, o [código, cantidad, "renovable"] en m.');
+  }
+  pruebasRecursosCarta.set(carta.id,{...carta,etapas,pruebaRecursos:true});
   document.getElementById('trial-error').textContent='';document.getElementById('trial-json').classList.remove('invalid');draw();
  }catch(error){document.getElementById('trial-error').textContent='JSON no válido: '+error.message;document.getElementById('trial-json').classList.add('invalid');}
 }
@@ -82,7 +83,29 @@ function inicializarPrueba(){
 }
 function draw(){
  const sheet=document.getElementById('sheet');
- const fuentes=fuentesSeleccionadas();if(fuentes.some(fuente=>!Array.isArray(fuente))){sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';document.getElementById('cards-summary').innerHTML='';return;}const filtradas=fuentes.flat().filter(m=>!document.getElementById('hide-single-stage').checked||m.etapas.length!==1);const filtradasVista=filtradas.map(m=>pruebasRecursosCarta.get(m.id)||m);const cartas=document.getElementById('show-copies').checked?filtradasVista.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradasVista;const paginas=[];for(let i=0;i<cartas.length;i+=6){paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(render).join('')}</section>`)}sheet.innerHTML=paginas.join('');document.getElementById('cards-summary').innerHTML=renderResumenCartas(filtradas)}
+ const fuentes=fuentesSeleccionadas();
+ const resumen=document.getElementById('cards-summary');
+ if(fuentes.some(fuente=>!Array.isArray(fuente))){
+  sheet.innerHTML='<p>No se pudieron cargar los archivos de módulos de técnica.</p>';
+  resumen.innerHTML='';
+  return;
+ }
+ const ocultarUnaEtapa=document.getElementById('hide-single-stage').checked;
+ const filtradas=fuentes.flat().filter(carta=>{
+  if(!ocultarUnaEtapa)return true;
+  const vista=pruebasRecursosCarta.get(carta.id)||carta;
+  const etapas=etapasCarta(vista);
+  return (etapasPorEficiencia(vista,etapas)??etapas.length)!==1;
+ });
+ const filtradasVista=filtradas.map(m=>pruebasRecursosCarta.get(m.id)||m);
+ const cartas=document.getElementById('show-copies').checked?filtradasVista.flatMap(m=>Array.from({length:m.copias??1},()=>m)):filtradasVista;
+ const paginas=[];
+ for(let i=0;i<cartas.length;i+=6){
+  paginas.push(`<section class="print-page">${cartas.slice(i,i+6).map(renderSimplificado).join('')}</section>`);
+ }
+ sheet.innerHTML=paginas.join('');
+ resumen.innerHTML=renderResumenCartas(filtradas);
+}
 const selectorConjunto=document.getElementById('module-set');
 const claveConjunto='sincrodyson.tecnica.module-set';
 try{

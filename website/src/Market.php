@@ -14,15 +14,8 @@ final class Market
             ['Al', 'Aluminio', 'Básicos', 2, 3, 6, '#292929'],
             ['C', 'Carbono', 'Básicos', 1, 1, 2, '#fff'],
             ['Nd', 'Neodimio', 'Tierras raras', 5, 9, 15, '#e72e98'],
-            ['Gd', 'Gadolinio', 'Tierras raras', 3, 6, 10, '#28b8b0'],
             ['Er', 'Erbio', 'Tierras raras', 3, 6, 10, '#ef8c32'],
-            ['Ce', 'Cerio', 'Tierras raras', 3, 6, 10, '#8650c0'],
-            ['H2SO4', 'Ácido sulfúrico', 'Reactivos', 2, 3, 5, '#b89ef7'],
-            ['HCl', 'Ácido clorhídrico', 'Reactivos', 2, 3, 5, '#8eafff'],
-            ['Tr', 'Transporte', 'Servicios', 4, 7, 15, '#72a9fa'],
-            // Energy has no trading band on the old board: provisional tuning.
-            ['En', 'Energía', 'Servicios', 1, 2, 4, '#f5d56a'],
-            ['FT', 'Fichas de Técnica', 'Fichas', 1, 3, 6, '#79c989'],
+            ['Tr', 'Transporte', 'Servicios', 4, 7, 15, '#8650c0'],
         ];
         $out = [];
         foreach ($rows as [$id, $name, $group, $min, $nominal, $max, $color]) {
