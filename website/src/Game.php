@@ -295,7 +295,9 @@ final class Game
                 break;
             case 'cash':
             case 'transfer':
-                self::phase($s, 'lobby', 'planning', 'execution', 'maintenance');
+                $cashPhases = ['lobby', 'planning', 'execution', 'maintenance'];
+                if ($action === 'cash') $cashPhases[] = 'mine-purchase';
+                self::phase($s, ...$cashPhases);
                 if (StockMarket::enabled($s) && $s['phase'] === 'maintenance' && $s['stock']['round']['maintenance'] === null) throw new GameError('La caja se reabre al terminar el mantenimiento bursátil.', 409);
                 $amount = self::integer($data['amount'] ?? null, -100000000, 100000000);
                 if (!$amount) throw new GameError('El importe no puede ser cero.');

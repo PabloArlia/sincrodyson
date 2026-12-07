@@ -229,9 +229,21 @@
     return `<section class="p-4" aria-labelledby="refineries-notice"><h1 class="card-title" id="refineries-notice">Producciones sin uso</h1><p>En la fase 2 (Refinerías), cada productor grande que esté aquí genera 1 recurso de su mismo color.</p><div aria-live="polite"><button type="button" class="btn btn-primary" data-command="refineries-ready" ${disabled?'disabled':''}>${ready?'Listo · esperando al resto':'Listo'}</button></div></section>`;
   }
   function minePurchase() {
-    const buyers=game.settlement.mineBuyers;
     const disabled=busy||!!readLocal(pendingKey);
-    return `<section class="p-4" aria-label="Compradores de yacimientos"><p>En este orden, cada comprador toma 1 yacimiento. El precio ya se descontó en el Mercado.</p><ol>${buyers.map(id=>`<li>${esc(person(id).name)}</li>`).join('')}</ol><div aria-live="polite">${isHost()?`<button type="button" class="btn btn-primary" data-command="finish-mine-purchase" ${disabled?'disabled':''}>Siguiente fase</button>`:'<p class="text-secondary mb-0">Esperando al anfitrión para pasar a Ejecución.</p>'}</div></section>`;
+    return `<section class="p-4" aria-label="Cómo comprar yacimientos">
+      <ol class="mb-4">
+        <li>Cada jugador recibe 2 cartas de yacimiento. Colocá cada carta frente a un oponente distinto, con un disco de tu color y la cantidad de monedas que elijas sobre cada carta.</li>
+        <li>Si un jugador queda sin cartas frente a sí después de asignarlas, el jugador a su derecha debe darle una de las cartas que recibió. Debe elegir una carta cuyo disco no sea del jugador que quedó sin cartas. Si no puede darle ninguna, la obligación pasa al siguiente jugador hacia la derecha y se sigue así hasta encontrar una carta que pueda darle.</li>
+        <li>Por cada carta que tengas frente a vos, elegí si la devolvés o si te la quedás.
+          <ul>
+            <li>Si la devolvés, quedate con las monedas de la carta y devolvé el yacimiento y el disco a su dueño.</li>
+            <li>Si te la quedás, poné la misma cantidad de monedas que hay sobre la carta. El dueño del disco recupera su disco y se lleva todas las monedas.</li>
+          </ul>
+        </li>
+      </ol>
+      ${cashControls()}
+      <div class="mt-4" aria-live="polite">${isHost()?`<button type="button" class="btn btn-primary" data-command="finish-mine-purchase" ${disabled?'disabled':''}>Siguiente fase</button>`:'<p class="text-secondary mb-0">Esperando al anfitrión para pasar a Ejecución.</p>'}</div>
+    </section>`;
   }
   function marketPrices() {
     if(game.phase==='planning') return resourceGroups();
@@ -402,7 +414,7 @@
     return Object.entries(orders||{}).map(([id,qty])=>{
       const info=fixedTradeInfo(id,qty), engineer=Object.hasOwn(game.engineerTypes,id);
       const name=id==='mine'?'yacimiento':engineer?'Ingeniero '+game.engineerTypes[id]:'Cartas de proyecto';
-      return `<div class="trade-row"><div class="settlement-resource">${id==='mine'?'':settlementDirection(qty>0)}${resourceIcon(id)}<div><strong>${esc(info.direction)} ${Math.abs(qty)} ${esc(name)}</strong><div class="text-secondary small">${money(Math.abs(info.unitAmount))} por unidad &middot; ${info.amount<0?'paga':info.amount>0?'cobra':'sin movimiento de dinero'}${info.amount?' '+money(Math.abs(info.amount)):''}</div>${id==='mine'?'<p class="text-secondary small mb-0">Retira el yacimiento en la siguiente fase.</p>':engineer&&qty>0?`<p class="contract-reminder">Entrega ${qty} ${qty===1?'ficha':'fichas'} de Gastos Operativos ${gastosOperativosIcon}</p>`:''}</div></div></div>`;
+      return `<div class="trade-row"><div class="settlement-resource">${id==='mine'?'':settlementDirection(qty>0)}${resourceIcon(id)}<div><strong>${esc(info.direction)} ${Math.abs(qty)} ${esc(name)}</strong><div class="text-secondary small">${money(Math.abs(info.unitAmount))} por unidad &middot; ${info.amount<0?'paga':info.amount>0?'cobra':'sin movimiento de dinero'}${info.amount?' '+money(Math.abs(info.amount)):''}</div>${id==='mine'?'<p class="text-secondary small mb-0">La compra se resuelve en la fase Comprar yacimientos.</p>':engineer&&qty>0?`<p class="contract-reminder">Entrega ${qty} ${qty===1?'ficha':'fichas'} de Gastos Operativos ${gastosOperativosIcon}</p>`:''}</div></div></div>`;
     }).join('');
   }
   function settlement() {
@@ -412,10 +424,11 @@
   }
   function execution() {
     const order=`<div class="d-flex flex-wrap gap-2 mb-3" aria-label="Orden de turno">${game.settlement.order.map((id,i)=>`<span class="badge bg-blue-lt">${i+1}. ${esc(person(id).name)}</span>`).join('')}</div>`;
-    if(game.phase==='execution') return cashForm(false,{
-      intro:`${order}<h2>Ahora se ejecutan los proyectos</h2><p class="text-secondary">Registrá acá los cobros y pagos a la reserva o las transferencias a otros jugadores.</p>`,
-      footer:isHost()?`<div class="border-top mt-4 pt-3"><button type="button" class="btn btn-primary w-100" data-command="maintenance" ${busy?'disabled':''}>Ir a Mantenimiento</button></div>`:''
-    });
+    if(game.phase==='execution') return `<section class="card mb-4"><div class="card-body">
+      ${order}<h2>Ahora se ejecutan los proyectos</h2>
+      ${cashControls()}
+      ${isHost()?`<div class="border-top mt-4 pt-3"><button type="button" class="btn btn-primary w-100" data-command="maintenance" ${busy||readLocal(pendingKey)?'disabled':''}>Ir a Mantenimiento</button></div>`:''}
+    </div></section>`;
     return `<div class="card mb-4"><div class="card-body"><div class="eyebrow mb-2">Registro final</div><h2>La partida terminó</h2><p class="text-secondary">Consultá los saldos y movimientos en Caja y deudas y en el Registro público.</p>${order}</div></div>`;
   }
   function maintenanceChoice() {
@@ -470,10 +483,25 @@
     }
     $('#maintenance-total').textContent=signed(maintenanceAmount(choice));
   }
-  function cashForm(events=false,{intro='',footer=''}={}) {
+  function cashControls() {
+    const disabled=busy||!!readLocal(pendingKey);
+    const movements=[['deposit','Depositar','depositar'],['withdraw','Retirar','retirar']];
+    return `<section aria-label="Movimientos de caja">
+      <p class="text-secondary">Depositá monedas para sumarlas a tu saldo en la app. Retirá del saldo para usar monedas en la mesa.</p>
+      <div class="row g-3">${movements.map(([id,label,verb])=>`<form class="col-sm-6" data-cash-movement="${id}">
+        <label class="form-label" for="cash-${id}">Importe a ${verb} ($)</label>
+        <div class="input-group">
+          <input id="cash-${id}" name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" class="form-control" required ${disabled?'disabled':''}>
+          <button type="submit" class="btn btn-primary" ${disabled?'disabled':''}>${label}</button>
+        </div>
+      </form>`).join('')}</div>
+    </section>`;
+  }
+  function cashForm() {
+    if(game.phase==='mine-purchase') return `<div class="card mb-4"><div class="card-body">${cashControls()}</div></div>`;
     const p=me(), allowed=['lobby','planning','execution','maintenance'].includes(game.phase)&&!(game.stock&&game.phase==='maintenance'&&!game.stock.round.maintenance);
     const others=game.players.filter(x=>x.id!==p.id);
-    return `<form id="cash-form" class="card mb-4">${intro?'':`<div class="card-header"><h2 class="card-title">${events?'Dinero por eventos':'Registrar dinero del tablero'}</h2></div>`}<div class="card-body">${intro}<p class="text-secondary small">Ingresos, contratación, proyectos, eventos o correcciones. Todo queda visible en el registro público.</p><label class="form-label" for="cash-kind">Movimiento</label><select id="cash-kind" name="kind" class="form-select mb-3" ${allowed?'':'disabled'}><option value="${events?'event-income':'income'}">${events?'Ganar dinero por un evento':'Cobro de la reserva'}</option><option value="${events?'event-expense':'expense'}">${events?'Perder dinero por un evento':'Pago a la reserva'}</option>${others.map(x=>`<option value="transfer:${esc(x.id)}">Transferir a ${esc(x.name)}</option>`).join('')}</select><label class="form-label" for="cash-amount">Importe ($)</label><input id="cash-amount" name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" class="form-control mb-3" required ${allowed?'':'disabled'}><button class="btn btn-primary w-100" ${!allowed||busy||readLocal(pendingKey)?'disabled':''}>Registrar movimiento</button>${!allowed?`<p class="small text-secondary mt-2 mb-0">${game.stock&&game.phase==='maintenance'?'La caja se habilita cuando todos confirman el mantenimiento y se resuelven los dividendos.':'La caja se habilita fuera de la liquidación y antes de finalizar la partida.'}</p>`:''}${footer}</div></form>`;
+    return `<form id="cash-form" class="card mb-4"><div class="card-header"><h2 class="card-title">Registrar dinero del tablero</h2></div><div class="card-body"><p class="text-secondary small">Todo queda visible en el registro público.</p><label class="form-label" for="cash-kind">Movimiento</label><select id="cash-kind" name="kind" class="form-select mb-3" ${allowed?'':'disabled'}><option value="income">Depósito</option><option value="expense">Retiro</option>${others.map(x=>`<option value="transfer:${esc(x.id)}">Transferir a ${esc(x.name)}</option>`).join('')}</select><label class="form-label" for="cash-amount">Importe ($)</label><input id="cash-amount" name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" class="form-control mb-3" required ${allowed?'':'disabled'}><button class="btn btn-primary w-100" ${!allowed||busy||readLocal(pendingKey)?'disabled':''}>Registrar movimiento</button>${!allowed?`<p class="small text-secondary mt-2 mb-0">${game.stock&&game.phase==='maintenance'?'La caja se habilita cuando todos confirman el mantenimiento y se resuelven los dividendos.':'La caja se habilita fuera de la liquidación y antes de finalizar la partida.'}</p>`:''}</div></form>`;
   }
   function account() {
     const p=me();
@@ -570,13 +598,17 @@
       const missing={}; for(const [k,v] of Object.entries(values)) if(k.startsWith('missing-')&&Number(v)) missing[k.slice(8)]=Number(v);
       const player=game.settlement.order[game.settlement.index];
       await act('settle',{missing,player});
+    } else if(f.dataset.cashMovement) {
+      const withdraw=f.dataset.cashMovement==='withdraw';
+      const amount=Math.round(Number(values.amount)*100);
+      await act('cash',{amount:withdraw?-amount:amount,reason:withdraw?'Retiro':'Depósito'});
     } else if(f.id==='cash-form') {
       const amount=Math.round(Number(values.amount)*100);
       const transfer=values.kind.startsWith('transfer:');
       const recipient=transfer?person(values.kind.slice('transfer:'.length)):null;
       if(transfer&&(!recipient||recipient.id===game.me)) return notify('Elegí otro jugador para transferir.',true);
-      await act(transfer?'transfer':'cash',{amount:['expense','event-expense'].includes(values.kind)?-amount:amount,
-        reason:transfer?'Transferencia entre jugadores':values.kind==='event-income'?'Cobro por evento':values.kind==='event-expense'?'Pago por evento':values.kind==='income'?'Cobro de la reserva':'Pago a la reserva',to:recipient?.id});
+      await act(transfer?'transfer':'cash',{amount:values.kind==='expense'?-amount:amount,
+        reason:transfer?'Transferencia entre jugadores':values.kind==='income'?'Depósito':'Retiro',to:recipient?.id});
     } else if(f.classList.contains('repay-form')) {
       await act('repay',{units:{[f.dataset.resource]:Number(values.qty)}});
     }
