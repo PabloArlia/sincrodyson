@@ -13,7 +13,7 @@
 </head>
 <body>
 <div class="toolbar"><button id="generate">↻ Generar otras 9 cartas</button><button onclick="window.print()">Imprimir / PDF</button><small>Cartas horizontales · 120 × 70 mm · 2 por fila A4 apaisado</small></div>
-<p class="hint">Cada ronda se paga 1 ficha de gastos operativos y la cantidad de energía indicada. Las cartas producen recursos básicos por valor acorde a su consumo de energía. No hay tierras raras ni recursos de entrada.</p>
+<p class="hint">Para explotar un yacimiento, descarta 1 ficha de gastos operativos y la cantidad de energía indicada. Recibe sus recursos y luego descarta esta carta. No hay tierras raras.</p>
 <main class="sheet" id="sheet"></main>
 <script>
 const resources={
@@ -55,7 +55,7 @@ function generate(){
   const parts=Object.entries(m.out).map(([id,q])=>{const r=resources[id];return '<div class="resource"><span class="token '+(id==='C'?'white':'')+'" style="--color:'+r.color+'"></span><span><b>'+q+'×</b> '+id+'</span></div>'}).join('');
   const title=Object.keys(m.out).map(id=>resources[id].name).join(' · ');
   const energyIcons=Array.from({length:m.energy},()=>'<img src="./iconos/En-energia.svg" alt="Energía">').join('');
-  return '<article class="card"><header class="head"><div><div class="name">'+title+'</div><div class="sub">YACIMIENTO · PRODUCCIÓN RENOVABLE</div></div><div class="code">Y'+String(i+1).padStart(2,'0')+'</div></header><aside class="cost"><div class="label">COSTO POR RONDA</div><div class="cost-row"><img src="./iconos/GP-gastos-operativos.svg" alt="Gastos operativos"><span>Gastos operativos</span><b>×1</b></div><div class="cost-row">'+energyIcons+'<span>Energía</span><b>×'+m.energy+'</b></div></aside><section class="production"><div class="label">FICHAS DE PRODUCCIÓN · CADA RONDA</div><div class="resources">'+parts+'</div></section></article>'
+  return '<article class="card"><header class="head"><div><div class="name">'+title+'</div><div class="sub">YACIMIENTO · DESCARTAR DESPUÉS DE USAR</div></div><div class="code">Y'+String(i+1).padStart(2,'0')+'</div></header><aside class="cost"><div class="label">FICHAS A DESCARTAR</div><div class="cost-row"><img src="./iconos/GP-gastos-operativos.svg" alt="Gastos operativos"><span>Gastos operativos</span><b>×1</b></div><div class="cost-row">'+energyIcons+'<span>Energía</span><b>×'+m.energy+'</b></div></aside><section class="production"><div class="label">FICHAS QUE OBTENÉS AL ACTIVAR</div><div class="resources">'+parts+'</div></section></article>'
  }).join('');
 }
 document.getElementById('generate').addEventListener('click',generate);
