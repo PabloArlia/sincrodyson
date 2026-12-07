@@ -12,8 +12,8 @@
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">Imprimir / PDF</button><small>Cartas horizontales · 120 × 70 mm · 2 por fila A4 apaisado</small></div>
-<p class="hint">Cada ronda activa el yacimiento pagando 1 ficha de gastos operativos y 1 ficha de energía (valor total: $6). A cambio, produce fichas de recursos básicos por valor de $8. No hay tierras raras ni recursos de entrada.</p>
+<div class="toolbar"><button id="generate">↻ Generar otras 9 cartas</button><button onclick="window.print()">Imprimir / PDF</button><small>Cartas horizontales · 120 × 70 mm · 2 por fila A4 apaisado</small></div>
+<p class="hint">Cada ronda se paga 1 ficha de gastos operativos y la cantidad de energía indicada. Las cartas producen recursos básicos por valor acorde a su consumo de energía. No hay tierras raras ni recursos de entrada.</p>
 <main class="sheet" id="sheet"></main>
 <script>
 const resources={
@@ -21,22 +21,40 @@ const resources={
  Cu:{name:'Cobre',price:3,color:'#3977dc'}, Al:{name:'Aluminio',price:3,color:'#292929'},
  Ti:{name:'Titanio',price:6,color:'#58a85c'}, C:{name:'Carbono',price:1,color:'#fff'}
 };
-// Cada yacimiento genera exactamente $8 en fichas por ronda.
-const mines=[
- {name:'Veta ferrífera',out:{Fe:4,Si:2}},
- {name:'Complejo cuprífero',out:{Cu:2,Fe:2}},
- {name:'Mina de bauxita',out:{Al:2,Fe:2}},
- {name:'Filón de titanio',out:{Ti:1,Si:1}},
- {name:'Cinturón polimetálico',out:{Cu:1,Al:1,Fe:2}},
- {name:'Yacimiento silicoalumínico',out:{Al:1,Si:1,Fe:3}},
- {name:'Mina de carbono y titanio',out:{C:2,Ti:1}},
- {name:'Complejo de cobre y silicio',out:{Cu:1,Si:1,Al:1}},
- {name:'Veta de hierro y aluminio',out:{Fe:2,Si:1,Al:1}}
-];
-const value=out=>Object.entries(out).reduce((s,[id,q])=>s+resources[id].price*q,0);
-document.getElementById('sheet').innerHTML=mines.map((m,i)=>{
- const parts=Object.entries(m.out).map(([id,q])=>{const r=resources[id];return '<div class="resource"><span class="token '+(id==='C'?'white':'')+'" style="--color:'+r.color+'"></span><span><b>'+q+'×</b> '+id+'</span></div>'}).join('');
- return '<article class="card"><header class="head"><div><div class="name">'+m.name+'</div><div class="sub">YACIMIENTO · PRODUCCIÓN RENOVABLE</div></div><div class="code">Y'+String(i+1).padStart(2,'0')+'</div></header><section class="production"><div class="label">FICHAS DE PRODUCCIÓN · CADA RONDA</div><div class="resources">'+parts+'</div></section><aside class="cost"><div class="label">COSTO POR RONDA</div><div class="cost-row"><img src="./iconos/GP-gastos-operativos.svg" alt="Gastos operativos"><span>Gastos operativos</span><b>×1</b></div><div class="cost-row"><img src="./iconos/En-energia.svg" alt="Energía"><span>Energía</span><b>×1</b></div></aside></article>'
-}).join('');
-</script>
+const tiers=[{energy:1,target:8,count:6},{energy:2,target:10,count:2},{energy:3,target:12,count:1}];
+const ids=Object.keys(resources);
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function makeMix(target){
+ for(let tries=0;tries<1200;tries++){
+  const shuffled=[...ids].sort(()=>Math.random()-.5), out={};
+  let left=target;
+  for(const id of shuffled){
+   const p=resources[id].price;
+   const max=Math.min(4,Math.floor(left/p));
+   if(max>0 && Math.random()<.72){
+    const q=1+Math.floor(Math.random()*max);
+    out[id]=q; left-=p*q;
+   }
+  }
+  if(left===0 && Object.values(out).reduce((a,b)=>a+b,0)>=2 && Object.keys(out).length<=4)return out;
+ }
+ // Guaranteed exact-value fallback.
+ const fallbacks={8:[{Fe:4,Si:2},{Cu:2,Fe:2},{Al:2,Fe:2},{Ti:1,Si:1}],
+  10:[{Ti:1,Cu:1,Fe:1},{Al:2,Cu:1,Fe:1},{Cu:2,Si:2}],
+  12:[{Ti:2},{Ti:1,Al:2},{Cu:2,Al:2}]};
+ return {...rand(fallbacks[target])};
+}
+function generate(){
+ const mines=[];
+ for(const tier of tiers)for(let n=0;n<tier.count;n++)mines.push({energy:tier.energy,target:tier.target,out:makeMix(tier.target)});
+ mines.sort(()=>Math.random()-.5);
+ document.getElementById('sheet').innerHTML=mines.map((m,i)=>{
+  const parts=Object.entries(m.out).map(([id,q])=>{const r=resources[id];return '<div class="resource"><span class="token '+(id==='C'?'white':'')+'" style="--color:'+r.color+'"></span><span><b>'+q+'×</b> '+id+'</span></div>'}).join('');
+  const title=Object.keys(m.out).map(id=>resources[id].name).join(' · ');
+  const energyIcons=Array.from({length:m.energy},()=>'<img src="./iconos/En-energia.svg" alt="Energía">').join('');
+  return '<article class="card"><header class="head"><div><div class="name">'+title+'</div><div class="sub">YACIMIENTO · PRODUCCIÓN RENOVABLE</div></div><div class="code">Y'+String(i+1).padStart(2,'0')+'</div></header><aside class="cost"><div class="label">COSTO POR RONDA</div><div class="cost-row"><img src="./iconos/GP-gastos-operativos.svg" alt="Gastos operativos"><span>Gastos operativos</span><b>×1</b></div><div class="cost-row">'+energyIcons+'<span>Energía</span><b>×'+m.energy+'</b></div></aside><section class="production"><div class="label">FICHAS DE PRODUCCIÓN · CADA RONDA</div><div class="resources">'+parts+'</div></section></article>'
+ }).join('');
+}
+document.getElementById('generate').addEventListener('click',generate);
+generate();</script>
 </body></html>
