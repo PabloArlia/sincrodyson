@@ -25,24 +25,27 @@ const tiers=[{energy:1,target:8,count:6},{energy:2,target:10,count:2},{energy:3,
 const ids=Object.keys(resources);
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 function makeMix(target){
- for(let tries=0;tries<1200;tries++){
-  const shuffled=[...ids].sort(()=>Math.random()-.5), out={};
-  let left=target;
-  for(const id of shuffled){
-   const p=resources[id].price;
-   const max=Math.min(4,Math.floor(left/p));
-   if(max>0 && Math.random()<.72){
-    const q=1+Math.floor(Math.random()*max);
-    out[id]=q; left-=p*q;
-   }
+ const solutions=[];
+ function collect(index,left,count,out){
+  if(left===0 && count>=3 && count<=4){
+   if(Object.keys(out).length>=2)solutions.push({...out});
+   return;
   }
-  if(left===0 && Object.values(out).reduce((a,b)=>a+b,0)>=2 && Object.keys(out).length<=4)return out;
+  if(index>=ids.length||left<0||count>=4)return;
+  const id=ids[index],price=resources[id].price,max=Math.min(4-count,Math.floor(left/price));
+  for(let q=0;q<=max;q++){
+   if(q)out[id]=q;else delete out[id];
+   collect(index+1,left-q*price,count+q,out);
+  }
+  delete out[id];
  }
- // Guaranteed exact-value fallback.
- const fallbacks={8:[{Fe:4,Si:2},{Cu:2,Fe:2},{Al:2,Fe:2},{Ti:1,Si:1}],
-  10:[{Ti:1,Cu:1,Fe:1},{Al:2,Cu:1,Fe:1},{Cu:2,Si:2}],
-  12:[{Ti:2},{Ti:1,Al:2},{Cu:2,Al:2}]};
- return {...rand(fallbacks[target])};
+ collect(0,target,0,{});
+ if(solutions.length)return {...rand(solutions)};
+ // These targets have exact combinations of three or four resource fichas.
+ const fallback={8:[{Ti:1,Fe:2},{Cu:1,Al:1,Fe:2},{Si:4}],
+  10:[{Ti:1,Cu:1,Fe:1},{Ti:1,Fe:1,Si:1,C:1}],
+  12:[{Ti:1,Cu:1,Al:1},{Ti:1,Al:1,Fe:1,Si:1}]};
+ return {...rand(fallback[target])};
 }
 function generate(){
  const mines=[];
