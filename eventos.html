@@ -196,16 +196,6 @@
             { id: 'E06', title: 'Reconocimiento público', effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [1d] [MO] 3 [PI] El primer jugador que coloque un disco en la capa Microondas de ese cuadrante descarta esta carta y gana 3 Puntos inmediatos.' },
             { id: 'E05', title: 'Producción estable', effect: 'Cada jugador obtiene 1 [En] ficha de energía por cada sector con todas sus capas ocupadas por discos, en el que tenga al menos un disco propio. Si aparece entre los eventos iniciales, descarta esta carta sin aplicar sus efectos y saca otra.' },
             { id: "E16", title: "Lluvia de voluntarios", effect: "Coloca esta carta en el cuadrante indicado en el reverso del mazo. Cuando vayas a colocar un ingeniero anclado [AI] en este cuadrante, colócalo en esta carta en su lugar. De uno en uno. Cuando haya 4 ingenieros en esta carta, descártala inmediatamente y devuelve los 4 ingenieros a sus reservas." },
-            ...[
-                ['E07', 'ES', 'Estructura'],
-                ['E08', 'FV', 'Fotovoltaica'],
-                ['E09', 'TS', 'Transmisión'],
-                ['E10', 'RF', 'Refrigeración'],
-                ['E11', 'MO', 'Microondas']
-            ].map(([id, layer, name]) => ({
-                id, title: `Foco en la capa ${name}`,
-                effect: `Resuelve esta carta en el cuadrante indicado en el reverso del mazo. [MD] [${layer}] 2 [PI] Al revelar esta carta, el jugador con más discos en la capa ${name} de ese cuadrante gana 2 Puntos inmediatos.\nLuego, descarta esta carta.`
-            })),
             {
                 id: 'E13', title: 'Recolección de asteroides', formula: 'TI', perDisk: 'DP', amount: 2,
                 effect: 'Cada jugador recibe 2 unidades de Titanio por cada disco propio en qualquier área de soporte. Luego, descarta esta carta.'
@@ -256,23 +246,29 @@
             },
             {
                 id: 'E28', title: 'Presencia extendida',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un disco propio en 3 sectores distintos de este cuadrante descarta esta carta y gana 3 Puntos inmediatos.'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DS] disco propio en 3 [SE] sectores distintos de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             {
                 id: 'E29', title: 'Dominio del sector',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga 3 discos propios o más en un mismo sector de este cuadrante descarta esta carta y gana 3 Puntos inmediatos.'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga 3 [DS] discos propios o más en un mismo [SE] sector de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             {
                 id: 'E30', title: 'Cobertura completa',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un disco propio en cada capa de este cuadrante descarta esta carta y gana 3 Puntos inmediatos.'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DS] disco propio en cada capa [ES] [FV] [MO] [RF] [TS] de este cuadrante descarta esta carta y gana 4 [PI].'
             },
+            ...[
+                ['E31', 'ES', 'Estructura'],
+                ['E32', 'FV', 'Fotovoltaica'],
+                ['E33', 'MO', 'Microondas'],
+                ['E34', 'RF', 'Refrigeración'],
+                ['E35', 'TS', 'Transmisión']
+            ].map(([id, layer, name]) => ({
+                id, title: `Dominio de capa: ${name}`,
+                effect: `Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga más discos propios que todos los demás jugadores juntos en la capa [${layer}] ${name} de este cuadrante descarta esta carta y gana 4 [PI].`
+            })),
             {
-                id: 'E31', title: 'Dominio de capa',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga en al menos una capa de este cuadrante más discos propios que todos los demás jugadores juntos en esa misma capa descarta esta carta y gana 3 Puntos inmediatos.'
-            },
-            {
-                id: 'E32', title: 'Presencia de apoyo',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un disco propio en 2 áreas de soporte distintas de este cuadrante descarta esta carta y gana 3 Puntos inmediatos.'
+                id: 'E36', title: 'Presencia de apoyo',
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DP] disco propio en 2 áreas de soporte distintas de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             ...Array.from({ length: 0 }, (_, index) => ({
                 id: `E${29 + index}`, title: 'Subasta de mega proyecto',
