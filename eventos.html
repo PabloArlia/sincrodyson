@@ -246,15 +246,15 @@
             },
             {
                 id: 'E28', title: 'Presencia extendida',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DS] disco propio en 3 [SE] sectores distintos de este cuadrante descarta esta carta y gana 4 [PI].'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [MD] [SE] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DS] disco propio en 3 [SE] sectores distintos de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             {
                 id: 'E29', title: 'Dominio del sector',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga 3 [DS] discos propios o más en un mismo [SE] sector de este cuadrante descarta esta carta y gana 4 [PI].'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [MD] [SE] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante tenga 3 [DS] discos propios o más en un mismo [SE] sector de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             {
                 id: 'E30', title: 'Cobertura completa',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DS] disco propio en cada capa [ES] [FV] [MO] [RF] [TS] de este cuadrante descarta esta carta y gana 4 [PI].'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [DS] [ES] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante tenga al menos un disco propio en cada capa [ES] [FV] [MO] [RF] [TS] de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             ...[
                 ['E31', 'ES', 'Estructura'],
@@ -264,11 +264,11 @@
                 ['E35', 'TS', 'Transmisión']
             ].map(([id, layer, name]) => ({
                 id, title: `Dominio de capa: ${name}`,
-                effect: `Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga más discos propios que todos los demás jugadores juntos en la capa [${layer}] ${name} de este cuadrante descarta esta carta y gana 4 [PI].`
+                effect: `Coloca esta carta en el cuadrante indicado en el reverso del mazo. [MD] [${layer}] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante tenga más discos propios que todos los demás jugadores juntos en la capa ${name} de este cuadrante descarta esta carta y gana 4 [PI].`
             })),
             {
                 id: 'E36', title: 'Presencia de apoyo',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DP] disco propio en 2 áreas de soporte distintas de este cuadrante descarta esta carta y gana 4 [PI].'
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [DP] [DP] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante tenga al menos un [DP] disco propio en 2 áreas de soporte distintas de este cuadrante descarta esta carta y gana 4 [PI].'
             },
             ...Array.from({ length: 0 }, (_, index) => ({
                 id: `E${29 + index}`, title: 'Subasta de mega proyecto',
@@ -315,7 +315,7 @@
             const instruction = text.match(/^(?:Coloca|Resuelve) esta carta en el cuadrante indicado en el reverso del mazo\./)?.[0];
             if (instruction) return '<span class="quadrant-instruction">' + quadrantDie(dieNumber) + '<span>' + instruction + '</span></span>' + renderEffect(text.slice(instruction.length).trimStart(), dieNumber, overviewHtml);
             if (overviewHtml) return overviewHtml + renderEffect(text, dieNumber);
-            const overview = text.match(/^((?:\[1d\]|\[MD\])\s+\[[A-Z]{2}\]|\[DX\]|\[AI\]|\[SC\])\s+(-?\d+)\s+(\[PI\])\s+/i);
+            const overview = text.match(/^((?:\[[A-Z0-9]{2}\]\s*)+)(-?\d+)\s+(\[PI\])\s+/i);
             if (overview) return '<span class="effect-overview">' + renderEffect(overview[1], dieNumber) + '<span class="effect-reward">' + overview[2] + renderEffect(overview[3], dieNumber) + '</span></span>' + renderEffect(text.slice(overview[0].length), dieNumber);
             return text.split(/(\[[A-Z0-9]{2}\])/gi).map(part => {
                 const entry = effectIcons[part.slice(1, -1).toUpperCase()];
