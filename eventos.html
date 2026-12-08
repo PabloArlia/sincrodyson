@@ -264,7 +264,7 @@
                 ['E35', 'TS', 'Transmisión']
             ].map(([id, layer, name]) => ({
                 id, title: `Dominio de capa: ${name}`,
-                effect: id === 'E35' ? 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [MD] [TS] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante (aun en otra capa) sea el que más discos tiene en la capa [TS] Transmisión de este cuadrante descarta esta carta y gana 4 [PI].' : `Coloca esta carta en el cuadrante indicado en el reverso del mazo. [MD] [${layer}] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante tenga más discos propios que todos los demás jugadores juntos en la capa ${name} de este cuadrante descarta esta carta y gana 4 [PI].`
+                effect: `Coloca esta carta en el cuadrante indicado en el reverso del mazo. [MD] [${layer}] 4 [PI] El primer jugador que tras colocar un disco en este cuadrante (aun en otra capa) sea el que más discos tiene en la capa [${layer}] ${name} de este cuadrante descarta esta carta y gana 4 [PI].`
             })),
             {
                 id: 'E36', title: 'Presencia de apoyo',
