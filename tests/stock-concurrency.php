@@ -77,6 +77,16 @@ try {
     $s = $store->read($code);
     verify(count($s['stock']['history']) === 1, 'Cierre bursátil archivado una sola vez');
     verify(count(array_filter($s['ledger'], fn($l) => $l['reason'] === 'Resultado bursátil')) === 2, 'Un resultado por empresa');
+    verify($s['phase'] === 'events', 'Mantenimientos simultáneos abren Eventos');
+    $store->mutate($code, $aToken, 'concurrent-research-01', 'start-research', ['round' => 1]);
+    $withdraw = $job($aToken, 'research-withdraw-01', 'cash', ['round' => 1, 'amount' => -100, 'reason' => 'Retiro']);
+    $results = parallel($path, [
+        $withdraw, $withdraw,
+        $job($bToken, 'research-deposit-001', 'cash', ['round' => 1, 'amount' => 100, 'reason' => 'Depósito'])]);
+    verify(count(array_filter($results, fn($r) => $r['ok'])) === 3, 'Los movimientos de caja de Investigación se pueden confirmar simultáneamente');
+    $afterCash = $store->read($code);
+    verify($afterCash['players'][0]['cash'] === $s['players'][0]['cash'] - 100, 'Reintentar un retiro no duplica el débito');
+    verify($afterCash['players'][1]['cash'] === $s['players'][1]['cash'] + 100, 'El depósito se acredita al jugador correcto');
     $results = parallel($path, [
         $job($aToken, 'concurrent-next-001', 'next', ['round' => 1]),
         $job($aToken, 'concurrent-next-002', 'next', ['round' => 1])]);

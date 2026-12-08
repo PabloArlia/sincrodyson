@@ -1,0 +1,22 @@
+{ id: 'E05', title: 'Producción estable', effect: 'Cada jugador obtiene 1 [En] ficha de energía por cada sector con todas sus capas ocupadas por discos, en el que tenga al menos un disco propio. Si aparece entre los eventos iniciales, descarta esta carta sin aplicar sus efectos y saca otra.' },
+            
+            {
+                id: 'E12', title: 'Soporte a la expansión', formula: true,
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador gana tantos Puntos inmediatos como la cantidad de sectores completos multiplicada por sus discos en el área de soporte de este cuadrante.\nLuego, descarta esta carta.'
+            },
+            {
+                id: 'E14', title: 'Lluvia de micrometeoritos',
+                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] [DX] -1 [PI] Cada jugador pierde 1 Punto inmediato por cada sector de ese cuadrante cuya capa Microondas esté vacía y cuyo disco más exterior sea suyo.\nLuego, descarta esta carta.'
+            },
+            {
+                id: 'E18', title: 'Rescate de materiales', formula: 'AL', perDisk: 'DS',
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. Cada jugador recibe 1 unidad de aluminio por cada disco propio en ese cuadrante. Cuenta los discos de sus sectores y de su área de soporte.\nLuego, descarta esta carta.'
+            },
+            {
+                id: 'E28', title: 'Donaciones',
+                effect: [
+                    '[TJ] Todos los jugadores eligen cualquier cantidad de recursos de sus reservas y los esconden en su mano cerrada [MA]. Cuando todos hayan elegido, revelan sus recursos al mismo tiempo.',
+                    'El jugador que haya aportado menos recursos pierde 5 [PI]. Si hay empate en la menor cantidad, todos los jugadores empatados pierden 5 puntos inmediatos.',
+                    '[DR] Después, cada jugador entrega los recursos de su mano al jugador de su derecha. Para este evento, todos los recursos cuentan por igual, sin importar su tipo.'
+                ]
+            },

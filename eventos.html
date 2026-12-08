@@ -107,11 +107,6 @@
         .effect-overview { display: flex; align-items: center; justify-content: center; gap: 1.2mm; margin: 2mm 0; }
         .effect-overview img { width: 10mm; height: 10mm; }
         .effect-reward { display: inline-flex; align-items: center; gap: .5mm; font-size: 13pt; font-weight: 700; white-space: nowrap; }
-        .event-timing { display: flex; align-items: center; gap: 1mm; font-size: 6pt; font-weight: 700; }
-        .event-timing img { width: 4.5mm; height: 4.5mm; }
-        .card:has(.event-timing) .event-half { padding-top: 1mm; }
-        .card:has(.event-timing) .event-effect { font-size: 6.5pt; line-height: 1.15; margin-top: 1mm; }
-        .card:has(.event-timing) .effect-overview { margin: 1mm 0; }
         .support-formula { display: flex; align-items: center; justify-content: center; gap: 1mm; margin: 1mm 0; font-size: 12pt; font-weight: 700; }
         .support-formula .formula-term { display: flex; flex-direction: column; align-items: center; width: 9mm; gap: .4mm; font-size: 4.5pt; line-height: 1.1; text-align: center; font-weight: 400; }
         .support-formula img { width: 8mm; height: 8mm; }
@@ -208,31 +203,19 @@
                 ['E11', 'MO', 'Microondas']
             ].map(([id, layer, name]) => ({
                 id, title: `Foco en la capa ${name}`,
-                effect: `Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] [MD] [${layer}] 4 [PI] En la fase de mantenimiento, el jugador con más discos en la capa ${name} de ese cuadrante gana 4 Puntos inmediatos.\nLuego, descarta esta carta.`
+                effect: `Resuelve esta carta en el cuadrante indicado en el reverso del mazo. [MD] [${layer}] 2 [PI] Al revelar esta carta, el jugador con más discos en la capa ${name} de ese cuadrante gana 2 Puntos inmediatos.\nLuego, descarta esta carta.`
             })),
             {
-                id: 'E12', title: 'Soporte a la expansión', formula: true,
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador gana tantos Puntos inmediatos como la cantidad de sectores completos multiplicada por sus discos en el área de soporte de este cuadrante.\nLuego, descarta esta carta.'
-            },
-            {
-                id: 'E13', title: 'Recolección de asteroides', formula: 'TI',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador recibe tantas unidades de titanio como la cantidad de sectores completos multiplicada por sus discos en el área de soporte de este cuadrante.\nLuego, descarta esta carta.'
-            },
-            {
-                id: 'E14', title: 'Lluvia de micrometeoritos',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] [DX] -1 [PI] Cada jugador pierde 1 Punto inmediato por cada sector de ese cuadrante cuya capa Microondas esté vacía y cuyo disco más exterior sea suyo.\nLuego, descarta esta carta.'
+                id: 'E13', title: 'Recolección de asteroides', formula: 'TI', perDisk: 'DP', amount: 2,
+                effect: 'Cada jugador recibe 2 unidades de Titanio por cada disco propio en qualquier área de soporte. Luego, descarta esta carta.'
             },
             {
                 id: 'E15', title: 'Asteroide de neodimio', formula: 'ND', perDisk: true,
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador recibe 1 unidad de neodimio por cada disco propio en el área de soporte de este cuadrante.\nLuego, descarta esta carta.'
+                effect: 'Cada jugador recibe 1 unidad de neodimio por cada disco propio en qualquier área de soporte.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E17', title: 'Alineado con la Tierra',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] [MD] [DP] 4 [PI] En la fase de mantenimiento, el jugador con más discos en el área de soporte de ese cuadrante gana 4 Puntos inmediatos.\nLuego, descarta esta carta.'
-            },
-            {
-                id: 'E18', title: 'Rescate de materiales', formula: 'AL', perDisk: 'DS',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador recibe 1 unidad de aluminio por cada disco propio en ese cuadrante. Cuenta los discos de sus sectores y de su área de soporte.\nLuego, descarta esta carta.'
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. [MD] [DP] 4 [PI] el jugador con más discos en el área de soporte de ese cuadrante gana 4 Puntos inmediatos.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E19', title: 'Posición clave',
@@ -240,23 +223,15 @@
             },
             {
                 id: 'E20', title: 'Revisión del personal anclado', formula: 'PI', perDisk: 'AI', amount: -1,
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] En la fase de mantenimiento, cada jugador pierde 1 Punto inmediato por cada ingeniero propio anclado en ese cuadrante.\nLuego, descarta esta carta.'
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. Al revelar esta carta, cada jugador pierde 1 Punto inmediato por cada ingeniero propio anclado en ese cuadrante.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E21', title: 'Convoy de construcción', actionOverview: { rank: 'Menos PI', icon: 'DS', action: 'Coloca 1 disco' },
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] El jugador con menos Puntos inmediatos debe colocar un disco en 1 celda libre del sector con menos discos de ese cuadrante. Gana los bonos normalmente.\nLuego, descarta esta carta.'
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. Al revelar esta carta, el jugador con menos Puntos inmediatos debe colocar un disco en 1 celda libre del sector con menos discos de ese cuadrante. Gana los bonos normalmente.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E22', title: 'Sabotaje', actionOverview: { rank: 'Más PI', icon: 'QD', action: 'Quita 1 disco' },
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Entre quienes tengan discos en este cuadrante, el jugador con más PI debe quitar un disco propio de ese cuadrante a su elección, sin perder PI por la quita.\nLuego, descarta esta carta.'
-            },
-            {
-                id: 'E28', title: 'Donaciones',
-                effect: [
-                    '[TJ] Todos los jugadores eligen cualquier cantidad de recursos de sus reservas y los esconden en su mano cerrada [MA]. Cuando todos hayan elegido, revelan sus recursos al mismo tiempo.',
-                    'El jugador que haya aportado menos recursos pierde 5 [PI]. Si hay empate en la menor cantidad, todos los jugadores empatados pierden 5 puntos inmediatos.',
-                    '[DR] Después, cada jugador entrega los recursos de su mano al jugador de su derecha. Para este evento, todos los recursos cuentan por igual, sin importar su tipo.'
-                ]
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. Al revelar esta carta, el jugador con más PI entre quienes tengan discos en ese cuadrante quita un disco propio de su elección de allí, sin perder PI por la quita.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E25', title: 'Sector operativo',
@@ -264,11 +239,11 @@
             },
             {
                 id: 'E26', title: 'Medir el progreso',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] [MD] [SE] 2 [PI] En cada sector de ese cuadrante, el jugador con más discos gana 2 Puntos inmediatos. Si hay empate en el primer lugar, nadie gana esos puntos por ese sector.\nLuego, descarta esta carta.'
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. [MD] [SE] 2 [PI] Al revelar esta carta, quien tenga más discos en cada sector de ese cuadrante gana 2 PI. Si hay empate por la mayoría, ese sector no da PI.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E23', title: 'Asignación de transporte', formula: 'TR', perDisk: true,
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador recibe 1 Tr por cada disco propio en el área de soporte de este cuadrante.\nLuego, descarta esta carta.'
+                effect: 'Cada jugador recibe 1 Tr por cada disco propio en cualquier área de soporte.\nLuego, descarta esta carta.'
             },
             {
                 id: 'E27', title: 'Pegoneo', formula: 'PI', perDisk: 'MC',
@@ -276,9 +251,9 @@
             },
             {
                 id: 'E24', title: 'Llamarada solar', formula: 'PI', perDisk: 'FV',
-                effect: 'Coloca esta carta en el cuadrante indicado en el reverso del mazo. [FM] Cada jugador gana 1 Punto inmediato por cada disco propio en la capa Fotovoltaica de este cuadrante.\nLuego, descarta esta carta.'
+                effect: 'Resuelve esta carta en el cuadrante indicado en el reverso del mazo. Al revelar esta carta, cada jugador gana 1 Punto inmediato por cada disco propio en la capa Fotovoltaica de ese cuadrante.\nLuego, descarta esta carta.'
             },
-            ...Array.from({ length: 4 }, (_, index) => ({
+            ...Array.from({ length: 0 }, (_, index) => ({
                 id: `E${29 + index}`, title: 'Subasta de mega proyecto',
                 effect: [
                     'Revela 1 carta de Mega proyecto.',
@@ -291,7 +266,6 @@
         function icon(file) { return `<img src="./iconos/${file}.svg" alt="">` }
         const effectIcons = {
             '1D': ['1d-primer-disco', 'El primer disco colocado'],
-            FM: ['FM-fase-mantenimiento', 'Fase de mantenimiento'],
             MD: ['MD-mayoria-discos', 'Mayoría de discos'],
             MC: ['MC-capa-mas-ocupada', 'Capa con más discos de cualquier jugador'],
             SC: ['SC-sector-completo', 'Sector completo: todas sus capas ocupadas por discos'],
@@ -321,9 +295,8 @@
             return '<svg class="quadrant-die" viewBox="-17 -17 34 34" role="img" aria-label="Consulta el dado del reverso del mazo"><rect x="-15" y="-15" width="30" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#111">?</text></svg>';
         }
         function renderEffect(text, dieNumber = 1, overviewHtml = '') {
-            const common = "Coloca esta carta en el cuadrante indicado en el reverso del mazo.";
-            if (text.startsWith(common)) return '<span class="quadrant-instruction">' + quadrantDie(dieNumber) + '<span>' + common + '</span></span>' + renderEffect(text.slice(common.length).trimStart(), dieNumber, overviewHtml);
-            if (text.startsWith('[FM] ')) return '<span class="event-timing">' + renderEffect('[FM]', dieNumber) + 'Fase de mantenimiento</span>' + overviewHtml + renderEffect(text.slice(5), dieNumber);
+            const instruction = text.match(/^(?:Coloca|Resuelve) esta carta en el cuadrante indicado en el reverso del mazo\./)?.[0];
+            if (instruction) return '<span class="quadrant-instruction">' + quadrantDie(dieNumber) + '<span>' + instruction + '</span></span>' + renderEffect(text.slice(instruction.length).trimStart(), dieNumber, overviewHtml);
             if (overviewHtml) return overviewHtml + renderEffect(text, dieNumber);
             const overview = text.match(/^((?:\[1d\]|\[MD\])\s+\[[A-Z]{2}\]|\[DX\]|\[AI\]|\[SC\])\s+(-?\d+)\s+(\[PI\])\s+/i);
             if (overview) return '<span class="effect-overview">' + renderEffect(overview[1], dieNumber) + '<span class="effect-reward">' + overview[2] + renderEffect(overview[3], dieNumber) + '</span></span>' + renderEffect(text.slice(overview[0].length), dieNumber);
@@ -357,15 +330,11 @@
             const initialWarning = 'Si aparece entre los eventos iniciales, descarta esta carta sin aplicar sus efectos y saca otra.';
             const hasInitialWarning = typeof card.effect === 'string' && card.effect.endsWith(initialWarning);
             const effect = hasInitialWarning ? card.effect.slice(0, -initialWarning.length).trimEnd() : card.effect;
-            const renderedEffect = renderEffect(effect, dieNumber, card.actionOverview ? renderActionOverview(card.actionOverview) : '');
-            let effectWithFormula = renderedEffect;
-            if (card.formula) {
-                const formula = supportFormula(typeof card.formula === 'string' ? card.formula : 'PI', card.perDisk, card.amount);
-                const timing = 'Fase de mantenimiento</span>';
-                effectWithFormula = renderedEffect.includes(timing) ? renderedEffect.replace(timing, timing + formula) : formula + renderedEffect;
-            }
+            const action = card.actionOverview ? renderActionOverview(card.actionOverview) : '';
+            const formula = card.formula ? supportFormula(typeof card.formula === 'string' ? card.formula : 'PI', card.perDisk, card.amount) : '';
+            const renderedEffect = renderEffect(effect, dieNumber, action + formula);
             const initialNote = hasInitialWarning ? `<p class="initial-rule">${initialWarning}</p>` : '';
-            return `<article class="card standalone-event" aria-label="${card.id} · ${card.title}"><header class="heading">${icon('EV-evento')}<div><h2>${card.title}</h2></div></header><section class="event-half"><p class="event-effect">${effectWithFormula}</p></section>${initialNote}${footer(card)}</article>`;
+            return `<article class="card standalone-event" aria-label="${card.id} · ${card.title}"><header class="heading">${icon('EV-evento')}<div><h2>${card.title}</h2></div></header><section class="event-half"><p class="event-effect">${renderedEffect}</p></section>${initialNote}${footer(card)}</article>`;
         }
         document.getElementById('sheet').innerHTML = cards.map(render).join('');
         function exceedsCardSize(card) {

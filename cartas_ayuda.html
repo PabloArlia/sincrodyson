@@ -24,9 +24,6 @@ p{margin:0}strong{font-weight:800}
 .phases-card .header-icon{width:5mm;height:5mm}
 .phases-card .step{width:3.5mm;height:3.5mm;font-size:7pt}
 .phases-card h3{font-size:7.5pt;margin-bottom:.5mm}
-.maintenance{font-size:7pt;line-height:1.12}
-.maintenance ol{padding-left:5mm;margin:0;display:flex;flex-direction:column;gap:.4mm}
-.maintenance li{padding-left:0}
 .card-note{margin-top:auto;border-top:1px solid #aaa;padding-top:1mm;font-size:6.5pt;line-height:1.1}
 .bonuses-card{font-size:7pt;line-height:1.1;gap:.7mm}
 .bonuses-card h2{font-size:10pt}
@@ -80,18 +77,13 @@ p{margin:0}strong{font-weight:800}
 <main class="sheet">
  <article class="card phases-card">
   <header class="card-header"><div><h2>Fases de la ronda</h2></div><img class="header-icon" src="./iconos/RE-repetible.svg" alt=""></header>
-  <section class="phase"><h3><span class="step">1</span> Planificaci&#243;n &#183; simult&#225;nea</h3><p>Asigna licencias y componentes a proyectos y Soporte externo.</p></section>
-  <section class="phase"><h3><span class="step">2</span> Refinerías · simultánea</h3><p>Activa tus refinerías. Cada productor grande en «Producciones sin uso» genera 1 recurso de su mismo color.</p></section>
+  <section class="phase"><h3><span class="step">1</span> Planificar</h3><p>Asigna componentes. Programa tus órdenes y confirma el pase.</p></section>
+  <section class="phase"><h3><span class="step">2</span> Refinerías</h3><p>Activa tus refinerías. Cada productor grande en «Producciones sin uso» genera 1 recurso de su mismo color.</p></section>
   <section class="phase"><h3><span class="step">3</span> Mercado</h3><p>Resuelve las operaciones indicadas por la app.</p></section>
-  <section class="phase"><h3><span class="step">4</span> Ejecuci&#243;n</h3><p>Por <strong>orden de turno</strong>, cada jugador resuelve <strong>todos sus proyectos con recursos completos</strong>, en el orden que quiera.</p></section>
-  <section class="phase maintenance"><h3><span class="step">5</span> Mantenimiento · en este orden</h3><ol>
-   <li><strong>Carga en la app</strong> Soporte externo, subvención, licencias y contratos.</li>
-   <li><strong>Verifica la meta.</strong></li>
-   <li><strong>Resuelve los eventos con efectos en mantenimiento.</strong></li>
-   <li><strong>Revela un evento por jugador.</strong></li>
-   <li>Cada jugador recibe <strong>2 cartas de proyecto</strong>.</li>
-   <li><strong>Disminuye en 5 la meta.</strong></li>
-  </ol></section>
+  <section class="phase"><h3><span class="step">4</span> Ejecutar</h3><p>En <strong>orden de turno</strong>, resuelve todos tus proyectos preparados en el orden que elijas.</p></section>
+  <section class="phase"><h3><span class="step">5</span> Mantenimiento</h3><p>Confirma discos, costos operativos y Soporte externo. La app abre Eventos al terminar.</p></section>
+  <section class="phase"><h3><span class="step">6</span> Eventos</h3><p>Verifica la meta. Si la partida sigue, revela un evento por jugador, de a uno, y aplica sus efectos inmediatos.</p></section>
+  <section class="phase"><h3><span class="step">7</span> Investigación</h3><p>Roba 2 proyectos y ofrece 2 de tu mano con disco y monedas. Iguala la oferta si conservas la carta o cobra las monedas si la devuelves.</p></section>
   <section class="anchored-reference"><h3><img class="inline-icon" src="./iconos/AI-ingeniero-anclado.svg" alt="AI"> Anclados · fin de partida</h3>
    <p>El total de AI de todos determina la penalización.</p>
    <table aria-label="Penalización por personal anclado"><thead><tr><th>Total AI en la mesa</th><th>PV por AI</th></tr></thead><tbody><tr><td>1–2</td><td>−1 PV</td></tr><tr><td>3–5</td><td>−2 PV</td></tr><tr><td>6–7</td><td>−3 PV</td></tr><tr><td>8–9</td><td>−4 PV</td></tr><tr><td>10 o más</td><td>−5 PV</td></tr></tbody></table>
@@ -151,7 +143,11 @@ p{margin:0}strong{font-weight:800}
    </tbody>
   </table>
   <p>Durante la ejecución puedes comprar recursos de emergencia a su <strong>precio máximo</strong>.</p>
-  <footer class="card-note"><strong>Precios fijos, fuera de esta fórmula:</strong><br>Proyectos: compra $3 / venta $2.<br>Ingenieros: contratación $5 / despido $0.</footer>
+  <section><h3>Ventas sin entregar y saldo negativo</h3>
+   <p>En Mercado, indica cuántas unidades vendidas no entregaste. Del cobro de la venta se descuenta el <strong>precio máximo por cada unidad faltante</strong>. El ajuste se resuelve en esa liquidación.</p>
+   <p>Al cerrar la ronda, pierdes <strong>1 PV por cada $5 completos de saldo negativo</strong>. Puedes cubrir el descubierto antes del cierre.</p>
+  </section>
+  <footer class="card-note"><strong>Precios fijos, fuera de esta fórmula:</strong><br>Proyectos: compra $3 / venta $2.<br>Ingenieros: contratación $5 / despido $0.<br>Yacimientos: compra $5 / venta $3.</footer>
  </article>
 </main>
 <script>

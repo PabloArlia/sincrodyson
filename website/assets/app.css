@@ -33,13 +33,14 @@ body { min-width:320px; font-feature-settings:"tnum"; }
 .phase-card { min-width:0; }
 .phase-card > .phase-steps { min-width:0; container-type:inline-size; }
 .phase-tabs.nav { flex-wrap:nowrap; }
-.phase-tabs .nav-item { flex:1 1 0; min-width:0; }
+.phase-tabs .nav-item { flex:1 1 auto; min-width:0; }
 .phase-tabs .nav-item:last-child { flex-grow:1.5; }
 .phase-tabs .nav-link { justify-content:center; padding-inline:.2rem; font-size:clamp(.6rem,2.6cqw,.8rem); white-space:nowrap; }
-.phase-tabs-with-mines .nav-item { flex-basis:auto; }
-.phase-tabs-with-mines .nav-link { font-size:clamp(.6rem,2.3cqw,.8rem); }
-@container (max-width:350px) {
-  .phase-tabs-with-mines.nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.phase-number { display:none; }
+@container (max-width:425px) {
+  .phase-tabs .nav-link { position:relative; font-size:.75rem; }
+  .phase-step:not(.active) .phase-number { display:inline; }
+  .phase-step:not(.active) .phase-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 }
 .phase-pane > .card:first-child { border:0; border-radius:0; }
 .phase-pane > .stock-panel:first-child { padding:1rem; }
@@ -52,7 +53,7 @@ body { min-width:320px; font-feature-settings:"tnum"; }
 .liquidation { border-top:3px solid #5998ed; }
 .trade-row { display:grid; grid-template-columns:1fr auto; align-items:center; gap:1rem; padding:.8rem 0; border-bottom:1px solid var(--tblr-border-color); }
 .trade-row:last-child { border-bottom:0; }
-.debt-input { max-width:110px; }
+.missing-delivery { max-width:135px; }
 .money-positive { color:#71d5a4; }
 .money-negative { color:#ff8999; }
 .account-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
@@ -83,7 +84,6 @@ button:disabled { cursor:default; }
   #header-menu .menu-summary { font-size:.75rem; }
   #header-menu .game-menu-panel { position:fixed; top:64px; right:12px; }
 }
-.debt-row { display:flex; justify-content:space-between; gap:1rem; align-items:center; margin:.75rem 0; }
 .footer { margin-top:2rem; }
 .pending-banner { margin-bottom:1rem; }
 .maintenance-track { min-width:0; border:0; padding:0; margin:0 0 1.25rem; }
@@ -186,6 +186,8 @@ button:disabled { cursor:default; }
 
 .has-finance-bar { padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px)); }
 .has-finance-bar .notice { bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
+.has-finance-bar.has-time-pressure { padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px)); }
+.has-time-pressure .notice { bottom:calc(118px + env(safe-area-inset-bottom, 0px)); }
 .finance-bar { position:fixed; bottom:0; left:0; right:0; z-index:1030; background:#182433; border-top:1px solid #38475c; box-shadow:0 -4px 20px #0003; padding-bottom:env(safe-area-inset-bottom, 0px); }
 .finance-bar-inner { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:1320px; margin:0 auto; padding:12px; }
 .finance-stat { min-width:0; text-align:center; padding:0 8px; }
@@ -198,7 +200,7 @@ button:disabled { cursor:default; }
   .finance-label { font-size:.62rem; }
   .finance-stat strong { font-size:.8rem; }
 }
-@media print { .finance-bar { display:none; } .has-finance-bar { padding-bottom:0; } }
+@media print { .finance-bar { display:none; } .has-finance-bar, .has-finance-bar.has-time-pressure { padding-bottom:0; } }
 
 .finance-bar-inner.has-action { grid-template-columns:repeat(2,minmax(0,1fr)) minmax(160px,1fr); align-items:center; }
 .finance-action { padding-left:12px; }
@@ -222,7 +224,7 @@ button:disabled { cursor:default; }
 .contract-reminder img { width:18px; height:18px; object-fit:contain; vertical-align:middle; }
 @media(max-width:575px) {
   .liquidation .trade-row { grid-template-columns:minmax(0,1fr); gap:.5rem; }
-  .liquidation .debt-input { justify-self:end; }
+  .liquidation .missing-delivery { justify-self:end; }
   .settlement-resource { gap:8px; }
 }
 .stock-scroll { position:relative; overflow-x:auto; max-width:100%; }

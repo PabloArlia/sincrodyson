@@ -70,8 +70,10 @@ final class Store
                 if ($action === 'create') {
                     $stockMarket = $data['stockMarket'] ?? false;
                     if (!is_bool($stockMarket)) throw new GameError('La opción de mercado bursátil debe ser verdadera o falsa.');
+                    $timePressure = $data['timePressure'] ?? false;
+                    if (!is_bool($timePressure)) throw new GameError('La opción de presión por tiempo debe ser verdadera o falsa.');
                     $s = Game::create($code, Game::name($data['name'] ?? ''), $token,
-                        Game::integer($data['cash'] ?? 6000, 0, 100000000), $stockMarket);
+                        Game::integer($data['cash'] ?? 6000, 0, 100000000), $stockMarket, $timePressure);
                     $q = $this->db->prepare('INSERT INTO games(code,state,version) VALUES(?,?,?)');
                     $q->execute([$code, json_encode($s, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE), 1]);
                 } else {

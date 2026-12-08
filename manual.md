@@ -76,9 +76,11 @@ La partida se desarrolla en rondas. Cada ronda sigue esta secuencia:
 1. Planificación.
 2. Refinerías.
 3. Mercado.
-4. Verificación de futuros.
-5. Ejecución.
-6. Mantenimiento.
+4. Ejecución.
+5. Mantenimiento.
+6. Eventos.
+7. Investigación.
+8. Cierre de la ronda.
 
 Durante Planificación, todos los jugadores actúan simultáneamente. Después activan sus refinerías, también de forma simultánea entre jugadores. El orden en que los jugadores confirman su pase en la aplicación determina el orden de liquidación de Mercado y de Ejecución. Las fichas numeradas pueden utilizarse para representar en la mesa ese orden.
 
@@ -108,7 +110,7 @@ Cada jugador introduce en la aplicación sus órdenes secretas de compra o venta
 
 No se utilizan cartas de mercado ni dados, y no se aplica el antiguo límite de cinco cartas o de tres dados de cada color. Se pueden programar operaciones sobre todos los recursos disponibles en la aplicación, incluidos Transporte y Energía.
 
-En la misma planificación se indican las compras o ventas de proyectos y las contrataciones o despidos de ingenieros, por tipo. Estas operaciones tienen precios fijos y se confirman junto con las de recursos. Antes de confirmar, comprueben en la mesa las cartas, contratos e ingenieros necesarios.
+En la misma planificación se indican las compras o ventas de proyectos y yacimientos, y las contrataciones o despidos de ingenieros por tipo. Estas operaciones tienen precios fijos y se confirman junto con las de recursos. Antes de confirmar, comprueben en la mesa las cartas, contratos e ingenieros necesarios.
 
 La aplicación permite guardar el plan y modificarlo mientras el jugador no haya pasado. Las órdenes de los demás permanecen ocultas hasta el cierre.
 
@@ -140,7 +142,9 @@ Si el contador llega a cero, el yacimiento se descarta al final de esa acción. 
 
 ## 3. Mercado
 
-Resuelvan las operaciones indicadas por la aplicación. Al terminar, realicen la verificación de futuros.
+Resuelvan las operaciones indicadas por la aplicación.
+
+El mercado web reemplaza los préstamos de $5, sus intereses y la prohibición de comprar con préstamos.
 
 ### Cierre y precio de las operaciones
 
@@ -152,13 +156,13 @@ Un agente externo compra o vende toda la diferencia entre las órdenes. No hay s
 
 ### Liquidación y entrega de componentes
 
-La aplicación liquida un jugador por vez, según el orden de pase. El jugador activo o el anfitrión confirma sus entregas y operaciones. En ese mismo turno se liquidan recursos, proyectos e ingenieros, y el importe se registra automáticamente en su saldo. No registren además ese mismo movimiento mediante la caja.
+La aplicación liquida un jugador por vez, según el orden de pase. El jugador activo o el anfitrión confirma sus entregas y operaciones. En ese mismo turno se liquidan recursos, proyectos, ingenieros y yacimientos, y el importe se registra automáticamente en su saldo. No registren además ese mismo movimiento mediante la caja.
 
 - Los recursos comprados se toman de la reserva general y pueden asignarse inmediatamente a proyectos o colocarse en el almacén.
 - Los recursos vendidos se entregan desde el almacén; la energía se entrega de las unidades disponibles, no de la asignada a proyectos.
 - Transporte se compra y vende como cualquier otro recurso.
 
-Las operaciones comprometidas no se cancelan por falta de dinero. El saldo puede quedar negativo. Si un jugador no entrega todos los recursos vendidos, declara las unidades faltantes al confirmar la liquidación. Cobra la venta completa y esas unidades quedan como deuda de recursos. El agente externo cubre igualmente las compras de los demás jugadores.
+Las operaciones comprometidas se liquidan aunque el saldo quede negativo. Si un jugador no entrega todos los recursos vendidos, indica cuántas unidades faltan. La aplicación liquida la venta al precio de cierre y descuenta el precio máximo de cada unidad sin entregar. El ajuste termina en esa liquidación. El agente externo cubre las compras de los demás jugadores.
 
 ### Compra y venta de proyectos
 
@@ -194,32 +198,16 @@ Solo se paga por los ingenieros efectivamente contratados. Si la aplicación liq
 
 El jugador debe contratar toda la cantidad programada, salvo que no pueda obtener más ingenieros por las vías anteriores. La falta de dinero se gestiona mediante descubierto, según las reglas del mercado web. La contratación sigue siendo obligatoria aunque deba entregar y volver a contratar sus propios ingenieros, pagando nuevamente el costo correspondiente.
 
-### Prospectar
+### Compra y venta de yacimientos
 
-La prospección se resuelve en la mesa: el jugador anuncia cuántas cartas quiere examinar, de 1 a 12, y registra su pago de $7 mediante la caja de la aplicación. No se programa como una orden de recurso.
+En la fila Yacimiento, indica una cantidad positiva para comprar o negativa para vender. Cada yacimiento comprado cuesta $5 y cada yacimiento vendido da $3. En la liquidación, coloca los yacimientos vendidos en el descarte y recupera las licencias que tengan asignadas.
 
-Si no quedan cartas en el mazo de yacimientos, la acción no está disponible. El pago se registra únicamente cuando se realiza la prospección.
+Durante su liquidación en Mercado y antes de confirmarla, cada comprador roba del mazo tantas cartas como yacimientos compró más 2. Elige 2 de esas cartas para descartarlas y conserva el resto. Por ejemplo, si compró 3 yacimientos, roba 5 cartas, descarta 2 y conserva 3.
 
-El jugador paga $7 y roba la cantidad de cartas de yacimiento anunciada, sin superar las disponibles en el mazo. Si quedan menos cartas que la cantidad indicada, toma todas las restantes.
-
-Después de revisar todas las cartas que ha robado, el jugador conserva una para sí.
-
-Si quedan cartas, entrega una al jugador que tenga menos yacimientos entre quienes todavía no hayan recibido una carta en esa acción. En caso de empate, el jugador que prospecta elige al destinatario. Se repite este procedimiento hasta que no queden cartas o todos hayan recibido una. Las cartas sobrantes se descartan.
-
-Cuando el mazo de yacimientos se agota, la acción deja de estar disponible. El descarte de yacimientos no se vuelve a mezclar.
+El descarte de yacimientos no se vuelve a mezclar.
 
 
-## 4. Verificación de futuros
-
-Después de Mercado, cada jugador pierde 1 PV por cada unidad de recurso pendiente de entrega en futuros. Se suman las unidades de todos los tipos de recurso. La penalización vuelve a aplicarse en esta fase de cada ronda mientras sigan pendientes.
-
-Por el descubierto monetario, el jugador pierde 1 PV por cada $5 completos de saldo negativo, redondeando hacia abajo. Los recursos en futuros se penalizan por unidad, según la regla anterior, sin convertirlos en dinero. Registren las penalizaciones una sola vez; si la aplicación muestra un cálculo distinto, apliquen la diferencia al marcador de PV.
-
-Los ingresos reducen automáticamente el descubierto monetario. Para saldar recursos pendientes, el jugador entrega físicamente las unidades a la reserva y registra la devolución en la aplicación durante Planificación, Ejecución o Mantenimiento. Esa devolución no mueve dinero ni precios. Un saldo positivo no cancela automáticamente recursos pendientes, y saldar una deuda no devuelve los PV perdidos.
-
-El mercado web reemplaza los préstamos de $5, sus intereses y la prohibición de comprar con préstamos. No se utilizan esas reglas anteriores.
-
-## 5. Ejecución
+## 4. Ejecución
 
 En orden de turno, cada jugador resuelve todos sus proyectos que tengan asignados todos los recursos e ingenieros obligatorios de su etapa actual, en el orden que quiera.
 
@@ -300,15 +288,12 @@ Si un proyecto con ingenieros anclados [AI] en su última etapa no coloca ningú
 
 **Ejemplo:** un proyecto debe colocar un disco en 3 celdas libres y dejar 2 ingenieros anclados. Si no puede colocar ningún disco, pierde 6 [PI] por los 3 discos y 6 [PI] por los 2 ingenieros: 12 [PI] en total. Los ingenieros vuelven a sus barracas y los recursos utilizados no se recuperan. Si puede colocar un disco, pierde 4 [PI] por los otros 2 discos; ambos ingenieros quedan anclados junto al disco colocado, sin penalización por ingenieros no colocados.
 
-## 6. Mantenimiento
+## 5. Mantenimiento
 
 El anfitrión abre la fase en la aplicación al terminar la Ejecución. Mantenimiento se resuelve en este orden:
 
 1. Cargar en la aplicación Soporte externo, subvención, licencias y contratos, una sola vez por ronda.
 2. Verificar la meta: si alguien la alcanza o supera, terminar la partida y realizar la puntuación final.
-3. Revelar y resolver un evento por jugador.
-4. Repartir 2 cartas de proyecto a cada jugador.
-5. Disminuir en 5 PV la meta de fin de partida.
 
 ### Soporte externo
 
@@ -327,7 +312,9 @@ Las fichas de energía que queden en el almacén se conservan para la siguiente 
 
 ### Comprobación del fin de partida
 
-Después de cargar los valores de mantenimiento y antes de revelar eventos, se comprueba si algún jugador alcanza o supera la meta vigente indicada por el marcador de fin de partida. Si al menos uno la alcanza, la partida termina inmediatamente y se pasa a la puntuación final. Se conserva el orden de pase de la ronda para resolver posibles empates. No se realizan los pasos restantes de la fase.
+Cuando todos confirman Mantenimiento, la aplicación abre Eventos automáticamente. Antes de revelar cartas, comprueben si algún jugador alcanza o supera la meta vigente indicada por el marcador de fin de partida. Si al menos uno la alcanza, el anfitrión finaliza la partida y se pasa a la puntuación final. Se conserva el orden de pase de la ronda para resolver posibles empates.
+
+## 6. Eventos
 
 ### Revelar un evento por jugador
 
@@ -335,21 +322,40 @@ Revelen del mazo una carta por cada jugador de la partida. Este paso reemplaza l
 
 ### Resolver las cartas reveladas
 
-Resuelvan las cartas reveladas una por una y registren sus cobros y pagos mediante la caja. Los precios de recursos los calcula exclusivamente el mercado web; no se aplican los antiguos movimientos de stock o filas de precio impresos en los eventos. Si es una subvención, cada jugador cobra $10 + $2 por cada carta de subvención que haya salido, incluida la actual, + $2 por cada disco propio en la esfera (sector o área de soporte). Las cartas de subvención no reducen la meta de fin de partida. Mantengan las subvenciones resueltas visibles para contar sus monedas.
-
-### Reparto de proyectos
-
-Si la partida continúa, cada jugador recibe 2 cartas del mazo de proyectos. No se realiza un draft.
+Revelen las cartas de a una y apliquen sus efectos inmediatos en cuanto salgan. Registren sus cobros y pagos mediante la caja. Los precios de recursos los calcula exclusivamente el mercado web; no se aplican los antiguos movimientos de stock o filas de precio impresos en los eventos. Si es una subvención, cada jugador cobra $10 + $2 por cada carta de subvención que haya salido, incluida la actual, + $2 por cada disco propio en la esfera (sector o área de soporte). Las cartas de subvención no reducen la meta de fin de partida. Mantengan las subvenciones resueltas visibles para contar sus monedas.
 
 ### Reducir la meta de fin de partida
 
-Después del reparto de proyectos, disminuyan en 5 PV la meta, moviendo su indicador. La meta comienza en 60 PV: tras la primera reducción queda en 55 PV; tras seis, en 30 PV; tras doce, en 0 PV. Esta reducción se realiza una vez por ronda y reemplaza la reducción por cartas de subvención. No resta PV a los jugadores ni termina la partida hasta la comprobación del siguiente Mantenimiento.
+Después de resolver los eventos, disminuyan en 5 PV la meta, moviendo su indicador. La meta comienza en 60 PV: tras la primera reducción queda en 55 PV; tras seis, en 30 PV; tras doce, en 0 PV. Esta reducción se realiza una vez por ronda y reemplaza la reducción por cartas de subvención. No resta PV a los jugadores ni termina la partida hasta la comprobación del siguiente Mantenimiento.
 
-El anfitrión abre la ronda siguiente en la aplicación. El nuevo orden se determina al pasar durante Planificación.
+El anfitrión abre Investigación después de resolver los eventos y reducir la meta.
+
+## 7. Investigación
+
+Cada jugador roba 2 cartas del mazo de proyectos y las agrega a su mano. Si se agota el mazo, mezcla su descarte para formar uno nuevo.
+
+Cada jugador elige 2 proyectos de su mano, entre los recién robados y los que ya tenía. Coloca cada proyecto con un disco de su color frente a un oponente distinto. Con un solo oponente, ofrece las dos cartas al mismo jugador. En solitario, solo se roban las cartas.
+
+Para cada oferta, elige cuántas monedas pone sobre la carta. Puede ofrecer $0. Usa los botones de Investigación para retirar monedas de tu saldo en la app o depositarlas.
+
+Si alguien queda sin ofertas, el jugador a su derecha elige una para pasarle, con su disco y sus monedas. Debe elegir una carta cuyo disco no sea del jugador que quedó sin ofertas. Si no puede hacerlo, sigue el próximo jugador hacia la derecha. Si quien pasa su oferta queda sin ninguna, se aplica la misma regla para él.
+
+Cada destinatario decide qué hacer con sus ofertas.
+
+- Si devuelve el proyecto, se queda con las monedas y devuelve la carta y el disco a su dueño.
+- Si se queda con el proyecto, iguala la cantidad de monedas de la oferta. El dueño del disco lo recupera y cobra las monedas de ambas partes.
+
+Los jugadores resuelven las ofertas en la mesa con cartas, discos y monedas. Cuando todos terminan, el anfitrión abre la ronda siguiente en la app.
+
+## 8. Cierre de la ronda
+
+Al abrir la ronda siguiente, la aplicación revisa el saldo de dinero que quedó después de Investigación. Cada jugador pierde 1 PV por cada $5 completos de saldo negativo. Si cubre el descubierto antes del cierre, conserva sus PV. Si el anfitrión finaliza la partida antes de resolver los eventos, el mismo cálculo se hace antes de la puntuación final.
+
+Aplica al marcador de PV la penalización que indica la app. Los PV que ya se perdieron son definitivos.
 
 ## Fin de partida y puntuación
 
-La partida termina durante la comprobación de fin de partida de Mantenimiento si uno o más jugadores alcanzan o superan la meta vigente: 60 PV menos 5 PV por cada reducción realizada al final de los Mantenimientos anteriores. Alcanzar esa meta activa el final, pero el ganador se determina después de realizar la puntuación final.
+La partida termina si, al completar Mantenimiento, uno o más jugadores alcanzan o superan la meta vigente de 60 PV menos 5 PV por cada reducción aplicada en las rondas anteriores. El ganador se determina con la puntuación final.
 
 Cada jugador suma a sus PV acumulados:
 

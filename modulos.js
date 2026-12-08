@@ -1155,7 +1155,7 @@ window.modulos = [
     "id": "P034",
     "nombre": "Paneles de silicio monocristalino",
     "descripcion": "Celdas hechas de un solo cristal de silicio convierten luz solar en electricidad.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FAB": 1,
       "PRE": 2,
@@ -1176,9 +1176,10 @@ window.modulos = [
     "disco_soporte": 0,
     "efecto": "Coloca un disco en 4 celdas libres de [FV] Fotovoltaica del mismo cuadrante.\nObtén 3 [PI] puntos.",
     "recursos": [
-      ["Cu", 3],
-      ["Si", 7],
-      ["Al", 2],
+      ["Cu", 2],
+      ["Si", 3],
+      ["Si", 2],
+      ["Al", 1],
       ["Tr", 1],
       ["En", 4]
     ],
@@ -1192,7 +1193,7 @@ window.modulos = [
     "id": "P035",
     "nombre": "Red superconductora criogénica",
     "descripcion": "Conductores criogénicos transmiten corriente eléctrica sin resistencia.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "MAG": 2,
       "TER": 2
@@ -1201,23 +1202,22 @@ window.modulos = [
       "MAG": 1
     },
     "tipo": "transmision",
-    "puntos": "4 [PI]",
-    "puntos_carta": 4,
+    "puntos": "5 [PI]",
+    "puntos_carta": 5,
     "puntos_capas": 0,
     "puntos_ingenieros": 0,
     "puntos_otros": 0,
     "copias": 2,
-    "discos": 2,
-    "bono": "1[QD][RF] + 3 [DS][TS] [=][QU]",
+    "discos": 3,
+    "bono": "1[QD][RF] + 4 [DS][TS] [=][QU]",
     "disco_soporte": 0,
-    "efecto": "[QD] Retira 1 de tus discos de celdas de [RF] Refrigeración y coloca un disco en 3 celdas libres de [TS] Transmisión del mismo cuadrante.\nObtén 4 [PI] puntos.",
+    "efecto": "[QD] Retira 1 de tus discos de celdas de [RF] Refrigeración y coloca un disco en 4 celdas libres de [TS] Transmisión del mismo cuadrante.\nObtén 4 [PI] puntos.",
     "recursos": [
-      ["Cu", 1],
-      ["Si", 3],
-      ["Al", 2],
+      ["Cu", 2],
+      ["Al", 3],
       ["Nd", 1],
-      ["Tr", 2],
-      ["En", 2],
+      ["Tr", 1],
+      ["En", 1],
       ["RF", 1]
     ],
     "operativos": [
@@ -1231,7 +1231,7 @@ window.modulos = [
     "id": "P036",
     "nombre": "Superconductores de hidruros a alta presión",
     "descripcion": "Hidruros sometidos a presiones extremas actúan como conductores superconductores.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "MAG": 2,
       "MAT": 1,
@@ -1254,8 +1254,8 @@ window.modulos = [
     "recursos": [
       ["Cu", 2],
       ["Ti", 1],
-      ["Al", 4],
-      ["Nd", 2],
+      ["Al", 2],
+      ["Nd", 1],
       ["Er", 1],
       ["Tr", 2],
       ["En", 4]
@@ -1271,7 +1271,7 @@ window.modulos = [
     "id": "P037",
     "nombre": "Transmisor láser de alta potencia",
     "descripcion": "Un láser de alta potencia envía energía a un receptor óptico distante.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FOT": 3,
       "CUA": 1
@@ -1280,38 +1280,37 @@ window.modulos = [
       "FOT": 1
     },
     "tipo": "transmision",
-    "puntos": "5 [PI]",
-    "puntos_carta": 5,
+    "puntos": "0 [PI]",
+    "puntos_carta": 0,
     "puntos_capas": 0,
     "puntos_ingenieros": 0,
     "puntos_otros": 0,
     "copias": 1,
-    "discos": 6,
+    "discos": 10,
     "bono": "6 [DS][TS] + 4 [DH][RF] [=] 2 [QU]",
     "disco_soporte": 0,
-    "efecto": "Coloca un disco en 6 celdas libres de [TS] Transmisión de dos cuadrantes distintos con beneficios normales de colocación. Después, coloca un disco en 4 celdas libres adicionales de [RF] Refrigeración de los mismos dos cuadrantes sin cobrar bonos de colocación.\nObtén 5 [PI] puntos.",
+    "efecto": "Coloca un disco en 6 celdas libres de [TS] Transmisión de dos cuadrantes distintos con beneficios normales de colocación. Después, coloca un disco en 4 celdas libres adicionales de [RF] Refrigeración de los mismos dos cuadrantes.\nObtén 5 [PI] puntos.",
     "recursos": [
-      ["Cu", 3],
-      ["Si", 4],
-      ["Ti", 2],
-      ["Al", 2],
+      ["Cu", 1],
+      ["Ti", 1],
+      ["Al", 1],
       ["Nd", 1],
       ["Er", 1],
       ["Tr", 2],
-      ["En", 3]
+      ["En", 2]
     ],
     "operativos": [
       ["IE", 1],
       ["IM", 1]
     ],
-    "eficiencia": "4",
+    "eficiencia": "3",
     "destino": "completados"
   },
   {
     "id": "P038",
     "nombre": "Radiadores de nanotubos de carbono alineados",
     "descripcion": "Nanotubos alineados conducen calor hacia las superficies que lo irradian al espacio.",
-    "revisada": 0,
+    "revisada": 1,
     "ignorar_15el": true,
     "tecnica_requiere": {
       "NANO": 2,
@@ -1333,12 +1332,13 @@ window.modulos = [
     "disco_soporte": 0,
     "efecto": "Coloca un disco en 6 celdas libres y adyacentes de [RF] Refrigeración.\nObtén 5 [PI] puntos.",
     "recursos": [
-      ["Si", 5],
-      ["Al", 5],
-      ["C", 30],
-      ["Er", 2],
+      ["Si", 1],
+      ["Al", 2],
+      ["C", 3],
+      ["C", 3],
+      ["Er", 1],
       ["Tr", 2],
-      ["En", 4]
+      ["En", 2]
     ],
     "operativos": [
       ["IQ", 2],
@@ -1373,25 +1373,27 @@ window.modulos = [
     "disco_soporte": 0,
     "efecto": "Coloca un disco en 8 celdas libres de [RF] Refrigeración en [=<]3[QU].\nObtén 3 [PI] puntos.",
     "recursos": [
-      ["Cu", 2],
-      ["Al", 3],
-      ["C", 15],
-      ["Nd", 2],
+      ["Cu", 1],
+      ["Al", 2],
+      ["C", 3],
+      ["C", 3],
+      ["C", 2],
+      ["Nd", 1],
       ["Tr", 2],
-      ["En", 6]
+      ["En", 3]
     ],
     "operativos": [
       ["IQ", 2],
       ["IE", 1]
     ],
-    "eficiencia": "4",
+    "eficiencia": "3",
     "destino": "completados"
   },
   {
     "id": "P040",
     "nombre": "Micromembranas adaptativas",
     "descripcion": "Membranas delgadas que ajustan su forma en respuesta a cambios del entorno.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "MIN": 2,
       "BIO": 2
@@ -1406,17 +1408,17 @@ window.modulos = [
     "puntos_ingenieros": 0,
     "puntos_otros": 0,
     "copias": 1,
-    "discos": 10,
+    "discos": 7,
     "bono": "2 [DS][RF] 2 [DS][MO] [=] 2 [SC] [RE]",
     "disco_soporte": 0,
     "efecto": "Coloca un disco en 2 celdas libres de [RF] Refrigeración y coloca un disco en 2 celdas libres de [MO] Microondas de los mismos dos sectores, uno de cada capa por sector.\nPuedes quitar todos los recursos [RE].",
     "recursos": [
-      ["Si", 5],
-      ["Al", 5],
+      ["Cu", 2],
+      ["Al", 3],
       ["En", 2],
-      ["Fe", 5, "renovable"],
-      ["Cu", 5, "renovable"],
-      ["Nd", 3, "renovable"],
+      ["Fe", 2, "renovable"],
+      ["Si", 2, "renovable"],
+      ["Nd", 1, "renovable"],
       ["Tr", 2, "renovable"],
       ["En", 1, "renovable"]
     ],
@@ -1430,7 +1432,7 @@ window.modulos = [
     "id": "P041",
     "nombre": "Matriz de antenas en fase",
     "descripcion": "Antenas sincronizadas orientan un haz de microondas ajustando la fase de sus señales.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "MAG": 1,
       "ELE": 1,
@@ -1451,7 +1453,8 @@ window.modulos = [
     "disco_soporte": 0,
     "efecto": "Coloca un disco en 7 celdas libres de [MO] Microondas en dos cuadrantes adyacentes.",
     "recursos": [
-      ["Cu", 5],
+      ["Cu", 2],
+      ["Cu", 2],
       ["Si", 2],
       ["Al", 2],
       ["Tr", 2],
@@ -1468,7 +1471,7 @@ window.modulos = [
     "id": "P042",
     "nombre": "Fábrica de blindaje exterior",
     "descripcion": "Planta que fabrica paneles para proteger la cara exterior de la esfera.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FAB": 4
     },
@@ -1487,11 +1490,12 @@ window.modulos = [
     "disco_soporte": 0,
     "efecto": "Coloca un disco en 2 celdas libres de [MO] Microondas de cualquier cuadrante.\nPuedes quitar todos los recursos [RE].",
     "recursos": [
-      ["Fe", 5],
+      ["Fe", 2],
+      ["Fe", 2],
       ["Ti", 2],
       ["En", 2],
-      ["Fe", 9, "renovable"],
-      ["Ti", 3, "renovable"],
+      ["Fe", 2, "renovable"],
+      ["Ti", 2, "renovable"],
       ["En", 2, "renovable"]
     ],
     "operativos": [
@@ -1504,7 +1508,7 @@ window.modulos = [
     "id": "P043",
     "nombre": "Extensómetros de fibra óptica",
     "descripcion": "Fibras ópticas detectan deformaciones de la estructura mediante cambios en la luz.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FOT": 3,
       "MAT": 1,
@@ -1526,9 +1530,10 @@ window.modulos = [
     "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas.\nLuego pierde 1 [PI] por cada celda de [ES] Estructura sin disco en cada cuadrante donde colocaste un disco de soporte.",
     "recursos": [
       ["Fe", 2],
-      ["Cu", 2],
-      ["Si", 5],
-      ["C", 10],
+      ["Cu", 3],
+      ["Si", 2],
+      ["C", 3],
+      ["C", 3],
       ["Tr", 1],
       ["En", 2]
     ],
@@ -1542,7 +1547,7 @@ window.modulos = [
     "id": "P044",
     "nombre": "Termografía infrarroja",
     "descripcion": "Cámaras infrarrojas revelan zonas de sobrecalentamiento a distancia.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FOT": 1,
       "TER": 1,
@@ -1564,7 +1569,8 @@ window.modulos = [
     "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas.",
     "recursos": [
       ["Cu", 2],
-      ["Si", 6],
+      ["Cu", 2],
+      ["Si", 3],
       ["Nd", 2],
       ["Tr", 1],
       ["En", 3]
@@ -1573,14 +1579,14 @@ window.modulos = [
       ["IM", 1],
       ["IS", 1]
     ],
-    "eficiencia": "4",
+    "eficiencia": "max",
     "destino": "completados"
   },
   {
     "id": "P045",
     "nombre": "Dosímetros de radiación",
     "descripcion": "Instrumentos registran la dosis de radiación que acumulan equipos y personas.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "NUC": 1,
       "ELE": 1
@@ -1600,9 +1606,9 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas.\nLuego, pierde 5 [PI] por cada celda de [MN] Mantenimiento sin disco en cada cuadrante donde colocaste un disco de soporte.",
     "recursos": [
-      ["Si", 5],
-      ["Al", 5],
-      ["Er", 3],
+      ["Si", 2],
+      ["Al", 3],
+      ["Er", 1],
       ["Tr", 1],
       ["En", 1]
     ],
