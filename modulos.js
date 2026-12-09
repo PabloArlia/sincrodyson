@@ -1623,7 +1623,7 @@ window.modulos = [
     "id": "P046",
     "nombre": "Detectores de micrometeoritos",
     "descripcion": "Sensores detectan micrometeoritos o registran sus impactos en el revestimiento.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "ELE": 2,
       "FAB": 1,
@@ -1633,21 +1633,22 @@ window.modulos = [
       "ELE": 1
     },
     "tipo": "sensores",
-    "puntos": "0 [PI]",
+    "puntos": "-1[PI][/][NO][MO] [=][QU]",
     "puntos_carta": 0,
     "puntos_capas": 0,
     "puntos_ingenieros": 0,
-    "puntos_otros": -2,
+    "puntos_otros": -3,
     "copias": 2,
     "discos": 0,
-    "bono": "1 [DP][SN] [y] -1[PI][/][NO][MO] [=][QU]",
-    "disco_soporte": 1,
-    "efecto": "Coloca un disco en 1 celda libre de [SN] Sensores de un área de soporte.\nLuego pierde 1 [PI] por cada celda de [MO] Microondas sin disco en cada cuadrante donde colocaste un disco de soporte.",
+    "bono": "1 [DP][SN] ",
+    "disco_soporte": 2,
+    "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas.\nLuego pierde 1 [PI] por cada celda de [MO] Microondas sin disco en cada cuadrante donde colocaste un disco de soporte.",
     "recursos": [
-      ["Fe", 3],
-      ["Cu", 2],
-      ["Si", 2],
+      ["Fe", 2],
+      ["Cu", 1],
+      ["Si", 4],
       ["Nd", 1],
+      ["Al", 1],
       ["Tr", 1],
       ["En", 2]
     ],
@@ -1662,7 +1663,7 @@ window.modulos = [
     "id": "P047",
     "nombre": "Red de interferometría láser",
     "descripcion": "Haces láser comparan distancias para detectar desplazamientos diminutos en la estructura.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FOT": 1,
       "PRE": 1,
@@ -1672,22 +1673,22 @@ window.modulos = [
       "FOT": 1
     },
     "tipo": "sensores",
-    "puntos": "0 [PI]",
+    "puntos": " -1 [PI] [NO][SN] [=][QU]",
     "puntos_carta": 0,
     "puntos_capas": 0,
     "puntos_ingenieros": 0,
     "puntos_otros": -2,
     "copias": 1,
     "discos": 0,
-    "bono": "1 [DP][SN] [y] -1 [PI] [NO][SN]",
+    "bono": "1 [DP][SN]",
     "disco_soporte": 1,
     "efecto": "Coloca un disco en 1 celda libre de [SN] Sensores de un área de soporte.\nLuego, pierde 1 [PI] por cada celda de [SN] Sensores que no tenga un disco.",
     "recursos": [
       ["Cu", 1],
-      ["Si", 2],
-      ["Er", 1],
+      ["Si", 1],
+      ["Fe", 1],
       ["Tr", 1],
-      ["En", 2]
+      ["En", 1]
     ],
     "operativos": [
       ["IS", 1],
@@ -1700,7 +1701,7 @@ window.modulos = [
     "id": "P048",
     "nombre": "Monitores de calidad eléctrica",
     "descripcion": "Equipos que registran variaciones de tensión y frecuencia en la red eléctrica.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "ELE": 1,
       "PRE": 1,
@@ -1725,11 +1726,10 @@ window.modulos = [
     "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas.",
     "recursos": [
       ["Fe", 2],
-      ["Cu", 3],
-      ["Si", 7],
-      ["Al", 2],
+      ["Cu", 2],
+      ["Si", 3],
       ["Er", 1],
-      ["Tr", 2],
+      ["Tr", 1],
       ["En", 4]
     ],
     "operativos": [
@@ -1742,7 +1742,7 @@ window.modulos = [
     "id": "P049",
     "nombre": "Red de relojes atómicos de sincronización",
     "descripcion": "Relojes atómicos dan una referencia común de tiempo a estaciones distantes.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "CUA": 1,
       "PRE": 1,
@@ -1763,9 +1763,10 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "Coloca un disco en 2 celdas libres de [SN] Sensores de dos áreas de soporte distintas.",
     "recursos": [
-      ["Cu", 4],
+      ["Si", 2],
+      ["Cu", 2],
       ["Al", 2],
-      ["Nd", 3],
+      ["Nd", 1],
       ["Tr", 1],
       ["En", 2]
     ],
@@ -1780,7 +1781,7 @@ window.modulos = [
     "id": "P050",
     "nombre": "Centro de supervisión orbital",
     "descripcion": "Estación que sigue la posición de sectores, vehículos y cargas en órbita.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "DAT": 1,
       "ELE": 1,
@@ -1801,12 +1802,12 @@ window.modulos = [
     "disco_soporte": 1,
     "efecto": "Coloca un disco en 1 celda libre de [CO] Control de un área de soporte. Ancla un ingeniero del proyecto junto al disco colocado.\nLuego gana 3 [PI] por cada celda de [SN] Sensores con un disco de cualquier jugador.\nConsulta la pérdida de puntos por personal anclado.",
     "recursos": [
-      ["Fe", 2],
+      ["Fe", 1],
       ["Cu", 1],
-      ["Si", 3],
+      ["Si", 1],
       ["Nd", 1],
       ["Tr", 1],
-      ["En", 2]
+      ["En", 1]
     ],
     "operativos": [
       ["AS", 1]
@@ -1818,7 +1819,7 @@ window.modulos = [
     "id": "P051",
     "nombre": "Centro de regulación de potencia",
     "descripcion": "Centro que ajusta la generación y el reparto de electricidad según la demanda.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "DAT": 1,
       "HAB": 1
@@ -1836,9 +1837,9 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "Coloca un disco en 2 celdas libres de [CO] Control de dos áreas de soporte distintas. Ancla un ingeniero electromecánico del proyecto junto a cualquiera de los discos colocados.\nConsulta la pérdida de puntos por personal anclado.\nObtén 5 [PI] puntos.",
     "recursos": [
-      ["Cu", 2],
+      ["Cu", 1],
       ["Ti", 1],
-      ["Al", 3],
+      ["Al", 1],
       ["Nd", 1],
       ["Tr", 2],
       ["En", 4]
@@ -1854,7 +1855,7 @@ window.modulos = [
     "id": "P052",
     "nombre": "Centro de mantenimiento predictivo",
     "descripcion": "Centro que analiza datos de equipos para prever fallas y programar reparaciones.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "DAT": 1,
       "ELE": 1,
@@ -1876,11 +1877,10 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "Coloca un disco en 2 celdas libres de [CO] Control de dos áreas de soporte distintas. Ancla los ingenieros del proyecto junto a cualquiera de los discos colocados.\nConsulta la pérdida de puntos por personal anclado.\nObtén 5 [PI] puntos.",
     "recursos": [
-      ["Fe", 2],
-      ["Ti", 1],
-      ["Al", 2],
+      ["Fe", 3],
+      ["Al", 1],
       ["Er", 1],
-      ["Tr", 2],
+      ["Tr", 1],
       ["En", 4]
     ],
     "operativos": [
@@ -1894,7 +1894,7 @@ window.modulos = [
     "id": "P053",
     "nombre": "Centro de control por mejora permanente",
     "descripcion": "Centro que ajusta los controles a partir de los datos de operación de la esfera.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "DAT": 1,
       "IA": 1,
@@ -1916,8 +1916,7 @@ window.modulos = [
     "disco_soporte": 1,
     "efecto": "Coloca un disco en 1 celda libre de [CO] Control de un área de soporte. Ancla un ingeniero del proyecto junto al disco colocado.\nConsulta la pérdida de puntos por personal anclado.\nPierde 1 [PI] punto.",
     "recursos": [
-      ["Fe", 2],
-      ["Al", 2],
+      ["Fe", 1],
       ["Tr", 1],
       ["En", 1]
     ],
@@ -1931,7 +1930,7 @@ window.modulos = [
     "id": "P054",
     "nombre": "Centro de calibración retroactiva",
     "descripcion": "Centro que usa registros históricos para detectar y corregir errores de calibración.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "DAT": 1,
       "PRE": 1
@@ -1952,12 +1951,12 @@ window.modulos = [
     "efecto": "[QD] Retira 2 de tus discos de celdas de [MO] Microondas de dos cuadrantes distintos para colocar un disco en 1 celda libre de [CO] Control del área de soporte de cada uno de esos cuadrantes.\nObtén 5 [PI] puntos.",
     "recursos": [
       ["Fe", 2],
-      ["Al", 2],
       ["Nd", 1],
       ["Er", 1],
       ["Tr", 1],
-      ["En", 4],
-      ["MO", 2]
+      ["En", 3],
+      ["MO", 1],
+      ["MO", 1]
     ],
     "operativos": [
       ["IS", 1],
@@ -1970,7 +1969,7 @@ window.modulos = [
     "id": "P055",
     "nombre": "Red de túneles de servicio",
     "descripcion": "Pasadizos internos que dan acceso a los equipos para inspección y reparación.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FAB": 1,
       "HAB": 1
@@ -1979,8 +1978,8 @@ window.modulos = [
       "FAB": 1
     },
     "tipo": "mantenimiento",
-    "puntos": "0 [PI]",
-    "puntos_carta": 0,
+    "puntos": "5 [PI]",
+    "puntos_carta": 5,
     "puntos_capas": 0,
     "puntos_ingenieros": -8,
     "puntos_otros": 0,
@@ -1988,12 +1987,13 @@ window.modulos = [
     "discos": -2,
     "bono": "2 [DP][MN] +2 [QD][ES] [=][QU]",
     "disco_soporte": 2,
-    "efecto": "[QD] Retira 2 de tus discos de celdas de [ES] Estructura de un cuadrante para colocar un disco en 2 celdas libres de [MN] Mantenimiento del área de soporte de ese cuadrante. Ancla los ingenieros del proyecto junto a cualquiera de ellos.\nConsulta la pérdida de puntos por personal anclado.",
+    "efecto": "[QD] Retira 2 de tus discos de celdas de [ES] Estructura de un cuadrante para colocar un disco en 2 celdas libres de [MN] Mantenimiento del área de soporte de ese cuadrante. Ancla los ingenieros del proyecto junto a cualquiera de ellos.\nConsulta la pérdida de puntos por personal anclado.\nObtén 5 [PI] puntos.",
     "recursos": [
-      ["Fe", 6],
+      ["Fe", 3],
       ["Cu", 1],
       ["Tr", 1],
-      ["ES", 2]
+      ["ES", 1],
+      ["ES", 1]
     ],
     "operativos": [
       ["AE", 2]
@@ -2005,7 +2005,7 @@ window.modulos = [
     "id": "P056",
     "nombre": "Brigada de propulsión iónica",
     "descripcion": "Brigada que se desplaza entre sectores en vehículos de propulsión iónica.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "PROP": 1,
       "ELE": 1
@@ -2025,13 +2025,12 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "[QD] Retira 2 de tus discos de celdas de [FV] Fotovoltaica de un cuadrante para colocar un disco en 2 celdas libres de [MN] Mantenimiento del área de soporte de ese cuadrante. Ancla los ingenieros del proyecto junto a cualquiera de ellos. Luego gana 2 [PI] por cada celda de [ES] Estructura con un disco en ese cuadrante.\nConsulta la pérdida de puntos por personal anclado.",
     "recursos": [
-      ["Fe", 4],
-      ["Cu", 2],
-      ["Ti", 2],
-      ["Al", 1],
+      ["Fe", 1],
+      ["Cu", 1],
       ["Er", 1],
       ["Tr", 1],
-      ["FV", 2]
+      ["FV", 1],
+      ["FV", 1]
     ],
     "operativos": [
       ["AE", 2]
@@ -2043,7 +2042,7 @@ window.modulos = [
     "id": "P057",
     "nombre": "Aditivo de nanobots microactuadores",
     "descripcion": "Aditivo ficticio con actuadores diminutos que compensan microdeformaciones en los materiales.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "NANO": 2,
       "MAT": 1
@@ -2064,13 +2063,12 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "[QD] Retira 2 de tus discos de celdas de [ES] Estructura de un cuadrante para colocar un disco en 2 celdas libres de [MN] Mantenimiento del área de soporte de ese cuadrante y gana 3 [PI] por cada celda de [RF] Refrigeración con un disco en el mismo cuadrante.\nConsulta la pérdida de puntos por personal anclado.",
     "recursos": [
-      ["Cu", 2],
-      ["Si", 6],
-      ["Al", 2],
+      ["Cu", 1],
+      ["Al", 1],
       ["Nd", 1],
-      ["Er", 1],
       ["Tr", 3],
-      ["ES", 2]
+      ["ES", 1],
+      ["ES", 1]
     ],
     "operativos": [
       ["AQ", 1]
@@ -2082,7 +2080,7 @@ window.modulos = [
     "id": "P058",
     "nombre": "Núcleo de control multifísico",
     "descripcion": "Sistema que coordina la respuesta estructural, térmica y eléctrica de la esfera.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "MAT": 1,
       "TER": 1,
@@ -2103,11 +2101,11 @@ window.modulos = [
     "disco_soporte": 2,
     "efecto": "[QD] Retira uno de tus discos de cada una de las capas [ES] Estructura, [TS] Transmisión y [RF] Refrigeración de un sector, para colocar un disco en 2 celdas libres de [MN] Mantenimiento del área de soporte de ese cuadrante.\nObtén 10 [PI] puntos.",
     "recursos": [
-      ["Fe", 6],
-      ["Ti", 3],
+      ["Fe", 2],
+      ["Ti", 2],
       ["Nd", 1],
       ["Tr", 1],
-      ["En", 3],
+      ["En", 2],
       ["ES", 1],
       ["TS", 1],
       ["RF", 1]
@@ -2123,7 +2121,7 @@ window.modulos = [
     "id": "P059",
     "nombre": "Ascensores de mantenimiento radial",
     "descripcion": "Ascensores que trasladan técnicos y herramientas entre las capas de la esfera.",
-    "revisada": 0,
+    "revisada": 1,
     "tecnica_requiere": {
       "FAB": 1,
       "HAB": 1,
@@ -2146,9 +2144,9 @@ window.modulos = [
     "recursos": [
       ["Fe", 3],
       ["Cu", 3],
-      ["Ti", 6],
+      ["Ti", 3],
       ["Al", 3],
-      ["Tr", 4],
+      ["Tr", 2],
       ["En", 4]
     ],
     "operativos": [
