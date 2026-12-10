@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syncrodyson · Misiones</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#f3f3f3;color:#202723;margin:0;padding:16px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 auto 16px;max-width:164mm}button{background:white;border:1px solid #333;padding:8px 12px;cursor:pointer}.toolbar small{font-size:12px}.sheet{display:grid;grid-template-columns:repeat(4,41mm);justify-content:center}.card{width:41mm;height:63mm;background:white;border:1px solid #222;border-radius:1.8mm;padding:2.2mm;display:flex;flex-direction:column;overflow:hidden;break-inside:avoid}.event-notice{text-align:center;font-size:6pt;line-height:1.1;margin:1mm 0}.event-notice .icon{width:3.5mm;height:3.5mm}.heading{display:flex;align-items:center;gap:1mm;border-bottom:1px solid #888;padding-bottom:1mm;min-height:9mm}.heading img{width:5mm;height:5mm}.heading h2{font-size:8pt;line-height:1.12;margin:0}.condition{text-align:center;font-size:11pt;margin:2mm 0 1mm}.icon{width:4mm;height:4mm;object-fit:contain;vertical-align:middle}.condition .icon{width:6mm;height:6mm}.text{font-size:7pt;line-height:1.2;margin:1mm 0;flex:1}.reward,.defer,.event{font-size:7pt;line-height:1.2;margin:1mm 0}.defer{border-top:1px solid #888;padding-top:1mm}.foot{display:flex;justify-content:space-between;font-size:5pt;letter-spacing:.06em;color:#59645f;margin-top:1mm}.print-page{display:contents}@page{size:A4 portrait;margin:8mm}@media screen and (max-width:760px){.sheet{grid-template-columns:repeat(3,41mm)}}@media screen and (max-width:510px){.sheet{grid-template-columns:repeat(2,41mm)}}@media print{html,body{margin:0;padding:0;background:white}.toolbar{display:none}.sheet{display:block}.print-page{display:grid;width:100%;height:281mm;grid-template-columns:repeat(4,41mm);grid-auto-rows:63mm;justify-content:center;align-content:center;break-after:page}.print-page:last-child{break-after:auto}.card{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button type="button" onclick="window.print()">Imprimir / guardar PDF</button><small>Cartas de 41 × 63 mm · <span id="summary"></span></small></div>
+<main class="sheet" id="sheet" aria-label="Cartas de misión"></main>
+<script src="./misiones.js"></script>
+<script>
+const iconos={'/2':['separador-barra-2','Dividido por 2'],'/':['separador-barra','Por'],RC:['RC-recompensa','Recompensa'],DS:['DS-disco','Disco'],ES:['ES-estructura','Estructura'],FV:['FV-fotovoltaico','Fotovoltaica'],TS:['TS-transmision','Transmisión'],RF:['RF-refrigeracion','Refrigeración'],MO:['MO-microondas','Microondas'],SC:['SC-sector-completo','Sector completo'],SE:['esfera-sector','Sector'],SP:['SP-soporte-externo','Área de soporte'],SN:['SN-sensores','Sensores'],FT:['FT-ficha','FT'],TR:['Tr-transporte','TR'],MC:['MC-capa-mas-ocupada','MC'],PI:['PI-puntos-inmediatos','Puntos inmediatos'],EV:['EV-evento','Evento']};
+function escapar(texto){return String(texto).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function simbolos(texto){return escapar(texto).replace(/\[([A-Za-z0-9/]+)\]/g,(original,codigo)=>{const icono=iconos[codigo];return icono?`<img class="icon" src="./iconos/${icono[0]}.svg" alt="${icono[1]}" title="${icono[1]}">`:original;});}
+function render(m){return `<article class="card" aria-label="${escapar(m.id+' · '+m.nombre)}"><header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>${escapar(m.nombre)}</h2></header>${m.evento===true?`<div class="event-notice">${simbolos('[EV]')} Roba y resuelve un evento</div>`:''}<div class="condition" aria-label="Condición">${simbolos(m.condicion)}</div><p class="text">${escapar(m.texto)}</p><p class="reward">${simbolos('[RC]')} ${simbolos(m.puntos)}</p><p class="defer"><img class="icon" src="./iconos/FM-fase-mantenimiento.svg" alt="Postergar en mantenimiento" title="Postergar en mantenimiento"> ${simbolos(m.postergar)}</p><footer class="foot"><span>SYNCRODYSON</span><span>${escapar(m.id)}</span></footer></article>`;}
+const sheet=document.getElementById('sheet');
+for(let i=0;i<window.misiones.length;i+=16){const page=document.createElement('section');page.className='print-page';page.innerHTML=window.misiones.slice(i,i+16).map(render).join('');sheet.appendChild(page);}
+document.getElementById('summary').textContent=`${window.misiones.length} cartas de misión`;
+</script>
+</body>
+</html>

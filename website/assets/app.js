@@ -489,7 +489,7 @@
     const choice=(saved?.round===game.round?localChoice:null)??me().maintenanceChoice??localChoice??{};
     const position=(value,max)=>Number.isInteger(value)?Math.max(0,Math.min(max,value)):0;
     return {operatingCosts:position(choice.operatingCosts,game.maintenanceRules.operatingCosts.length-1),
-      support:position(choice.support,14),discs:position(choice.discs,game.maintenanceRules.discs.length-1),pv:choice.pv};
+      support:0,discs:position(choice.discs,game.maintenanceRules.discs.length-1),pv:choice.pv};
   }
   function maintenanceAmount(choice) {
     const rules=game.maintenanceRules;
@@ -515,8 +515,7 @@
     const rules=game.maintenanceRules,choice=maintenanceChoice();
     const result=game.maintenance.results[game.me];
     const disabled=busy||!!readLocal(pendingKey);
-    const supportValues=Array.from({length:15},(_,i)=>i);
-    const primary=result?'':`<form id="maintenance-form"><div class="card-body">${game.stock?`<label class="form-label" for="maintenance-pv">Puntaje actual del tablero (PV)</label><input id="maintenance-pv" name="pv" type="number" min="-1000000" max="1000000" step="1" inputmode="numeric" class="form-control mb-2" value="${esc(choice.pv??'')}" required ${disabled?'disabled':''}><p class="small text-secondary mb-3">Incluí las penalizaciones por descubierto y los ajustes bursátiles de rondas anteriores. El ajuste bursátil y la penalización por descubierto de esta ronda se calculan por separado. Puntaje al comenzar: ${game.stock.round.basePv[game.me]} PV.</p>`:''}${maintenanceTrack('discs','Discos','DS-disco.svg',rules.discs,choice.discs,disabled)}${maintenanceTrack('operatingCosts','Costos operativos','GP-gastos-operativos.svg',rules.operatingCosts,choice.operatingCosts,disabled)}${maintenanceTrack('support','Soporte externo · ingenieros','SP-soporte-externo.svg',supportValues,choice.support,disabled)}<div class="d-flex justify-content-between align-items-center mb-3"><span>Total</span><strong id="maintenance-total" class="fs-2">${signed(maintenanceAmount(choice))}</strong></div><button class="btn btn-primary w-100" ${disabled?'disabled':''}>Confirmar mantenimiento</button></div></form>`;
+    const primary=result?'':`<form id="maintenance-form"><div class="card-body">${game.stock?`<label class="form-label" for="maintenance-pv">Puntaje actual del tablero (PV)</label><input id="maintenance-pv" name="pv" type="number" min="-1000000" max="1000000" step="1" inputmode="numeric" class="form-control mb-2" value="${esc(choice.pv??'')}" required ${disabled?'disabled':''}><p class="small text-secondary mb-3">Incluí las penalizaciones por descubierto y los ajustes bursátiles de rondas anteriores. El ajuste bursátil y la penalización por descubierto de esta ronda se calculan por separado. Puntaje al comenzar: ${game.stock.round.basePv[game.me]} PV.</p>`:''}${maintenanceTrack('discs','Discos','DS-disco.svg',rules.discs,choice.discs,disabled)}${maintenanceTrack('operatingCosts','Costos operativos','GP-gastos-operativos.svg',rules.operatingCosts,choice.operatingCosts,disabled)}<input type="hidden" name="support" value="0"><div class="alert alert-info" role="note">Utiliza ingenieros en soporte externo.</div><div class="d-flex justify-content-between align-items-center mb-3"><span>Total</span><strong id="maintenance-total" class="fs-2">${signed(maintenanceAmount(choice))}</strong></div><button class="btn btn-primary w-100" ${disabled?'disabled':''}>Confirmar mantenimiento</button></div></form>`;
     return result?'':phaseCard(primary);
   }
   function events() {

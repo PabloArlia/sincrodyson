@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40" stroke-linejoin="round">
+  <title>Recuperar una ficha de técnica: voltear del lado usado al activo</title>
+  <circle cx="17" cy="21" r="14" fill="#344c3a" stroke="#183322" stroke-width="2"/>
+  <path d="M11 13h12v4h-4v11h-4V17h-4z" fill="#c5d5c7"/>
+  <path d="M31 10c6-7 14-7 20-2" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M48 4l5 5-7 2" fill="#222"/>
+  <circle cx="63" cy="21" r="14" fill="#79c989" stroke="#26733a" stroke-width="2"/>
+  <path d="M57 13h12v4h-4v11h-4V17h-4z" fill="#222"/>
+</svg>
