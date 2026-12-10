@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syncrodyson · Cartas de capricho</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font-family: Arial, Helvetica, sans-serif; background: #f3f3f3; color: #202723; }
+  .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 164mm; margin: 0 auto 16px; }
+  .toolbar h1 { width: 100%; margin: 0; font-size: 17pt; }
+  button { padding: 8px 12px; border: 1px solid #333; border-radius: 4px; background: white; color: inherit; font: inherit; cursor: pointer; }
+  .sheet { display: grid; grid-template-columns: repeat(auto-fit, 41mm); justify-content: center; max-width: 164mm; margin: 0 auto; }
+  .card {
+    width: 41mm;
+    height: 63mm;
+    padding: 2.2mm;
+    border: 1px solid #222;
+    border-radius: 1.8mm;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3mm;
+    font-size: 7pt;
+    line-height: 1.16;
+    break-inside: avoid;
+  }
+  .heading { display: flex; align-items: center; gap: 1.2mm; padding-bottom: 1mm; border-bottom: 1px solid #888; }
+  .heading img { width: 5mm; height: 5mm; }
+  .heading h2 { margin: 0; font-size: 9pt; }
+  p { margin: 0; }
+  .locations { list-style: none; display: grid; gap: .7mm; margin: 0; padding: 0; }
+  .locations li { display: flex; align-items: center; gap: 1mm; padding: .65mm 1mm; border: 1px solid #bbb; border-radius: .8mm; }
+  .locations img { width: 4mm; height: 4mm; }
+  .locations strong { white-space: nowrap; }
+  .bonus { margin-top: auto; border-top: 1px solid #888; padding-top: 1mm; }
+  .bonus h3 { margin: 0 0 .6mm; font-size: 8pt; }
+  .bonus p + p { margin-top: .75mm; }
+  @page { size: A4 portrait; margin: 8mm; }
+  @media print {
+    body { padding: 0; background: white; }
+    .toolbar { display: none; }
+    .sheet { max-width: none; grid-template-columns: repeat(4, 41mm); grid-auto-rows: 63mm; align-content: center; min-height: 279mm; }
+  }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <h1>Cartas de capricho</h1>
+  <button type="button" id="regenerate">Generar otro mazo</button>
+  <button type="button" id="print">Imprimir / guardar PDF</button>
+  <small>Mini USA · 41 × 63 mm · Imprimir al 100 %</small>
+</header>
+<main class="sheet" id="sheet" aria-label="Cartas de capricho"></main>
+<script>
+const sectorCount = 16;
+const layers = [
+  ['Estructura', 'ES-estructura'],
+  ['Fotovoltaico', 'FV-fotovoltaico'],
+  ['Transmisión', 'TS-transmision'],
+  ['Refrigeración', 'RF-refrigeracion'],
+  ['Microondas', 'MO-microondas']
+];
+const conditions = [
+  { text: 'Queda adyacente a un disco de otro jugador.' },
+  { text: 'Se coloca en la capa Estructura.', matches: location => location.layer === 0 },
+  { text: 'Es el primer disco del sector.' },
+  { text: 'El sector ya tiene 2 discos o más.' },
+  { text: 'Se coloca en el cuadrante Alpha.', matches: location => location.sector >= 13 },
+  { text: 'Se coloca en la capa Fotovoltaico.', matches: location => location.layer === 1 },
+  { text: 'Completa el sector.' },
+  { text: 'El sector ya tiene al menos 1 disco del mismo jugador.' }
+];
+
+const locations = Array.from({ length: sectorCount }, (_, index) =>
+  layers.map((_, layer) => ({ sector: index + 1, layer }))).flat();
+
+function isSeparated(first, second) {
+  const difference = Math.abs(first.sector - second.sector);
+  const distance = Math.min(difference, sectorCount - difference);
+  return first.layer !== second.layer && distance >= 3;
+}
+
+const pairs = locations.flatMap((first, index) => locations.slice(index + 1)
+  .filter(second => isSeparated(first, second))
+  .map(second => [first, second]));
+
+function shuffle(items) {
+  const shuffled = items.slice();
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function generateDeck() {
+  const available = shuffle(pairs);
+  return shuffle([...conditions, ...conditions]).map(condition => {
+    const index = available.findIndex(pair => !condition.matches || pair.some(condition.matches));
+    const [positions] = available.splice(index, 1);
+    return { positions, condition: condition.text };
+  });
+}
+
+function renderLocation({ sector, layer }) {
+  const [name, icon] = layers[layer];
+  return `<li><img src="./iconos/${icon}.svg" alt=""><strong>Sector ${String(sector).padStart(2, '0')}</strong><span>${name}</span></li>`;
+}
+
+function renderDeck() {
+  document.getElementById('sheet').innerHTML = generateDeck().map(card => `
+    <article class="card">
+      <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
+      <p>Al robar esta carta, coloca 1 cubo de capricho de tu color en cada ubicación.</p>
+      <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
+      <section class="bonus">
+        <h3>2 cubos en lugar de 1</h3>
+        <p>Agrega 1 cubo del mismo color antes de puntuar si el disco que se coloca allí cumple esta condición.</p>
+        <p><strong>${card.condition}</strong></p>
+      </section>
+    </article>`).join('');
+}
+
+document.getElementById('regenerate').addEventListener('click', renderDeck);
+document.getElementById('print').addEventListener('click', () => window.print());
+renderDeck();
+</script>
+</body>
+</html>

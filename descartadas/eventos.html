@@ -281,7 +281,7 @@
             }))
         ];
 
-        function icon(file) { return `<img src="./iconos/${file}.svg" alt="">` }
+        function icon(file) { return `<img src="../iconos/${file}.svg" alt="">` }
         const effectIcons = {
             '1D': ['1d-primer-disco', 'El primer disco colocado'],
             MD: ['MD-mayoria-discos', 'Mayoría de discos'],
@@ -320,7 +320,7 @@
             if (overview) return '<span class="effect-overview">' + renderEffect(overview[1], dieNumber) + '<span class="effect-reward">' + overview[2] + renderEffect(overview[3], dieNumber) + '</span></span>' + renderEffect(text.slice(overview[0].length), dieNumber);
             return text.split(/(\[[A-Z0-9]{2}\])/gi).map(part => {
                 const entry = effectIcons[part.slice(1, -1).toUpperCase()];
-                return part.startsWith('[') && entry ? `<img src="./iconos/${entry[0]}.svg" alt="${entry[1]}" title="${entry[1]}">` : part.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                return part.startsWith('[') && entry ? `<img src="../iconos/${entry[0]}.svg" alt="${entry[1]}" title="${entry[1]}">` : part.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             }).join('').replace(/\n/g, '<br>');
         }
         function footer(card) { return `<footer class="card-foot"><span>SYNCRODYSON</span><span>${card.id}</span></footer>` }
