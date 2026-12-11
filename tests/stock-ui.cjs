@@ -84,10 +84,10 @@ async function run(){
     check(await cdp.eval("!document.querySelector('.phase-card[data-phase=maintenance]')"),'Confirmar mantenimiento quita la tarjeta del formulario');
     await send(sellerToken,'maintain',{round:1,operatingCosts:2,support:0,discs:0});
     await until(()=>cdp.eval("!!document.querySelector('[data-phase=events]')"),'events phase');
-    check(await cdp.eval("!!document.querySelector('[data-action=finish]')"),'El anfitrión puede finalizar antes de resolver eventos');
-    check(await cdp.eval("document.querySelector('.maintenance-event-count').textContent==='Sacá 2 eventos'&&!document.querySelector('#cash-form')"),'Eventos muestra cuántas cartas sacar');
+    check(await cdp.eval("!!document.querySelector('[data-action=finish]')"),'El anfitrión puede finalizar antes de resolver las cartas de capricho');
+    check(await cdp.eval("document.querySelector('.maintenance-event-count').textContent==='Cada jugador roba una carta de capricho y la resuelve.'&&!document.querySelector('#cash-form')"),'Caprichos indica que cada jugador roba y resuelve su carta');
     await cdp.eval("document.querySelector('[data-tab=account]').click()");
-    check(await cdp.eval("!!document.querySelector('#cash-amount:enabled')"),'La caja sigue disponible desde Caja y deudas durante Eventos');
+    check(await cdp.eval("!!document.querySelector('#cash-amount:enabled')"),'La caja sigue disponible desde Caja y deudas durante Caprichos');
     await cdp.eval("document.querySelector('[data-tab=market]').click()");
     await clickCommand('start-research');
     await until(()=>cdp.eval("!!document.querySelector('[data-phase=research]')"),'research after events');

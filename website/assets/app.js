@@ -177,7 +177,7 @@
     const closedRound=game.phase==='finished'?game.round:game.round-1;
     const debtPvAtClose=game.ledger.reduce((total,entry)=>
       entry.player===p.id && entry.round===closedRound && entry.debtValue!==undefined ? total-entry.pv : total,0);
-    const phases = {lobby:'Sala de espera',planning:'Planificación',refineries:'Refinerías',settlement:'Mercado',execution:'Ejecución',maintenance:'Mantenimiento',events:'Eventos',research:'Investigación',finished:'Partida finalizada'};
+    const phases = {lobby:'Sala de espera',planning:'Planificación',refineries:'Refinerías',settlement:'Mercado',execution:'Ejecución',maintenance:'Mantenimiento',events:'Caprichos',research:'Investigación',finished:'Partida finalizada'};
     return `<div class="page-header m-0 mb-3"><div><div class="eyebrow">${game.round ? 'Ronda '+game.round : 'Preparación'} / ${esc(p.name)}${game.options?.stockMarket?' / Bolsa activada':''}</div>${game.phase!=='planning'?`<h1 class="page-title mt-1">${phases[game.phase]}</h1>`:''}</div></div>
     ${!connection?'<div class="alert alert-warning sync-warning">Reconectando. Las acciones pendientes se pueden reintentar sin duplicarlas.</div>':''}
     <div class="top-stats"><div class="card"><div class="card-body"><div class="eyebrow">Tu saldo</div><div class="stat-value ${p.cash<0?'money-negative':''}">${money(p.cash)}</div></div></div><div class="card"><div class="card-body"><div class="eyebrow">PV por deudas · último cierre</div><div class="stat-value"><span class="text-nowrap ${debtPvAtClose?'money-negative':''}">${debtPvAtClose?'−'+debtPvAtClose:'0'} <span class="small">PV</span></span> <span class="small text-nowrap text-secondary" title="Acumulado de todas las rondas">(${p.lostPv?'−'+p.lostPv:'0'} PV)</span></div></div></div><div class="card"><div class="card-body"><div class="eyebrow">${game.phase==='lobby'?'En la sala':'Pases'}</div><div class="stat-value">${game.phase==='maintenance'?Object.keys(game.maintenance?.results||{}).length:game.phase==='lobby'?game.players.length:game.players.filter(p=>p.pass!==null).length} <span class="text-secondary small">/ ${game.phase==='lobby'?12:game.players.length}</span></div></div></div></div>
@@ -226,7 +226,7 @@
   }
   function phaseTabs() {
     const phases=[['planning','Planificar'],['refineries','Refinerías'],['settlement','Mercado'],
-      ['execution','Ejecutar'],['maintenance','Mantenimiento'],['events','Eventos'],['research','Investigación']];
+      ['execution','Ejecutar'],['maintenance','Mantenimiento'],['events','Caprichos'],['research','Investigación']];
     return `<div class="card-header phase-steps" role="region" aria-label="Fases de la ronda"><ul class="nav nav-tabs card-header-tabs phase-tabs">${phases.map(([phase,label],index)=>`<li class="nav-item"><span class="nav-link phase-step ${game.phase===phase?'active':''}" ${game.phase===phase?'aria-current="step"':''}><span class="phase-label">${label}</span><span class="phase-number" aria-hidden="true">${index+1}</span></span></li>`).join('')}</ul></div>`;
   }
   function phaseCard(content) {
@@ -505,7 +505,7 @@
   function maintenancePvResults() {
     const results=game.stock?.round.maintenance?.results;
     if(!results) return '';
-    return `<section class="card mb-3" aria-label="Ajustes de puntos por expectativas"><div class="card-body"><h2 class="card-title">Puntos después de evaluar las expectativas</h2><p>Aplicá estos ajustes al puntaje del tablero antes de resolver los eventos.</p><div class="maintenance-pv-grid">${game.players.map(player=>{
+    return `<section class="card mb-3" aria-label="Ajustes de puntos por expectativas"><div class="card-body"><h2 class="card-title">Puntos después de evaluar las expectativas</h2><p>Aplicá estos ajustes al puntaje del tablero antes de resolver las cartas de capricho.</p><div class="maintenance-pv-grid">${game.players.map(player=>{
       const result=results[player.id],delta=result.pvDelta;
       const status={missed:'No cumplió las expectativas',unpaid:'No pudo pagar los dividendos',met:'Cumplió las expectativas',exceeded:'Superó las expectativas',exempt:'Sin expectativa esta ronda'}[result.status];
       return `<article class="maintenance-pv-result" data-pv-player="${esc(player.id)}"><h3>${esc(player.name)}</h3><p>${status}</p><div class="maintenance-pv-change ${delta<0?'money-negative':delta>0?'money-positive':''}">${delta<0?'Pierde '+Math.abs(delta):delta>0?'Gana '+delta:'Sin ajuste de'} PV</div><div class="maintenance-pv-final">Queda en <strong>${result.finalPv} PV</strong></div><p class="small text-secondary mb-0">Puntaje declarado: ${result.declaredPv} PV · Objetivo: ${result.requiredPv} PV · Obtuvo: ${result.gainedPv} PV</p></article>`;
@@ -519,11 +519,10 @@
     return result?'':phaseCard(primary);
   }
   function events() {
-    const count=game.players.length, disabled=busy||!!readLocal(pendingKey);
-    return `<section class="p-4 maintenance-events" aria-label="Eventos de la ronda">
-      <p>Antes de sacar eventos, comprueben si alguien alcanzó la meta de PV.</p>
-      <p>Revelá los eventos de a uno y aplicá sus efectos inmediatos al revelarlos.</p>
-      <p class="maintenance-event-count">Sacá ${count} ${count===1?'evento':'eventos'}</p>
+    const disabled=busy||!!readLocal(pendingKey);
+    return `<section class="p-4 maintenance-events" aria-label="Caprichos de la ronda">
+      <p>Antes de robar las cartas, comprueben si alguien alcanzó la meta de PV.</p>
+      <p class="maintenance-event-count">Cada jugador roba una carta de capricho y la resuelve.</p>
       ${isHost()?`<div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" data-command="start-research" ${disabled?'disabled':''}>Ir a Investigación</button><button class="btn" data-action="finish" ${disabled?'disabled':''}>Finalizar partida</button></div>`:'<p>Esperando al anfitrión para pasar a Investigación.</p>'}
     </section>`;
   }
