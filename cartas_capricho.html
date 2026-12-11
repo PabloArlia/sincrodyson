@@ -155,7 +155,7 @@ function renderDeck() {
   document.getElementById('sheet').innerHTML = generateDeck().map(card => `
     <article class="card">
       <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
-      <p>Elige 2 celdas de capas distintas y con al menos 2 sectores entre ellas. Coloca 1 cubo de capricho de tu color en cada una.</p>
+      <p>Elige 2 celdas de las listadas y coloca un cubo de capricho de tu color en cada una de ellas.</p>
       <div class="placement">
         <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
         ${renderSphere(card.positions)}
