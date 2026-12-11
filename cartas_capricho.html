@@ -76,10 +76,13 @@ const conditions = [
 const locations = Array.from({ length: sectorCount }, (_, index) =>
   layers.map((_, layer) => ({ sector: index + 1, layer }))).flat();
 
-function isSeparated(first, second) {
+function sectorDistance(first, second) {
   const difference = Math.abs(first.sector - second.sector);
-  const distance = Math.min(difference, sectorCount - difference);
-  return first.layer !== second.layer && distance >= 3;
+  return Math.min(difference, sectorCount - difference);
+}
+
+function isSeparated(first, second) {
+  return first.layer !== second.layer && sectorDistance(first, second) >= 3;
 }
 
 const pairs = locations.flatMap((first, index) => locations.slice(index + 1)
@@ -102,7 +105,8 @@ function generateDeck() {
     const [firstPair] = available.splice(index, 1);
     const positions = [...firstPair];
     while (positions.length < 6) {
-      const nextIndex = available.findIndex(pair => pair.every(location => !positions.includes(location)));
+      const nextIndex = available.findIndex(pair => pair.every(location =>
+        positions.every(existing => existing.layer !== location.layer || sectorDistance(existing, location) >= 3)));
       const [nextPair] = available.splice(nextIndex, 1);
       positions.push(...nextPair);
     }
