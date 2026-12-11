@@ -20,7 +20,7 @@
     background: white;
     display: flex;
     flex-direction: column;
-    gap: 1.3mm;
+    gap: 1mm;
     font-size: 7pt;
     line-height: 1.16;
     break-inside: avoid;
@@ -29,13 +29,12 @@
   .heading img { width: 5mm; height: 5mm; }
   .heading h2 { margin: 0; font-size: 9pt; }
   p { margin: 0; }
-  .locations { list-style: none; display: grid; gap: .7mm; margin: 0; padding: 0; }
-  .locations li { display: flex; align-items: center; gap: 1mm; padding: .65mm 1mm; border: 1px solid #bbb; border-radius: .8mm; }
-  .locations img { width: 4mm; height: 4mm; }
+  .locations { list-style: none; display: grid; gap: .45mm; margin: 0; padding: 0; }
+  .locations li { display: flex; align-items: center; gap: 1mm; padding: .2mm 1mm; border: 1px solid #bbb; border-radius: .8mm; }
+  .locations img { width: 3.4mm; height: 3.4mm; }
   .locations strong { white-space: nowrap; }
   .bonus { margin-top: auto; border-top: 1px solid #888; padding-top: 1mm; }
-  .bonus h3 { margin: 0 0 .6mm; font-size: 8pt; }
-  .bonus p + p { margin-top: .75mm; }
+  .bonus h3 { margin: 0 0 .6mm; font-size: 7pt; }
   @page { size: A4 portrait; margin: 8mm; }
   @media print {
     body { padding: 0; background: white; }
@@ -98,8 +97,14 @@ function generateDeck() {
   const available = shuffle(pairs);
   return shuffle([...conditions, ...conditions]).map(condition => {
     const index = available.findIndex(pair => !condition.matches || pair.some(condition.matches));
-    const [positions] = available.splice(index, 1);
-    return { positions, condition: condition.text };
+    const [firstPair] = available.splice(index, 1);
+    const positions = [...firstPair];
+    while (positions.length < 6) {
+      const nextIndex = available.findIndex(pair => pair.every(location => !positions.includes(location)));
+      const [nextPair] = available.splice(nextIndex, 1);
+      positions.push(...nextPair);
+    }
+    return { positions: shuffle(positions), condition: condition.text };
   });
 }
 
@@ -112,11 +117,10 @@ function renderDeck() {
   document.getElementById('sheet').innerHTML = generateDeck().map(card => `
     <article class="card">
       <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
-      <p>Al robar esta carta, coloca 1 cubo de capricho de tu color en cada ubicación.</p>
+      <p>Elige 2 celdas de capas distintas y con al menos 2 sectores entre ellas. Coloca 1 cubo de capricho de tu color en cada una.</p>
       <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
       <section class="bonus">
-        <h3>2 cubos en lugar de 1</h3>
-        <p>Agrega 1 cubo del mismo color antes de puntuar si el disco que se coloca allí cumple esta condición.</p>
+        <h3>Duplica los cubos en celdas que cumplan esta condición:</h3>
         <p><strong>${card.condition}</strong></p>
       </section>
     </article>`).join('');
