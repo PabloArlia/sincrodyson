@@ -36,7 +36,6 @@
   .locations img { width: 3.4mm; height: 3.4mm; }
   .locations strong { white-space: nowrap; }
   .bonus { margin-top: auto; border-top: 1px solid #888; padding-top: 1mm; }
-  .bonus h3 { margin: 0 0 .6mm; font-size: 7pt; font-weight: 400; }
   @page { size: A4 portrait; margin: 8mm; }
   @media print {
     body { padding: 0; background: white; }
@@ -63,14 +62,14 @@ const layers = [
   ['Microondas', 'MO-microondas']
 ];
 const conditions = [
-  { text: 'Queda adyacente a un disco de otro jugador.' },
-  { text: 'Se coloca en la capa Estructura.', matches: location => location.layer === 0 },
-  { text: 'Es el primer disco del sector.' },
-  { text: 'El sector ya tiene 2 discos o más.' },
-  { text: 'Se coloca en el cuadrante Alpha.', matches: location => location.sector >= 13 },
-  { text: 'Se coloca en la capa Fotovoltaico.', matches: location => location.layer === 1 },
-  { text: 'Completa el sector.' },
-  { text: 'El sector ya tiene al menos 1 disco del mismo jugador.' }
+  { text: 'adyacentes a un disco de otro jugador.' },
+  { text: 'de la capa Estructura.', matches: location => location.layer === 0 },
+  { text: 'de sectores sin discos.' },
+  { text: 'de sectores con 2 discos o más.' },
+  { text: 'del cuadrante Alpha.', matches: location => location.sector >= 13 },
+  { text: 'de la capa Fotovoltaica.', matches: location => location.layer === 1 },
+  { text: 'que son las únicas libres del sector.' },
+  { text: 'en el mismo sector que un disco de tu color.' }
 ];
 
 const locations = Array.from({ length: sectorCount }, (_, index) =>
@@ -101,14 +100,17 @@ function shuffle(items) {
 function generateDeck() {
   const available = shuffle(pairs);
   return shuffle([...conditions, ...conditions]).map(condition => {
-    const index = available.findIndex(pair => !condition.matches || pair.some(condition.matches));
-    const [firstPair] = available.splice(index, 1);
-    const positions = [...firstPair];
+    const positions = [];
+    // For board-dependent conditions, the first pair provides two distinct sectors.
+    // For fixed conditions, reserve two eligible cells before filling the card.
     while (positions.length < 6) {
-      const nextIndex = available.findIndex(pair => pair.every(location =>
-        positions.every(existing => existing.layer !== location.layer || sectorDistance(existing, location) >= 3)));
-      const [nextPair] = available.splice(nextIndex, 1);
-      positions.push(...nextPair);
+      const needsMatch = condition.matches &&
+        positions.filter(condition.matches).length < 2;
+      const index = available.findIndex(pair =>
+        (!needsMatch || pair.some(condition.matches)) && pair.every(location =>
+          positions.every(existing => existing.layer !== location.layer || sectorDistance(existing, location) >= 3)));
+      const [pair] = available.splice(index, 1);
+      positions.push(...pair);
     }
     return { positions: shuffle(positions), condition: condition.text };
   });
@@ -165,8 +167,7 @@ function renderDeck() {
         ${renderSphere(card.positions)}
       </div>
       <section class="bonus">
-        <h3>Duplica los cubos donde:</h3>
-        <p><strong>${card.condition}</strong></p>
+        <p>Duplica los cubos en celdas <strong>${card.condition}</strong></p>
       </section>
     </article>`).join('');
 }
