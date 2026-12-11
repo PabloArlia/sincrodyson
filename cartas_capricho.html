@@ -36,7 +36,7 @@
   .locations img { width: 3.4mm; height: 3.4mm; }
   .locations strong { white-space: nowrap; }
   .bonus { margin-top: auto; border-top: 1px solid #888; padding-top: 1mm; }
-  .bonus h3 { margin: 0 0 .6mm; font-size: 7pt; }
+  .bonus h3 { margin: 0 0 .6mm; font-size: 7pt; font-weight: 400; }
   @page { size: A4 portrait; margin: 8mm; }
   @media print {
     body { padding: 0; background: white; }
@@ -155,13 +155,13 @@ function renderDeck() {
   document.getElementById('sheet').innerHTML = generateDeck().map(card => `
     <article class="card">
       <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
-      <p>Elige 2 celdas de las listadas y coloca un cubo de capricho de tu color en cada una de ellas.</p>
+      <p>Elige 2 celdas y coloca un cubo de tu color en cada una:</p>
       <div class="placement">
         <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
         ${renderSphere(card.positions)}
       </div>
       <section class="bonus">
-        <h3>Duplica los cubos en celdas que cumplan esta condición:</h3>
+        <h3>Duplica los cubos donde:</h3>
         <p><strong>${card.condition}</strong></p>
       </section>
     </article>`).join('');
