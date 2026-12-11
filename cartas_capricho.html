@@ -29,8 +29,10 @@
   .heading img { width: 5mm; height: 5mm; }
   .heading h2 { margin: 0; font-size: 9pt; }
   p { margin: 0; }
+  .placement { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .8mm; align-items: center; }
+  .sphere { display: block; width: 100%; }
   .locations { list-style: none; display: grid; gap: .45mm; margin: 0; padding: 0; }
-  .locations li { display: flex; align-items: center; gap: 1mm; padding: .2mm 1mm; border: 1px solid #bbb; border-radius: .8mm; }
+  .locations li { display: flex; align-items: center; gap: .55mm; padding: .2mm .55mm; border: 1px solid #bbb; border-radius: .8mm; }
   .locations img { width: 3.4mm; height: 3.4mm; }
   .locations strong { white-space: nowrap; }
   .bonus { margin-top: auto; border-top: 1px solid #888; padding-top: 1mm; }
@@ -110,7 +112,43 @@ function generateDeck() {
 
 function renderLocation({ sector, layer }) {
   const [name, icon] = layers[layer];
-  return `<li><img src="./iconos/${icon}.svg" alt=""><strong>Sector ${String(sector).padStart(2, '0')}</strong><span>${name}</span></li>`;
+  return `<li><img src="./iconos/${icon}.svg" alt="${name}"><strong>${String(sector).padStart(2, '0')}</strong></li>`;
+}
+
+// Same ring boundaries and clockwise sector numbering as tablero_esfera.html.
+const ringRadii = Array.from({ length: layers.length + 1 }, (_, index) =>
+  (135 + index * 70 + Math.sqrt(135 ** 2 + index * (485 ** 2 - 135 ** 2) / layers.length)) / 2);
+const sectorAngle = 2 * Math.PI / sectorCount;
+
+function renderSphere(positions) {
+  const point = (angle, radius) => [Math.cos(angle) * radius, Math.sin(angle) * radius];
+  const startAngle = sector => -Math.PI / 2 + (sector - 1) * sectorAngle;
+  const markers = positions.map(({ sector, layer }) => {
+    const start = startAngle(sector);
+    const end = start + sectorAngle;
+    const inner = ringRadii[layer];
+    const outer = ringRadii[layer + 1];
+    return `<path fill="#398363" d="M ${point(start, inner)} L ${point(start, outer)}
+      A ${outer},${outer} 0 0 1 ${point(end, outer)} L ${point(end, inner)}
+      A ${inner},${inner} 0 0 0 ${point(start, inner)} Z"/>`;
+  }).join('');
+  const rings = ringRadii.map(radius => `<circle r="${radius}"/>`).join('');
+  const sectors = Array.from({ length: sectorCount }, (_, index) => {
+    const angle = startAngle(index + 1);
+    const [x1, y1] = point(angle, ringRadii[0]);
+    const [x2, y2] = point(angle, ringRadii.at(-1));
+    const [x, y] = point(angle + sectorAngle / 2, 532);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#424c47"
+      stroke-width="${index % 4 === 0 ? 12 : 5}"/>
+      <text x="${x}" y="${y}">${String(index + 1).padStart(2, '0')}</text>`;
+  }).join('');
+  return `<svg class="sphere" viewBox="-580 -580 1160 1160" role="img"
+      aria-label="Vista de la esfera con las seis celdas marcadas">
+    ${markers}
+    <g fill="none" stroke="#424c47" stroke-width="5">${rings}</g>
+    <g fill="#202723" font-size="62" text-anchor="middle" dominant-baseline="central">${sectors}</g>
+    <image href="./iconos/SO-sol.svg" x="-54" y="-54" width="108" height="108"/>
+  </svg>`;
 }
 
 function renderDeck() {
@@ -118,7 +156,10 @@ function renderDeck() {
     <article class="card">
       <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
       <p>Elige 2 celdas de capas distintas y con al menos 2 sectores entre ellas. Coloca 1 cubo de capricho de tu color en cada una.</p>
-      <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
+      <div class="placement">
+        <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
+        ${renderSphere(card.positions)}
+      </div>
       <section class="bonus">
         <h3>Duplica los cubos en celdas que cumplan esta condición:</h3>
         <p><strong>${card.condition}</strong></p>
