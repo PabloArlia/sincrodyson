@@ -522,7 +522,7 @@
     const disabled=busy||!!readLocal(pendingKey);
     return `<section class="p-4 maintenance-events" aria-label="Caprichos de la ronda">
       <p>Antes de robar las cartas, comprueben si alguien alcanzó la meta de PV.</p>
-      <p class="maintenance-event-count">Cada jugador roba una carta de capricho y la resuelve.</p>
+      <p class="maintenance-event-count">Cada jugador roba una carta de su mazo personal de Caprichos y la resuelve.</p>
       ${isHost()?`<div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" data-command="start-research" ${disabled?'disabled':''}>Ir a Investigación</button><button class="btn" data-action="finish" ${disabled?'disabled':''}>Finalizar partida</button></div>`:'<p>Esperando al anfitrión para pasar a Investigación.</p>'}
     </section>`;
   }

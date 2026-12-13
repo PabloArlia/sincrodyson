@@ -85,7 +85,7 @@ async function run(){
     await send(sellerToken,'maintain',{round:1,operatingCosts:2,support:0,discs:0});
     await until(()=>cdp.eval("!!document.querySelector('[data-phase=events]')"),'events phase');
     check(await cdp.eval("!!document.querySelector('[data-action=finish]')"),'El anfitrión puede finalizar antes de resolver las cartas de capricho');
-    check(await cdp.eval("document.querySelector('.maintenance-event-count').textContent==='Cada jugador roba una carta de capricho y la resuelve.'&&!document.querySelector('#cash-form')"),'Caprichos indica que cada jugador roba y resuelve su carta');
+    check(await cdp.eval("document.querySelector('.maintenance-event-count').textContent==='Cada jugador roba una carta de su mazo personal de Caprichos y la resuelve.'&&!document.querySelector('#cash-form')"),'Caprichos indica que cada jugador roba y resuelve su carta');
     await cdp.eval("document.querySelector('[data-tab=account]').click()");
     check(await cdp.eval("!!document.querySelector('#cash-amount:enabled')"),'La caja sigue disponible desde Caja y deudas durante Caprichos');
     await cdp.eval("document.querySelector('[data-tab=market]').click()");

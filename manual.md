@@ -14,7 +14,7 @@ Coloquen en el centro de la mesa el tablero de la esfera y las reservas generale
 
 Una persona crea la sala como anfitrión, con $40 iniciales por jugador, y comparte el código o QR para que todos ingresen con su nombre. Antes de comenzar la primera Planificación, comprueben que están todos los jugadores y registren en la caja de la aplicación los cobros y pagos producidos durante la preparación. La aplicación prepara un historial inicial de precios mediante dos rondas simuladas que no afectan al dinero ni a los recursos de los jugadores.
 
-Mezclen las cartas de evento con las 12 cartas de subvención para formar el mazo de eventos. Dejen espacio para las cartas resueltas. Durante Mantenimiento se revela una carta por jugador, en lugar de dejar una carta expuesta por ronda. Coloquen el indicador de fin de partida en 60 PV.
+Separen las cuatro cartas de Revisión de desempeño. Barajen boca abajo el resto de las cartas de Capricho para formar el mazo principal y dejen espacio para su descarte. Coloquen el indicador de fin de partida en 60 PV.
 
 Cada jugador toma su tablero personal. En el área de orden se colocan tantas fichas como jugadores haya, numeradas consecutivamente desde el 1.
 
@@ -38,9 +38,7 @@ Las fichas de contrato se colocan en su área del tablero personal, ocupando los
 
 Los yacimientos se mantienen ocultos hasta que su dueño los revele. Cada jugador puede consultar sus propios yacimientos en cualquier momento.
 
-Para terminar la preparación, revelen del mazo de eventos una carta por cada jugador y resuélvanlas una por una, siguiendo las mismas reglas de resolución de eventos y subvenciones de Mantenimiento. Los reclamos planetarios y los eventos de reconocimiento quedan disponibles en el cuadrante indicado para que puedan reclamarse desde la primera ronda. Si aparece una carta de subvención entre los eventos iniciales, descártenla y saquen otra, sin cobrarla ni reducir la meta de fin de partida. Esta revelación inicial no reemplaza la revelación de eventos durante el Mantenimiento de la primera ronda.
-
-Una vez resueltas estas cartas, comienza la Planificación de la primera ronda.
+Para terminar la preparación, cada jugador toma la carta de Revisión de desempeño de su color (rojo, verde, azul o negro) y 5 cartas al azar del mazo principal de Caprichos, sin mirarlas. Baraja esas 6 cartas boca abajo para formar su mazo personal. Devuelvan a la caja las revisiones de colores que no se usen. Comienza la Planificación de la primera ronda.
 
 ## Conceptos generales
 
@@ -78,7 +76,7 @@ La partida se desarrolla en rondas. Cada ronda sigue esta secuencia:
 3. Mercado.
 4. Ejecución.
 5. Mantenimiento.
-6. Eventos.
+6. Caprichos.
 7. Investigación.
 8. Cierre de la ronda.
 
@@ -315,23 +313,19 @@ Las fichas de energía que queden en el almacén se conservan para la siguiente 
 
 ### Comprobación del fin de partida
 
-Cuando todos confirman Mantenimiento, la aplicación abre Eventos automáticamente. Antes de revelar cartas, comprueben si algún jugador alcanza o supera la meta vigente indicada por el marcador de fin de partida. Si al menos uno la alcanza, el anfitrión finaliza la partida y se pasa a la puntuación final. Se conserva el orden de pase de la ronda para resolver posibles empates.
+Cuando todos confirman Mantenimiento, la aplicación abre Caprichos automáticamente. Antes de revelar cartas, comprueben si algún jugador alcanza o supera la meta vigente indicada por el marcador de fin de partida. Si al menos uno la alcanza, el anfitrión finaliza la partida y se pasa a la puntuación final. Se conserva el orden de pase de la ronda para resolver posibles empates.
 
-## 6. Eventos
+## 6. Caprichos
 
-### Revelar un evento por jugador
+Si la partida sigue, cada jugador roba una carta de su mazo personal de Caprichos y la resuelve en orden de turno. Una vez resuelto un Capricho, pon la carta en el descarte del mazo principal.
 
-Revelen del mazo una carta por cada jugador de la partida. Este paso reemplaza la antigua carta de ronda; no se deja otra carta expuesta para la ronda siguiente.
+Si robas una **Revisión de desempeño**, pierdes 1 PI por cada celda que tenga al menos un cubo de Capricho de tu color. Roba 2 cartas del mazo principal y barájalas sin mirarlas junto con la revisión y las cartas que queden en tu mazo personal.
 
-### Resolver las cartas reveladas
-
-Revelen las cartas de a una y apliquen sus efectos inmediatos en cuanto salgan. Registren sus cobros y pagos mediante la caja. Los precios de recursos los calcula exclusivamente el mercado web; no se aplican los antiguos movimientos de stock o filas de precio impresos en los eventos. Si es una subvención, cada jugador cobra $10 + $2 por cada carta de subvención que haya salido, incluida la actual, + $2 por cada disco propio en la esfera (sector o área de soporte). Las cartas de subvención no reducen la meta de fin de partida. Mantengan las subvenciones resueltas visibles para contar sus monedas.
+Si el mazo principal se agota, baraja su descarte para reponerlo. Si aun así faltan cartas, roba las que haya.
 
 ### Reducir la meta de fin de partida
 
-Después de resolver los eventos, disminuyan en 5 PV la meta, moviendo su indicador. La meta comienza en 60 PV: tras la primera reducción queda en 55 PV; tras seis, en 30 PV; tras doce, en 0 PV. Esta reducción se realiza una vez por ronda y reemplaza la reducción por cartas de subvención. No resta PV a los jugadores ni termina la partida hasta la comprobación del siguiente Mantenimiento.
-
-El anfitrión abre Investigación después de resolver los eventos y reducir la meta.
+Después de resolver los Caprichos, disminuyan en 5 PV la meta. La meta comienza en 60 PV: tras la primera reducción queda en 55 PV; tras seis, en 30 PV; tras doce, en 0 PV. La nueva meta se comprueba en el siguiente Mantenimiento. El anfitrión abre Investigación.
 
 ## 7. Investigación
 
@@ -352,7 +346,7 @@ Los jugadores resuelven las ofertas en la mesa con cartas, discos y monedas. Cua
 
 ## 8. Cierre de la ronda
 
-Al abrir la ronda siguiente, la aplicación revisa el saldo de dinero que quedó después de Investigación. Cada jugador pierde 1 PV por cada $5 completos de saldo negativo. Si cubre el descubierto antes del cierre, conserva sus PV. Si el anfitrión finaliza la partida antes de resolver los eventos, el mismo cálculo se hace antes de la puntuación final.
+Al abrir la ronda siguiente, la aplicación revisa el saldo de dinero que quedó después de Investigación. Cada jugador pierde 1 PV por cada $5 completos de saldo negativo. Si cubre el descubierto antes del cierre, conserva sus PV. Si el anfitrión finaliza la partida antes de resolver los Caprichos, el mismo cálculo se hace antes de la puntuación final.
 
 Aplica al marcador de PV la penalización que indica la app. Los PV que ya se perdieron son definitivos.
 

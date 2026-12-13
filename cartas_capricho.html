@@ -35,11 +35,14 @@
   .locations li { display: flex; align-items: center; gap: .55mm; padding: .2mm .55mm; border: 1px solid #bbb; border-radius: .8mm; }
   .locations img { width: 3.4mm; height: 3.4mm; }
   .locations strong { white-space: nowrap; }
+  .review .heading { border-bottom: 2px solid var(--player-color); }
+  .review-color { color: var(--player-color); font-weight: bold; }
   .bonus { margin-top: auto; border-top: 1px solid #888; padding-top: 1mm; }
   @page { size: A4 portrait; margin: 8mm; }
   @media print {
     body { padding: 0; background: white; }
     .toolbar { display: none; }
+    .sheet + .sheet { break-before: page; }
     .sheet { max-width: none; grid-template-columns: repeat(4, 41mm); grid-auto-rows: 63mm; align-content: center; min-height: 279mm; }
   }
 </style>
@@ -49,9 +52,9 @@
   <h1>Cartas de capricho</h1>
   <button type="button" id="regenerate">Generar otro mazo</button>
   <button type="button" id="print">Imprimir / guardar PDF</button>
-  <small>Mini USA · 41 × 63 mm · Imprimir al 100 %</small>
+  <small>Mini USA · 41 × 63 mm · 28 Caprichos y 4 revisiones · Imprimir al 100 %</small>
 </header>
-<main class="sheet" id="sheet" aria-label="Cartas de capricho"></main>
+<main id="sheet" aria-label="Cartas de capricho"></main>
 <script>
 const sectorCount = 16;
 const layers = [
@@ -71,6 +74,14 @@ const conditions = [
   { text: 'que son las únicas libres del sector.' },
   { text: 'en el mismo sector que un disco de tu color.' }
 ];
+
+const reviewColors = [
+  ['Rojo', '#b5292d'],
+  ['Verde', '#236245'],
+  ['Azul', '#245fa1'],
+  ['Negro', '#202723']
+];
+const cardsPerSheet = 16;
 
 const locations = Array.from({ length: sectorCount }, (_, index) =>
   layers.map((_, layer) => ({ sector: index + 1, layer }))).flat();
@@ -99,7 +110,8 @@ function shuffle(items) {
 
 function generateDeck() {
   const available = shuffle(pairs);
-  return shuffle([...conditions, ...conditions]).map(condition => {
+  const extraConditions = shuffle(conditions).slice(0, 4);
+  return shuffle([...conditions, ...conditions, ...conditions, ...extraConditions]).map(condition => {
     const positions = [];
     // Reserve a playable pair that satisfies any printed layer or quadrant requirement.
     while (positions.length < 6) {
@@ -155,8 +167,8 @@ function renderSphere(positions) {
   </svg>`;
 }
 
-function renderDeck() {
-  document.getElementById('sheet').innerHTML = generateDeck().map(card => `
+function renderCapricho(card) {
+  return `
     <article class="card">
       <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
       <p>Elige 2 celdas sin disco y coloca un cubo de tu color en cada una. Deja al menos 2 sectores entre ambas.</p>
@@ -167,7 +179,26 @@ function renderDeck() {
       <section class="bonus">
         <p>Duplica los cubos en celdas <strong>${card.condition}</strong></p>
       </section>
-    </article>`).join('');
+    </article>`;
+}
+
+function renderReview([name, color]) {
+  return `
+    <article class="card review" style="--player-color: ${color}">
+      <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Revisión de desempeño</h2></header>
+      <p class="review-color">${name}</p>
+      <p>Pierde 1 PI por cada celda que tenga al menos un cubo de Capricho de tu color.</p>
+      <p>Roba 2 cartas del mazo principal de Caprichos y barájalas sin mirarlas junto con esta carta y las que queden en tu mazo personal.</p>
+    </article>`;
+}
+
+function renderDeck() {
+  const cards = [...generateDeck().map(renderCapricho), ...reviewColors.map(renderReview)];
+  const sheets = [];
+  for (let start = 0; start < cards.length; start += cardsPerSheet) {
+    sheets.push(`<div class="sheet">${cards.slice(start, start + cardsPerSheet).join('')}</div>`);
+  }
+  document.getElementById('sheet').innerHTML = sheets.join('');
 }
 
 document.getElementById('regenerate').addEventListener('click', renderDeck);
