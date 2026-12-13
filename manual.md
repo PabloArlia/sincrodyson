@@ -14,7 +14,7 @@ Coloquen en el centro de la mesa el tablero de la esfera y las reservas generale
 
 Una persona crea la sala como anfitrión, con $40 iniciales por jugador, y comparte el código o QR para que todos ingresen con su nombre. Antes de comenzar la primera Planificación, comprueben que están todos los jugadores y registren en la caja de la aplicación los cobros y pagos producidos durante la preparación. La aplicación prepara un historial inicial de precios mediante dos rondas simuladas que no afectan al dinero ni a los recursos de los jugadores.
 
-Separen las cuatro cartas de Revisión de desempeño. Barajen boca abajo el resto de las cartas de Capricho para formar el mazo principal y dejen espacio para su descarte. Coloquen el indicador de fin de partida en 60 PV.
+Separen las cuatro cartas de Revisión de desempeño. Barajen boca abajo el resto de las cartas de Capricho para formar el mazo principal y dejen espacio para su descarte. La meta de fin de partida es de 50 PV.
 
 Cada jugador toma su tablero personal. En el área de orden se colocan tantas fichas como jugadores haya, numeradas consecutivamente desde el 1.
 
@@ -294,7 +294,7 @@ Si un proyecto con ingenieros anclados [AI] en su última etapa no coloca ningú
 El anfitrión abre la fase en la aplicación al terminar la Ejecución. Mantenimiento se resuelve en este orden:
 
 1. Cargar en la aplicación Soporte externo, subvención, licencias y contratos, una sola vez por ronda.
-2. Verificar la meta: si alguien la alcanza o supera, terminar la partida y realizar la puntuación final.
+2. Verificar la meta: si alguien alcanza o supera los 50 PV, terminar la partida y realizar la puntuación final.
 
 ### Soporte externo
 
@@ -313,7 +313,7 @@ Las fichas de energía que queden en el almacén se conservan para la siguiente 
 
 ### Comprobación del fin de partida
 
-Cuando todos confirman Mantenimiento, la aplicación abre Caprichos automáticamente. Antes de revelar cartas, comprueben si algún jugador alcanza o supera la meta vigente indicada por el marcador de fin de partida. Si al menos uno la alcanza, el anfitrión finaliza la partida y se pasa a la puntuación final. Se conserva el orden de pase de la ronda para resolver posibles empates.
+Cuando todos confirman Mantenimiento, la aplicación abre Caprichos automáticamente. Antes de revelar cartas, comprueben si algún jugador alcanzó o superó los 50 PV. Si alguien llegó a ese puntaje, el anfitrión finaliza la partida y se pasa a la puntuación final. Se conserva el orden de pase de la ronda para resolver posibles empates.
 
 ## 6. Caprichos
 
@@ -323,9 +323,7 @@ Si robas una **Revisión de desempeño**, pierdes 1 PI por cada celda que tenga 
 
 Si el mazo principal se agota, baraja su descarte para reponerlo. Si aun así faltan cartas, roba las que haya.
 
-### Reducir la meta de fin de partida
-
-Después de resolver los Caprichos, disminuyan en 5 PV la meta. La meta comienza en 60 PV: tras la primera reducción queda en 55 PV; tras seis, en 30 PV; tras doce, en 0 PV. La nueva meta se comprueba en el siguiente Mantenimiento. El anfitrión abre Investigación.
+Después de resolver los Caprichos, el anfitrión abre Investigación.
 
 ## 7. Investigación
 
@@ -352,7 +350,7 @@ Aplica al marcador de PV la penalización que indica la app. Los PV que ya se pe
 
 ## Fin de partida y puntuación
 
-La partida termina si, al completar Mantenimiento, uno o más jugadores alcanzan o superan la meta vigente de 60 PV menos 5 PV por cada reducción aplicada en las rondas anteriores. El ganador se determina con la puntuación final.
+La partida termina si, al completar Mantenimiento, uno o más jugadores alcanzan o superan los 50 PV. El ganador se determina con la puntuación final.
 
 Cada jugador suma a sus PV acumulados:
 
