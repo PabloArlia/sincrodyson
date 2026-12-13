@@ -257,6 +257,9 @@ Después de colocar un disco en una celda:
 
 - El jugador que lo colocó gana 1 [PI] por cada [DS] disco en el [SC] sector, de cualquier jugador, incluido el recién colocado.
 - Cada [OP] oponente con 1 [DS] disco o más en ese sector gana 1 [PI].
+- Por cada cubo de capricho en la celda donde colocó el disco, quien lo colocó gana 2 [PI] si es de su color, o 1 [PI] si es de otro jugador y le paga $2 a su dueño. Después de resolver el bono, retira todos los cubos de capricho de esa celda.
+
+Los cubos de capricho solo se colocan en celdas sin disco. Al resolver una carta de capricho, debe haber al menos dos sectores de por medio entre las dos celdas elegidas.
 
 #### Colocar discos en las áreas de soporte
 

@@ -81,7 +81,7 @@ function sectorDistance(first, second) {
 }
 
 function isSeparated(first, second) {
-  return first.layer !== second.layer && sectorDistance(first, second) >= 3;
+  return sectorDistance(first, second) >= 3;
 }
 
 const pairs = locations.flatMap((first, index) => locations.slice(index + 1)
@@ -101,13 +101,11 @@ function generateDeck() {
   const available = shuffle(pairs);
   return shuffle([...conditions, ...conditions]).map(condition => {
     const positions = [];
-    // For board-dependent conditions, the first pair provides two distinct sectors.
-    // For fixed conditions, reserve two eligible cells before filling the card.
+    // Reserve a playable pair that satisfies any printed layer or quadrant requirement.
     while (positions.length < 6) {
-      const needsMatch = condition.matches &&
-        positions.filter(condition.matches).length < 2;
+      const needsMatch = positions.length === 0 && condition.matches;
       const index = available.findIndex(pair =>
-        (!needsMatch || pair.some(condition.matches)) && pair.every(location =>
+        (!needsMatch || pair.every(condition.matches)) && pair.every(location =>
           positions.every(existing => existing.layer !== location.layer || sectorDistance(existing, location) >= 3)));
       const [pair] = available.splice(index, 1);
       positions.push(...pair);
@@ -161,7 +159,7 @@ function renderDeck() {
   document.getElementById('sheet').innerHTML = generateDeck().map(card => `
     <article class="card">
       <header class="heading"><img src="./iconos/MS-fichas-mision.svg" alt=""><h2>Capricho</h2></header>
-      <p>Elige 2 celdas y coloca un cubo de tu color en cada una:</p>
+      <p>Elige 2 celdas sin disco y coloca un cubo de tu color en cada una. Deja al menos 2 sectores entre ambas.</p>
       <div class="placement">
         <ul class="locations">${card.positions.map(renderLocation).join('')}</ul>
         ${renderSphere(card.positions)}
